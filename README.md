@@ -39,7 +39,8 @@ Without a bundler, download the [repository](https://github.com/kelseythejackson
 |---|---|
 | `web/index.html`, `landing.css`, `landing.js` | Landing page |
 | `web/test.html`, `page.css`, `page.js` | Test page: axis sliders, size comparison and frame rate |
-| `web/hosting.html` | Guide to hosting the font on another site |
+| `web/hosting.html`, `hosting.css`, `hosting.js` | Guide to hosting the font on another site |
+| `web/night.js` | Night mode for the landing page and the guide |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
 | `npm/`, `package.json` | The npm package. `npm test` makes `dist/` from `web/` and tests it; `npm pack` makes a file to install elsewhere |

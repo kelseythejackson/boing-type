@@ -63,7 +63,8 @@ input[type=range]::-moz-range-thumb { width: 72px; height: 44px; border: 0; bord
 .say { min-height: 1.15em; margin: 4vw calc(var(--pad) * -1) 3vw; text-align: center; color: var(--green); font-size: min(90vw / var(--fit, 3.4), 46svh); line-height: 1.1; }
 .type form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .type input { flex: 1 1 260px; min-width: 0; min-height: 68px; padding: 0 30px; border: 3px solid var(--ink); border-radius: 99px; background: var(--white); color: var(--ink); font: 400 30px/1 "Boing", sans-serif; }
-.type input::placeholder { color: #75647e; font: 500 19px "Helvetica Neue", Arial, sans-serif; }
+.type input:placeholder-shown { font: 500 19px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; }   /* on the input itself, so the hint and cursor center together */
+.type input::placeholder { color: var(--hush, #75647e); opacity: 1; }
 .type button { font: 400 24px/1 "Boing"; min-height: 68px; background: var(--green); }
 
 /* Keys */
@@ -102,3 +103,17 @@ footer { align-items: center; } footer a { display: inline-flex; align-items: ce
 @media (hover: none) { .mouse { display: none; } html:not(.has-keys) #shortcuts { display: none; } }
 .still .key span { animation: none !important; } .still :is(button, .btn, .switch i) { transition: none; } .still .switch i::after { transition: none; }
 .still { scroll-behavior: auto; }
+
+/* Night: each section keeps its own hue, taken deep, with bright letters. --ink stays "text" and --white stays "behind it". */
+:root { --p0:#ffce1f; --p1:#1f2fd0; --p2:#08744a; --p3:#fff8f2; --p4:#2b0f3a; --p5:#d92408;
+  --b0:#ffbfe1; --f0:#d92408; --b1:#86caff; --f1:#1f2fd0; --b2:#ffce1f; --f2:#08744a; --b3:#d92408; --f3:#ffce1f; --b4:#a4efc6; --f4:#2b0f3a; --b5:#1f2fd0; --f5:#ffbfe1; --b6:#fff8f2; --f6:#d92408; }
+.night { color-scheme: dark;
+  --ink:#fff1f8; --white:#2c0722; --pink:#4d0c3b; --red:#ff7f61; --sky:#0f1c66; --blue:#8ccdff; --sun:#004c57; --green:#ffd23d; --mint:#06402c;
+  --p0:#ffd23d; --p1:#8ccdff; --p2:#7fe3ae; --p3:#fff1f8; --p4:#ff9fd3; --p5:#ff7f61;
+  --b0:#6b1552; --f0:#ff9fd3; --b1:#1b2c96; --f1:#8ccdff; --b2:#664000; --f2:#ffd23d; --b3:#ff7f61; --f3:#4d0c3b; --b4:#0b5e41; --f4:#a4efc6; --b5:#8ccdff; --f5:#0f1c66; --b6:#4a2a5e; --f6:#fff1f8; }
+.night .squeeze { --white:#070e3d; } .night .type { --white:#002b32; --hush:#93cfd4; } .night .take { --white:#0b5a3e; }
+.night .keys { background:#1a0822; color:#fff1f8; --white:#fff1f8; } .night .keys .switch { --off:#1a0822; }
+.night footer { background:#10041a; color:#fff1f8; } .night footer :focus-visible { outline-color:#fff1f8; }
+html:not(.still) :is(body, section, .tagline, .way, .key, .btn, footer) { transition-property: background-color, color, scale; transition-duration: 350ms, 350ms, 380ms; }
+#night { margin-left: auto; } #motion { margin-left: 0; }
+@media (max-width: 420px) { nav { gap: 4px 12px; } nav .tag { font-size: 14px; } nav .switch { font-size: 14px; gap: 6px; } nav .switch i { width: 44px; height: 28px; } nav .switch i::after { left: 5px; top: 5px; width: 18px; height: 18px; } nav .switch[aria-checked="true"] i::after { translate: 16px 0; } }

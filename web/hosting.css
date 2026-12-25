@@ -7,7 +7,7 @@ h1 { padding: clamp(56px, 9vw, 120px) 0 clamp(28px, 4vw, 48px); font-size: min(9
 .step p { margin: 0 0 14px; max-width: 58ch; }
 .step p code, td code { font: .9em var(--mono); background: var(--chip); padding: 2px 5px; border-radius: 3px; overflow-wrap: anywhere; }
 
-figure { position: relative; margin: 0 0 24px; border: 1px solid var(--ink); border-radius: 4px; background: #fff; }
+figure { position: relative; margin: 0 0 24px; border: 1px solid var(--ink); border-radius: 4px; background: var(--card, #fff); }
 figcaption { display: flex; align-items: center; min-height: 45px; padding: 0 100px 0 16px; border-bottom: 1px solid var(--line); font: 13px/1.3 var(--mono); color: var(--soft); }
 figure pre { margin: 0; padding: 16px; overflow-x: auto; white-space: pre; color: var(--ink); font-size: 14px; }
 figure pre code { font: inherit; }
@@ -23,7 +23,7 @@ figure pre code { font: inherit; }
 caption { text-align: left; padding: 8px 0 12px; font-weight: 500; }
 
 .hosts label { display: block; margin-bottom: 8px; }
-select { font: inherit; min-height: 44px; margin-bottom: 20px; padding: 0 12px; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 4px; max-width: 100%; }
+select { font: inherit; min-height: 44px; margin-bottom: 20px; padding: 0 12px; color: var(--ink); background: var(--card, #fff); border: 1px solid var(--ink); border-radius: 4px; max-width: 100%; }
 
 @media (max-width: 860px) {
   .step { grid-template-columns: minmax(0, 1fr); padding: 32px 0 40px; }
@@ -35,3 +35,13 @@ select { font: inherit; min-height: 44px; margin-bottom: 20px; padding: 0 12px; 
 }
 
 .step h3 { margin: 8px 0 10px; font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
+
+header .switch + .switch { margin-left: 12px; }
+@media (max-width: 480px) { header span.tag { display: none; } }   /* room for both switches; the landing page still shows the version */
+
+/* Night. The test page shares page.css but never gets this class, so it stays light. */
+.night {
+  --ink: #f8effb; --soft: #c0aecb; --line: #503a5c; --chip: #3a2446; --hot: #ff7f61; --on-ink: #220d2b; --card: #160719;
+  color-scheme: dark;
+}
+.night body { background: linear-gradient(160deg, #2b0f36, #2f0e28 45%, #10292c) fixed; }

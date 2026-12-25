@@ -8,7 +8,7 @@ word.idle = say.idle = bye.idle = true;
 
 /* Letter pit: round bodies with a spring on the font's SQSH axis */
 const hero = $("hero"), pit = $("pit");
-const PAINT = ["#ffce1f", "#1f2fd0", "#08744a", "#fff8f2", "#2b0f3a", "#d92408"];
+const PAINT = [0, 1, 2, 3, 4, 5].map(i => `var(--p${i})`);      // colors live in landing.css, for day and night
 let bodies = [], W, H, S, cap, mouse = null, raf = 0, quiet = 0, last = 0, n = 0;
 function measure() {
   W = hero.clientWidth; H = hero.clientHeight; S = clamp(W * .085, 62, 128);
@@ -141,7 +141,7 @@ function tell(w, wait = 0) {
   $("say-text").textContent = w.toLowerCase();      // lowercase, so it is read as a word and not spelled out
   clearTimeout(telling); telling = setTimeout(() => $("status").textContent = `The word is now ${w.toLowerCase()}`, wait);
 }
-const TILES = [["#ffbfe1", "#d92408"], ["#86caff", "#1f2fd0"], ["#ffce1f", "#08744a"], ["#d92408", "#ffce1f"], ["#a4efc6", "#2b0f3a"], ["#1f2fd0", "#ffbfe1"], ["#fff8f2", "#d92408"]];
+const TILES = [0, 1, 2, 3, 4, 5, 6].map(i => [`var(--b${i})`, `var(--f${i})`]);
 $("board").innerHTML = [...CHARS].map((c, i) => { const [bg, fg] = TILES[(i * 3 + (i / 9 | 0)) % 7]; return `<button class="key" style="--bg:${bg};--fg:${fg}"><span>${c}</span></button>`; }).join("");
 $("board").onclick = e => {
   const k = e.target.closest(".key"); if (!k) return;

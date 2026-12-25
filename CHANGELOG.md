@@ -8,6 +8,7 @@ Each entry says whether letter shapes or spacing changed, since that can shift y
 Shapes and spacing: unchanged.
 
 - Added a new landing page. The old one is now the test page, `web/test.html`.
+- Added a night mode to the landing page and hosting guide. It follows the device setting, with a switch to change it.
 
 ## 0.5.0 (2026-12-25)
 
