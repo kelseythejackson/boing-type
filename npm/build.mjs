@@ -5,8 +5,10 @@ const at = path => new URL(`../${path}`, import.meta.url);
 const read = path => readFileSync(at(path), "utf8");
 
 const { version } = JSON.parse(read("package.json"));
-const shown = read("web/index.html").match(/class="tag">Boing ([\d.]+)</)?.[1];
-if (shown !== version) throw new Error(`package.json says ${version}, but web/index.html says ${shown}. Make them match.`);
+for (const page of ["web/index.html", "web/hosting.html", "web/test.html"]) {
+  const shown = read(page).match(/class="tag">Boing ([\d.]+)</)?.[1];
+  if (shown !== version) throw new Error(`package.json says ${version}, but ${page} says ${shown}. Make them match.`);
+}
 
 rmSync(at("dist"), { recursive: true, force: true });
 mkdirSync(at("dist"));

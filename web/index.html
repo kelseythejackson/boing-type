@@ -3,67 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boing: animated capitals and numerals</title>
+<title>Boing: a typeface that can’t sit still</title>
+<meta name="description" content="A free animated variable font for bouncy web headlines, with capitals A to Z and numerals 0 to 9.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="Boing-VF.woff2?v=294842a6" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
-<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<header class="bar">
-  <span class="tag">Boing 0.5.0</span>
-  <span class="tag" id="fps" title="Frames per second, measured in this tab">-- fps</span>
-  <label class="switch"><input type="checkbox" id="motion" checked> Motion</label>
-</header>
-
+<a class="btn skip" href="#start">Skip to content</a>
 <main>
-  <section class="stage" id="stage" aria-label="Animated headline">
-    <h1><span class="sr" id="word-text">BOING</span><span class="boing" id="word" aria-hidden="true"></span></h1>
-  </section>
-
-  <div class="controls">
-    <div><button id="toggle">Exit</button><p>Letters squash, then close into pills. Enter reverses it with a bounce.</p></div>
-    <div><button id="morph">Morph to JUMPY</button><p>Every letter shares one pill, so letters swap there unseen.</p></div>
-    <div><label class="switch"><input type="checkbox" id="idle" checked> Idle loop</label><p>A small, endless squash and stretch, staggered by letter.</p></div>
-    <div><label class="switch"><input type="checkbox" id="follow" checked> Follow pointer</label><p>Move across the word, or drag a finger. Close letters squash most.</p></div>
+<section class="hero" id="hero">
+  <nav aria-label="Main">
+    <strong class="tag">Boing 0.5.0</strong>
+    <a class="wide" href="#squeeze">Squeeze</a><a class="wide" href="#type">Type</a><a class="wide" href="#keys">Play</a><a class="wide" href="#take">Get it</a>
+    <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
+  </nav>
+  <h1 id="start" tabindex="-1"><span class="sr">Boing</span><span class="boing" id="word" aria-hidden="true"></span></h1>
+  <div class="pitch">
+    <div class="tagline"><p>A typeface that can’t sit still. <span class="mouse" id="hint">Press any letter or number key.</span><span class="touch">Tap the big letters.</span></p>
+      <button class="switch" id="shortcuts" role="switch" aria-checked="true">Type to drop letters<i></i></button></div>
+    <div class="acts"><button data-copy="npm install boing-type"><code>npm install boing-type</code></button><button class="btn light" id="drop">Drop more letters</button></div>
   </div>
+  <div id="pit" aria-hidden="true"></div>
+</section>
 
-  <form class="own" id="own-form">
-    <label for="own">Your text</label>
-    <input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A to Z, 0 to 9">
-    <button>Set text</button>
-  </form>
+<section class="squeeze" id="squeeze">
+  <div class="split"><h2>GO ON SQUEEZE IT</h2><p>Drag the word down to flatten it, up to stretch it, and sideways to melt it into pills. Let go and it springs back.</p></div>
+  <div class="grab" id="grab" aria-hidden="true">SQUISH</div>
+  <div class="dials">
+    <div><span><label for="s">Squash</label><span aria-hidden="true">SQSH <b id="so">0</b></span></span><input type="range" id="s" min="-100" max="100" value="0"></div>
+    <div><span><label for="p">Pill shape</label><span aria-hidden="true">PILL <b id="po">0</b></span></span><input type="range" id="p" min="0" max="100" value="0"></div>
+  </div>
+</section>
 
-  <section class="bench" aria-labelledby="axes">
-    <div>
-      <h2 id="axes">Axes</h2>
-      <label class="range"><span>PILL <output id="pill-out">0</output></span><input type="range" id="pill" min="0" max="100" value="0"></label>
-      <label class="range"><span>SQSH <output id="sqsh-out">0</output></span><input type="range" id="sqsh" min="-100" max="100" value="0"></label>
-      <button id="reset">Reset to 0 / 0</button>
-      <pre id="css"></pre>
-    </div>
-    <div class="specimen" id="alphabet" role="img" aria-label="Capitals A to Z and numerals 0 to 9"><span>ABCDEFGHI</span><span>JKLMNOPQR</span><span>STUVWXYZ</span><span>0123456789</span></div>
-  </section>
+<section class="type" id="type">
+  <div class="split"><h2>SAY SOMETHING</h2><p>Every letter closes into the same pill, so any word can turn into any other.</p></div>
+  <div class="say"><span class="sr" id="say-text">hello</span><span class="boing" id="say" aria-hidden="true"></span></div>
+  <form id="form"><label class="sr" for="own">Your word</label><input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type a word">
+    <button type="button" data-word="PARTY">PARTY</button><button type="button" data-word="PIZZA">PIZZA</button><button type="button" data-word="WOOHOO">WOOHOO</button></form>
+</section>
 
-  <section class="sizes" aria-labelledby="legibility">
-    <h2 id="legibility">Legibility</h2>
-    <div class="scroll" tabindex="0" role="region" aria-label="Size comparison">
-    <table>
-      <thead><tr><th scope="col">Size</th><th scope="col">Rest</th><th scope="col">Squashed, 100</th><th scope="col">Tall, -100</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    </div>
-  </section>
+<section class="keys" id="keys">
+  <div class="split"><h2>36 THINGS TO POKE</h2><button class="switch" id="sound" role="switch" aria-checked="false">Sound<i></i></button></div>
+  <div class="board" id="board"></div>
+</section>
+
+<section class="take" id="take">
+  <h2>TAKE IT HOME</h2>
+  <div class="ways">
+    <div class="way"><h3>Make a headline bounce</h3>
+<pre tabindex="0"><code>import { Boing } from "boing-type";
+import "boing-type/boing.css";
+
+const word = new Boing(element, "HELLO");
+word.idle = true;
+word.morph("PARTY");</code></pre>
+      <button data-copy="npm install boing-type">Copy install command</button></div>
+    <div class="way"><h3>Just want the font?</h3><p>One variable file with every letter, number and squash. Free for personal and paid work.</p>
+      <div class="links"><a class="btn" href="Boing-VF.ttf" download>Download</a><a class="btn" style="background:var(--mint);color:var(--ink)" href="hosting.html">Hosting guide</a></div></div>
+  </div>
+  <div class="bye"><span class="boing" id="bye" aria-hidden="true"></span></div>
+</section>
 </main>
-
-<footer class="bar">
-  <a href="hosting.html">How to host it</a>
-  <a href="Boing-VF.ttf" download>Variable TTF</a>
-  <a href="Boing-VF.woff2" download>Variable WOFF2</a>
-  <a href="https://github.com/kelseythejackson/boing-type/blob/main/OFL.txt">Font license: OFL 1.1</a>
-  <a href="https://github.com/kelseythejackson/boing-type/blob/main/LICENSE-MIT.txt">Code license: MIT</a>
-</footer>
+<footer><span>Made by Kelsey Jackson</span><a href="hosting.html">How to host it</a><a href="test.html">Test page</a><a href="https://github.com/kelseythejackson/boing-type">GitHub</a><a href="https://github.com/kelseythejackson/boing-type/blob/main/OFL.txt">Font license: OFL 1.1</a><a href="https://github.com/kelseythejackson/boing-type/blob/main/LICENSE-MIT.txt">Code license: MIT</a></footer>
+<div class="sr" role="status" id="status"></div>
 <script src="boing.js"></script>
-<script src="page.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>

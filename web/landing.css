@@ -1,0 +1,104 @@
+/* Landing page only. Boing itself needs just boing.css, boing.js and the font. */
+:root {
+  --ink: #2b0f3a; --pink: #ffbfe1; --red: #d92408; --sky: #86caff; --blue: #1f2fd0;
+  --sun: #ffce1f; --green: #08744a; --mint: #a4efc6; --white: #fff8f2;
+  --pad: clamp(18px, 3.2vw, 52px); --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--pink); font: 500 18px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; text-underline-offset: 4px; }
+button, .btn { font: 600 17px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--white); background: var(--ink); border: 0; border-radius: 99px; min-height: 54px; padding: 0 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: scale 380ms cubic-bezier(.3, 2.2, .5, 1); }
+button:hover, .btn:hover { scale: 1.05 .95; }
+button:active, .btn:active { scale: 1.12 .82; transition-duration: 80ms; }
+.btn.light { background: var(--white); color: var(--ink); }
+h2 { margin: 0; font: 400 clamp(38px, 6vw, 92px)/.95 "Boing", sans-serif; text-wrap: balance; }
+section { position: relative; padding: clamp(64px, 9vw, 140px) var(--pad); overflow: clip; }
+section p { max-width: 44ch; margin: 18px 0 0; }
+
+.skip { position: absolute; z-index: 9; left: 12px; top: 12px; translate: 0 -200%; } .skip:focus { translate: none; } h1:focus { outline: none; }
+
+/* Hero */
+.hero { min-height: max(100svh, 680px); padding: 0 var(--pad); user-select: none; -webkit-user-select: none; isolation: isolate; }
+nav { display: flex; align-items: center; gap: 6px 26px; min-height: 76px; font-size: 16px; }
+nav a { padding: 12px 0; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+#motion { margin-left: auto; }
+.switch { --on: var(--ink); --off: var(--white); background: none; color: inherit; min-height: 44px; padding: 0; gap: 10px; font-size: 16px; }
+.switch:hover, .switch:active { scale: none; }
+.switch:focus-visible { border-radius: 99px; outline-offset: 4px; }
+.switch i { position: relative; flex: none; width: 56px; height: 32px; border-radius: 99px; background: var(--off); box-shadow: inset 0 0 0 2.5px var(--on); transition: background 160ms; }
+.switch i::after { content: ""; position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; border-radius: 99px; background: var(--on); transition: translate 420ms cubic-bezier(.3, 1.7, .5, 1), background 160ms, scale 420ms cubic-bezier(.3, 2.4, .5, 1); }
+.switch[aria-checked="true"] i { background: var(--on); }
+.switch[aria-checked="true"] i::after { translate: 24px 0; background: var(--off); }
+.switch:active i::after { scale: 1.35 .8; transition-duration: 80ms; }
+h1 { margin: 0 calc(var(--pad) * -1); text-align: center; color: var(--red); font-size: min(29vw, 54svh); line-height: 1; }
+h1 .slot { cursor: pointer; }
+.pitch { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.tagline { background: var(--pink); box-shadow: 0 0 8px 6px var(--pink); border-radius: 8px; }
+#shortcuts { margin-top: 6px; }
+.pitch p { margin: 0; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; max-width: 27ch; letter-spacing: -.01em; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.acts code, .take code { font-family: var(--mono); font-size: 15px; }
+#pit { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; }
+#pit span { position: absolute; left: 0; top: 0; font: 400 1em/1 "Boing"; width: 1em; height: 1em; margin: -.5em 0 0 -.5em; display: grid; place-items: center; will-change: transform; }
+
+/* Squeeze */
+.squeeze { background: var(--sky); }
+.grab { font: 400 min(23.4vw, 72svh)/1.05 "Boing"; color: var(--blue); text-align: center; white-space: nowrap; margin: 3vw calc(var(--pad) * -1) 2vw; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.grab:active { cursor: grabbing; }
+.split { display: flex; justify-content: space-between; align-items: end; gap: 24px 60px; flex-wrap: wrap; }
+.dials { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
+.dials > div { display: grid; gap: 14px; line-height: 1; } .dials label { font-weight: 700; }
+.dials span { display: flex; justify-content: space-between; } .dials span span { font: 600 15px/1 var(--mono); display: inline; }
+input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; border-radius: 99px; background: var(--white); cursor: grab; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 72px; height: 44px; border-radius: 99px; background: var(--blue); }
+input[type=range]::-moz-range-thumb { width: 72px; height: 44px; border: 0; border-radius: 99px; background: var(--blue); }
+
+/* Type */
+.type { background: var(--sun); }
+.say { min-height: 1.15em; margin: 4vw calc(var(--pad) * -1) 3vw; text-align: center; color: var(--green); font-size: min(90vw / var(--fit, 3.4), 46svh); line-height: 1.1; }
+.type form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.type input { flex: 1 1 260px; min-width: 0; min-height: 68px; padding: 0 30px; border: 3px solid var(--ink); border-radius: 99px; background: var(--white); color: var(--ink); font: 400 30px/1 "Boing", sans-serif; }
+.type input::placeholder { color: #75647e; font: 500 19px "Helvetica Neue", Arial, sans-serif; }
+.type button { font: 400 24px/1 "Boing"; min-height: 68px; background: var(--green); }
+
+/* Keys */
+.keys { background: var(--ink); color: var(--white); }
+.keys :focus-visible { outline-color: var(--white); }
+.keys .switch { --on: var(--white); --off: var(--ink); }
+.board { display: grid; grid-template-columns: repeat(9, 1fr); gap: clamp(5px, .7vw, 12px); margin-top: clamp(32px, 4vw, 60px); }
+.key { min-height: 0; padding: 0; aspect-ratio: 1; border-radius: 24%; font: 400 min(8.4vw, 132px)/1 "Boing"; background: var(--bg); color: var(--fg); }
+.key:hover { scale: 1; }
+.key:hover span, .key.hit span { animation: poke 620ms both; }
+@keyframes poke {
+  0% { --pill: 0; --sqsh: 0; } 22% { --pill: 0; --sqsh: 95; } 48% { --pill: 0; --sqsh: -70; } 72% { --pill: 0; --sqsh: 30; } 100% { --pill: 0; --sqsh: 0; }
+}
+.key span { font-variation-settings: "PILL" var(--pill), "SQSH" var(--sqsh); }
+
+/* Take */
+.take { background: var(--mint); padding-bottom: 0; }
+.ways { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-top: 44px; }
+.way { min-width: 0; background: var(--white); border-radius: 36px; padding: clamp(24px, 2.8vw, 42px); display: flex; flex-direction: column; align-items: start; gap: 22px; }
+.way h3 { margin: 0; font-size: 25px; line-height: 1.15; letter-spacing: -.02em; }
+.way pre { margin: 0; width: 100%; overflow-x: auto; font: 500 15px/1.7 var(--mono); }
+.way .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.way p { margin: 0; }
+.bye { margin: clamp(40px, 6vw, 90px) calc(var(--pad) * -1) 0; text-align: center; font-size: 29vw; line-height: 1; color: var(--red); height: .84em; overflow: clip; }
+footer { background: var(--ink); color: var(--white); display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 26px var(--pad); font-size: 16px; font-weight: 700; }
+footer { align-items: center; } footer a { display: inline-flex; align-items: center; min-height: 44px; } footer span { margin-right: auto; }
+
+@media (max-width: 760px) {
+  nav { gap: 4px 16px; flex-wrap: wrap; } nav a.wide { display: none; }
+  .acts { width: 100%; } .acts > * { flex: 1 1 auto; }
+  .dials, .ways { grid-template-columns: minmax(0, 1fr); }
+  .board { grid-template-columns: repeat(6, 1fr); } .key { font-size: 12vw; }
+  .type button { flex: 1; font-size: 20px; padding: 0 14px; }
+}
+@media (hover: hover) { .touch { display: none; } }
+@media (hover: none) { .mouse { display: none; } html:not(.has-keys) #shortcuts { display: none; } }
+.still .key span { animation: none !important; } .still :is(button, .btn, .switch i) { transition: none; } .still .switch i::after { transition: none; }
+.still { scroll-behavior: auto; }

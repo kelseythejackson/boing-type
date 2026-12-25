@@ -1,5 +1,4 @@
 /* Guide page only. Shared colors, type and controls live in page.css. */
-a.tag { color: inherit; text-underline-offset: 3px; }
 h1 { padding: clamp(56px, 9vw, 120px) 0 clamp(28px, 4vw, 48px); font-size: min(91vw / var(--fit, 5), 230px); }
 .lede { margin: 0 0 72px; max-width: 34ch; font-size: clamp(21px, 2.1vw, 28px); line-height: 1.3; letter-spacing: -.015em; }
 

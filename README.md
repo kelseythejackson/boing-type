@@ -1,6 +1,6 @@
 # Boing
 
-An animated variable font with capitals A to Z and numerals 0 to 9, and its browser test page.
+An animated variable font with capitals A to Z and numerals 0 to 9, and its website.
 Lowercase keys type the same capitals. There is no punctuation yet.
 
 ## Use it
@@ -37,7 +37,8 @@ Without a bundler, download the [repository](https://github.com/kelseythejackson
 
 | File | What it is |
 |---|---|
-| `web/index.html` | Test page |
+| `web/index.html`, `landing.css`, `landing.js` | Landing page |
+| `web/test.html`, `page.css`, `page.js` | Test page: axis sliders, size comparison and frame rate |
 | `web/hosting.html` | Guide to hosting the font on another site |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
 | `web/boing.css`, `web/boing.js` | Reusable motion system |

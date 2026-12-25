@@ -3,6 +3,12 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
+## Unreleased
+
+Shapes and spacing: unchanged.
+
+- Added a new landing page. The old one is now the test page, `web/test.html`.
+
 ## 0.5.0 (2026-12-25)
 
 Shapes and spacing: unchanged.

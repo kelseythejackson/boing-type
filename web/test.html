@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boing test page</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="Boing-VF.woff2?v=294842a6" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="boing.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="bar">
+  <span class="tag">Boing 0.5.0</span>
+  <a class="tag" href="index.html">Home</a>
+  <span class="tag" id="fps" title="Frames per second, measured in this tab">-- fps</span>
+  <label class="switch"><input type="checkbox" id="motion" checked> Motion</label>
+</header>
+
+<main>
+  <section class="stage" id="stage" aria-label="Animated headline">
+    <h1><span class="sr" id="word-text">BOING</span><span class="boing" id="word" aria-hidden="true"></span></h1>
+  </section>
+
+  <div class="controls">
+    <div><button id="toggle">Exit</button><p>Letters squash, then close into pills. Enter reverses it with a bounce.</p></div>
+    <div><button id="morph">Morph to JUMPY</button><p>Every letter shares one pill, so letters swap there unseen.</p></div>
+    <div><label class="switch"><input type="checkbox" id="idle" checked> Idle loop</label><p>A small, endless squash and stretch, staggered by letter.</p></div>
+    <div><label class="switch"><input type="checkbox" id="follow" checked> Follow pointer</label><p>Move across the word, or drag a finger. Close letters squash most.</p></div>
+  </div>
+
+  <form class="own" id="own-form">
+    <label for="own">Your text</label>
+    <input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A to Z, 0 to 9">
+    <button>Set text</button>
+  </form>
+
+  <section class="bench" aria-labelledby="axes">
+    <div>
+      <h2 id="axes">Axes</h2>
+      <label class="range"><span>PILL <output id="pill-out">0</output></span><input type="range" id="pill" min="0" max="100" value="0"></label>
+      <label class="range"><span>SQSH <output id="sqsh-out">0</output></span><input type="range" id="sqsh" min="-100" max="100" value="0"></label>
+      <button id="reset">Reset to 0 / 0</button>
+      <pre id="css"></pre>
+    </div>
+    <div class="specimen" id="alphabet" role="img" aria-label="Capitals A to Z and numerals 0 to 9"><span>ABCDEFGHI</span><span>JKLMNOPQR</span><span>STUVWXYZ</span><span>0123456789</span></div>
+  </section>
+
+  <section class="sizes" aria-labelledby="legibility">
+    <h2 id="legibility">Legibility</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Size comparison">
+    <table>
+      <thead><tr><th scope="col">Size</th><th scope="col">Rest</th><th scope="col">Squashed, 100</th><th scope="col">Tall, -100</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+  </section>
+</main>
+
+<footer class="bar">
+  <a href="hosting.html">How to host it</a>
+  <a href="Boing-VF.ttf" download>Variable TTF</a>
+  <a href="Boing-VF.woff2" download>Variable WOFF2</a>
+  <a href="https://github.com/kelseythejackson/boing-type/blob/main/OFL.txt">Font license: OFL 1.1</a>
+  <a href="https://github.com/kelseythejackson/boing-type/blob/main/LICENSE-MIT.txt">Code license: MIT</a>
+</footer>
+<script src="boing.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
