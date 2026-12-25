@@ -2,7 +2,7 @@
 /* Boing motion system. Reusable: needs only this file, boing.js and the font. */
 @font-face {
   font-family: "Boing";
-  src: url("Boing-VF.woff2?v=a4539b0a") format("woff2");
+  src: url("Boing-VF.woff2?v=294842a6") format("woff2");
   font-display: block;
 }
 @property --pill  { syntax: "<number>"; inherits: false; initial-value: 0; }

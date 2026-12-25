@@ -5,7 +5,11 @@ Lowercase keys type the same capitals. There is no punctuation yet.
 
 ## Use it
 
-With a bundler such as Vite, once the package is on npm:
+With a bundler such as Vite:
+
+```bash
+npm install boing-type
+```
 
 ```js
 import "boing-type/boing.css";

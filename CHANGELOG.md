@@ -3,11 +3,13 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
-## Unreleased
+## 0.5.0 (2026-12-25)
 
 Shapes and spacing: unchanged.
 
-- Added an npm package, `boing-type`, with TypeScript types. It isn't published yet.
+- Added an npm package, `boing-type`, with TypeScript types. Install it with `npm install boing-type`.
+
+**Updating:** if you host the files yourself, copy all three and the new preload line. Only the version number inside the font changed.
 
 ## 0.4.1 (2026-12-25)
 

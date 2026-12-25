@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Host Boing on your site</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="Boing-VF.woff2?v=a4539b0a" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=294842a6" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="hosting.css">
 </head>
 <body>
 <header class="bar">
-  <span class="tag">Boing 0.4.1</span>
+  <span class="tag">Boing 0.5.0</span>
   <a class="tag" href="index.html">Test page</a>
   <label class="switch"><input type="checkbox" id="motion" checked> Motion</label>
 </header>
@@ -44,7 +44,7 @@
   <section class="step" aria-labelledby="s2">
     <div><h2 id="s2">2. Link the stylesheet</h2>
       <p>The preload line fetches the font early, so the headline appears sooner. Its address must match the one in <code>boing.css</code> exactly, including the part after the question mark. Otherwise the font downloads twice.</p></div>
-    <figure><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head">&lt;link rel="preload" href="/boing/Boing-VF.woff2?v=a4539b0a" as="font" type="font/woff2" crossorigin&gt;
+    <figure><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head">&lt;link rel="preload" href="/boing/Boing-VF.woff2?v=294842a6" as="font" type="font/woff2" crossorigin&gt;
 &lt;link rel="stylesheet" href="/boing/boing.css"&gt;</code></pre></figure>
   </section>
 
