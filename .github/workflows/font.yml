@@ -1,0 +1,53 @@
+name: Font checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run still in progress
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  font:
+    name: Build and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+          cache: pip
+
+      - name: Install build tools
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Build the font
+        run: ./build.sh
+
+      - name: Check shapes, spacing and kerning
+        run: .venv/bin/python source/check.py
+
+      # The font binaries hold a build time, so compare the ?v= code and the script's tables instead
+      - name: Check that the committed files are up to date
+        run: |
+          if ! git diff --exit-code -- web/boing.css web/boing.js 'web/*.html'; then
+            echo "::error::The files in web/ don't match source/. Run ./build.sh and commit the result."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: boing-font
+          path: web/Boing-VF.*
+          if-no-files-found: error

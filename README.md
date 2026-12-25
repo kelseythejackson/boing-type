@@ -15,6 +15,9 @@ Lowercase keys type the same capitals. There is no punctuation yet.
 
 View: `python3 -m http.server 5202 --directory web`, then open http://localhost:5202
 
-Rebuild: `python3 -m venv .venv && .venv/bin/pip install fontmake brotli`, then `./build.sh`
+Rebuild: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (Python 3.9), then `./build.sh`
 and `.venv/bin/python source/check.py`. The build also updates the letter widths and kerning in `boing.js`,
 and the `?v=` code on the font's address, so browsers fetch a changed font.
+
+On GitHub, `.github/workflows/font.yml` builds and checks the font on every pull request and every push to `main`.
+It also fails if `web/` is out of date, so run `./build.sh` before committing a change to `source/`.
