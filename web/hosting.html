@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Host Boing on your site</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="Boing-VF.woff2?v=4c5de18e" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=d735a113" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="hosting.css">
@@ -43,7 +43,7 @@
   <section class="step" aria-labelledby="s2">
     <div><h2 id="s2">2. Link the stylesheet</h2>
       <p>The preload line fetches the font early, so the headline appears sooner. Its address must match the one in <code>boing.css</code> exactly, including the part after the question mark. Otherwise the font downloads twice.</p></div>
-    <figure><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head">&lt;link rel="preload" href="/boing/Boing-VF.woff2?v=4c5de18e" as="font" type="font/woff2" crossorigin&gt;
+    <figure><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head">&lt;link rel="preload" href="/boing/Boing-VF.woff2?v=d735a113" as="font" type="font/woff2" crossorigin&gt;
 &lt;link rel="stylesheet" href="/boing/boing.css"&gt;</code></pre></figure>
   </section>
 
@@ -51,7 +51,7 @@
     <div><h2 id="s3">3. Set a headline</h2>
       <p>For a still headline, use the font like any other. Keep the weight at 400, because browsers fake a bolder one and smear the shapes.</p>
       <p>For an animated headline, the hidden copy of the word is what search engines and screen readers get. The last line respects visitors who ask for less motion.</p>
-      <p>Boing has A to Z, 0 to 9 and the space. Anything else, such as punctuation, shows in the next font you list. The animated version takes single words, without spaces.</p></div>
+      <p>Boing has A to Z, 0 to 9 and the space. Anything else, such as punctuation, shows in the next font you list. The animated version takes one word at a time, in capitals or lowercase. If it can't show a character, it stops and names that character in the browser's console.</p></div>
     <div>
       <figure><figcaption>Still</figcaption><pre><code data-snippet="still">&lt;h1 style="font: 400 6rem/1.1 Boing, 'Arial Black', sans-serif"&gt;Hello&lt;/h1&gt;</code></pre></figure>
       <figure><figcaption>Animated</figcaption><pre><code data-snippet="animated">&lt;h1 style="font-size: 6rem"&gt;
@@ -140,7 +140,7 @@ word.enter();         // open again</code></pre></figure>
         <tr><th scope="row">The console mentions CORS</th><td>The font is on another domain. Add the <code>Access-Control-Allow-Origin</code> header from step 4.</td></tr>
         <tr><th scope="row">The font downloads twice</th><td>The preload address doesn't match <code>boing.css</code>, or <code>crossorigin</code> is missing from the preload line.</td></tr>
         <tr><th scope="row">Letters look too heavy</th><td>The headline is bold. Set <code>font-weight: 400</code>.</td></tr>
-        <tr><th scope="row">The headline is missing</th><td>The script never ran. If your page adds its HTML with <code>innerHTML</code>, follow "If JavaScript builds your page" in step 3.</td></tr>
+        <tr><th scope="row">The headline is missing</th><td>Look in the browser's console first. Boing names any character it can't show, and says if it can't find your element. If there's no error, the script never ran. If your page adds its HTML with <code>innerHTML</code>, follow "If JavaScript builds your page" in step 3.</td></tr>
         <tr><th scope="row">Nothing moves</th><td>Check whether your system is set to reduce motion, and that <code>boing.js</code> loads before your own script.</td></tr>
       </table>
     </div>

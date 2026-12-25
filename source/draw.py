@@ -649,7 +649,7 @@ def main():
         i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -160
         i.openTypeOS2WinDescent = 160
         i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0
-        i.versionMajor, i.versionMinor = 0, 1
+        i.versionMajor, i.versionMinor = 0, 400   # three decimals: 0.400 is release 0.4
         sp = f.newGlyph("space"); sp.width, sp.unicodes = 260, [32]
         for ch in sorted(LETTERS):
             g = f.newGlyph(name(ch)); g.unicodes = sorted({ord(ch), ord(ch.lower())})
