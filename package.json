@@ -1,0 +1,24 @@
+{
+  "name": "boing-type",
+  "version": "0.4.1",
+  "description": "An animated variable font for bouncy web headlines: capitals A to Z and numerals 0 to 9",
+  "keywords": ["font", "variable-font", "typeface", "animation", "headline"],
+  "license": "(MIT AND OFL-1.1)",
+  "author": "Kelsey Jackson",
+  "repository": { "type": "git", "url": "git+https://github.com/kelseythejackson/boing-type.git" },
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/boing.d.ts", "default": "./dist/boing.js" },
+    "./boing.css": "./dist/boing.css",
+    "./Boing-VF.woff2": "./dist/Boing-VF.woff2",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/boing.d.ts",
+  "sideEffects": ["*.css"],
+  "files": ["dist", "OFL.txt", "LICENSE-MIT.txt", "CHANGELOG.md"],
+  "scripts": {
+    "build": "node npm/build.mjs",
+    "test": "node npm/build.mjs && node --test npm/test.mjs",
+    "prepack": "node npm/build.mjs"
+  }
+}

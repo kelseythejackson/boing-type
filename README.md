@@ -3,12 +3,41 @@
 An animated variable font with capitals A to Z and numerals 0 to 9, and its browser test page.
 Lowercase keys type the same capitals. There is no punctuation yet.
 
+## Use it
+
+With a bundler such as Vite, once the package is on npm:
+
+```js
+import "boing-type/boing.css";
+import { Boing } from "boing-type";
+
+const word = new Boing(document.getElementById("hello"), "HELLO");
+word.idle = true;
+word.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+word.morph("WORLD");
+```
+
+```html
+<h1 style="font-size: 6rem">
+  <span style="position: absolute; clip-path: inset(50%)">Hello</span>
+  <span class="boing" id="hello" aria-hidden="true"></span>
+</h1>
+```
+
+The first span is the text that search engines and screen readers get. TypeScript types are included.
+Importing is safe on a server, but create the word in the browser, after its element exists.
+Without a bundler, download the [repository](https://github.com/kelseythejackson/boing-type) and open `web/hosting.html`, the hosting guide.
+
+## Work on it
+
 | File | What it is |
 |---|---|
 | `web/index.html` | Test page |
 | `web/hosting.html` | Guide to hosting the font on another site |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
+| `npm/`, `package.json` | The npm package. `npm test` makes `dist/` from `web/` and tests it; `npm pack` makes a file to install elsewhere |
 | `source/draw.py` | Letter drawings; edit widths and stems in `LETTERS` |
 | `source/kerning.json` | Pair kerning, in units per 1000 em. Edit by hand, or regenerate with `source/kern.py` (this replaces manual edits) |
 | `source/masters/` | Six UFO masters and a designspace, for opening in a font editor. `build.sh` regenerates them, so copy them elsewhere before editing by hand |
@@ -19,12 +48,12 @@ Rebuild: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (P
 and `.venv/bin/python source/check.py`. The build also updates the letter widths and kerning in `boing.js`,
 and the `?v=` code on the font's address, so browsers fetch a changed font.
 
-On GitHub, `.github/workflows/font.yml` builds and checks the font on every pull request and every push to `main`.
+On GitHub, `.github/workflows/font.yml` builds and checks the font and the npm package on every pull request and every push to `main`.
 It also fails if `web/` is out of date, so run `./build.sh` before committing a change to `source/`.
 
 ## License
 
-- **Font:** [SIL Open Font License 1.1](OFL.txt). Covers `web/Boing-VF.*` and its source: `source/draw.py`,
+- **Font:** [SIL Open Font License 1.1](OFL.txt). Covers `Boing-VF.*` and its source: `source/draw.py`,
   `source/kerning.json` and `source/masters/`.
 - **Code:** [MIT](LICENSE-MIT.txt). Covers everything else.
 

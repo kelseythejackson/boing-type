@@ -2,3 +2,6 @@
 source/build/
 __pycache__/
 .DS_Store
+dist/
+node_modules/
+*.tgz
