@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host Boing on your site</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="Boing-VF.woff2?v=4c5de18e" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="boing.css">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="hosting.css">
+</head>
+<body>
+<header class="bar">
+  <span class="tag">Boing 0.4</span>
+  <a class="tag" href="index.html">Test page</a>
+  <label class="switch"><input type="checkbox" id="motion" checked> Motion</label>
+</header>
+
+<main>
+  <h1><span class="sr">Host Boing on your site</span><span class="boing" id="word" aria-hidden="true"></span></h1>
+  <p class="lede">Put three files on your own site and link one stylesheet. There is no font service, account or build step.</p>
+
+  <section class="step" aria-labelledby="s1">
+    <div><h2 id="s1">1. Copy the files</h2>
+      <p>Keep all three in one folder. The stylesheet looks for the font right beside it.</p>
+      <p>In Next.js, Vite or Astro, that folder goes inside <code>public</code>.</p></div>
+    <div>
+      <table class="files">
+        <tr><th scope="row"><a href="Boing-VF.woff2" download>Boing-VF.woff2</a></th><td>The font. Every current browser reads this format.</td></tr>
+        <tr><th scope="row"><a href="boing.css" download>boing.css</a></th><td>Loads the font and holds the motion.</td></tr>
+        <tr><th scope="row"><a href="boing.js" download>boing.js</a></th><td>Splits words into letters. Needed for animation only.</td></tr>
+      </table>
+      <figure><figcaption>Your site</figcaption><pre><code>your-site/
+  index.html
+  boing/
+    Boing-VF.woff2
+    boing.css
+    boing.js</code></pre></figure>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div><h2 id="s2">2. Link the stylesheet</h2>
+      <p>The preload line fetches the font early, so the headline appears sooner. Its address must match the one in <code>boing.css</code> exactly, including the part after the question mark. Otherwise the font downloads twice.</p></div>
+    <figure><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head">&lt;link rel="preload" href="/boing/Boing-VF.woff2?v=4c5de18e" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="stylesheet" href="/boing/boing.css"&gt;</code></pre></figure>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div><h2 id="s3">3. Set a headline</h2>
+      <p>For a still headline, use the font like any other. Keep the weight at 400, because browsers fake a bolder one and smear the shapes.</p>
+      <p>For an animated headline, the hidden copy of the word is what search engines and screen readers get. The last line respects visitors who ask for less motion.</p>
+      <p>Boing has A to Z, 0 to 9 and the space. Anything else, such as punctuation, shows in the next font you list. The animated version takes single words, without spaces.</p></div>
+    <div>
+      <figure><figcaption>Still</figcaption><pre><code data-snippet="still">&lt;h1 style="font: 400 6rem/1.1 Boing, 'Arial Black', sans-serif"&gt;Hello&lt;/h1&gt;</code></pre></figure>
+      <figure><figcaption>Animated</figcaption><pre><code data-snippet="animated">&lt;h1 style="font-size: 6rem"&gt;
+  &lt;span style="position: absolute; clip-path: inset(50%)"&gt;Hello&lt;/span&gt;
+  &lt;span class="boing" id="hello" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/h1&gt;
+
+&lt;script src="/boing/boing.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const word = new Boing(document.getElementById("hello"), "HELLO");
+  word.idle = true;
+  word.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+&lt;/script&gt;</code></pre></figure>
+      <h3>If JavaScript builds your page</h3>
+      <p>Script tags added through <code>innerHTML</code> never run, and the browser shows no error. This affects Vite's plain JavaScript starter. Load <code>boing.js</code> in <code>index.html</code> instead, and start the animation after your HTML is in the page.</p>
+      <figure><figcaption>index.html, before your own script</figcaption><pre><code data-snippet="vitehtml">&lt;script src="/boing/boing.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/src/main.js"&gt;&lt;/script&gt;</code></pre></figure>
+      <figure><figcaption>src/main.js</figcaption><pre><code data-snippet="vitejs">document.querySelector("#app").innerHTML = `
+  &lt;h1 style="font-size: 6rem"&gt;
+    &lt;span style="position: absolute; clip-path: inset(50%)"&gt;Hello&lt;/span&gt;
+    &lt;span class="boing" id="hello" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/h1&gt;`;
+
+const word = new Boing(document.getElementById("hello"), "HELLO");
+word.idle = true;
+word.still = matchMedia("(prefers-reduced-motion: reduce)").matches;</code></pre></figure>
+      <figure><figcaption>Change it later</figcaption><pre><code data-snippet="change">word.morph("WORLD");  // same length: letters morph in place
+word.exit();          // close into pills
+word.enter();         // open again</code></pre></figure>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div><h2 id="s4">4. Set the headers</h2>
+      <p>The font works without this step if it's on the same domain as your pages.</p>
+      <p><code>Cache-Control</code> lets browsers keep the font for a year, so repeat visits skip the download.</p>
+      <p><code>Access-Control-Allow-Origin</code> matters only when the font is on another domain, such as a CDN. Browsers refuse the font without it. Use <code>*</code> to allow any site, or name just yours.</p></div>
+    <div class="hosts">
+      <label for="host">Where is your site hosted?</label>
+      <select id="host">
+        <option value="netlify">Netlify or Cloudflare Pages</option>
+        <option value="vercel">Vercel</option>
+        <option value="github">GitHub Pages</option>
+        <option value="apache">Apache</option>
+        <option value="nginx">nginx</option>
+      </select>
+      <div data-host="netlify"><figure><figcaption>_headers, in the folder you publish</figcaption><pre><code data-snippet="netlify">/boing/Boing-VF.woff2
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *</code></pre></figure>
+        <p>If you already have a broader rule that sets <code>Cache-Control</code>, both hosts combine the two values, so exclude the font from that rule.</p></div>
+      <div data-host="vercel"><figure><figcaption>vercel.json, in the project root</figcaption><pre><code data-snippet="vercel">{
+  "headers": [
+    {
+      "source": "/boing/Boing-VF.woff2",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
+  ]
+}</code></pre></figure></div>
+      <div data-host="github"><p>There is nothing to set. GitHub Pages already allows other domains to use the font. It caches files for 10 minutes and doesn't let you change that.</p></div>
+      <div data-host="apache"><figure><figcaption>.htaccess, in the boing folder</figcaption><pre><code data-snippet="apache">AddType font/woff2 .woff2
+&lt;Files "Boing-VF.woff2"&gt;
+  Header set Cache-Control "public, max-age=31536000, immutable"
+  Header set Access-Control-Allow-Origin "*"
+&lt;/Files&gt;</code></pre></figure>
+        <p>This needs <code>mod_headers</code> turned on and <code>.htaccess</code> files allowed.</p></div>
+      <div data-host="nginx"><figure><figcaption>Inside your server block</figcaption><pre><code data-snippet="nginx">location = /boing/Boing-VF.woff2 {
+    types { font/woff2 woff2; }
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header Access-Control-Allow-Origin "*";
+}</code></pre></figure>
+        <p>Reload nginx afterwards.</p></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div><h2 id="s5">5. Check it</h2>
+      <p>Swap in your own address. Look for status 200, <code>font/woff2</code> and the headers you set.</p></div>
+    <div>
+      <figure><figcaption>Terminal</figcaption><pre><code data-snippet="check">curl -I https://example.com/boing/Boing-VF.woff2</code></pre></figure>
+      <table class="fixes">
+        <caption>If something looks wrong</caption>
+        <tr><th scope="row">A plain system font shows</th><td>The address is probably wrong. Open the browser's Network panel, reload, and look for a 404 on the font.</td></tr>
+        <tr><th scope="row">The console mentions CORS</th><td>The font is on another domain. Add the <code>Access-Control-Allow-Origin</code> header from step 4.</td></tr>
+        <tr><th scope="row">The font downloads twice</th><td>The preload address doesn't match <code>boing.css</code>, or <code>crossorigin</code> is missing from the preload line.</td></tr>
+        <tr><th scope="row">Letters look too heavy</th><td>The headline is bold. Set <code>font-weight: 400</code>.</td></tr>
+        <tr><th scope="row">The headline is missing</th><td>The script never ran. If your page adds its HTML with <code>innerHTML</code>, follow "If JavaScript builds your page" in step 3.</td></tr>
+        <tr><th scope="row">Nothing moves</th><td>Check whether your system is set to reduce motion, and that <code>boing.js</code> loads before your own script.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s6">
+    <div><h2 id="s6">Updating later</h2></div>
+    <p>Replace all three files together, because the script carries the font's letter widths and kerning. Then copy the new preload line from step 2. The code after <code>?v=</code> changes with each version of the font, so browsers fetch the new one instead of their saved copy.</p>
+  </section>
+</main>
+
+<footer class="bar">
+  <a href="index.html">Test page</a>
+  <a href="Boing-VF.ttf" download>TTF for design apps</a>
+</footer>
+<script src="boing.js"></script>
+<script src="hosting.js"></script>
+</body>
+</html>

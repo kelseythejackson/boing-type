@@ -1,0 +1,70 @@
+/* Boing motion system. Reusable: needs only this file, boing.js and the font. */
+@font-face {
+  font-family: "Boing";
+  src: url("Boing-VF.woff2?v=4c5de18e") format("woff2");
+  font-display: block;
+}
+@property --pill  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sqsh  { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --react { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.boing {
+  --enter: 600ms;
+  --exit: 300ms;
+  --stagger: 45ms;
+  --loop: 2.4s;
+  display: inline-flex;
+  font: 400 1em/1.1 "Boing", sans-serif;
+  white-space: nowrap;
+}
+/* The slot reserves space; the glyph stays centered in it, so a pill never jumps mid-swap. */
+.boing .slot {
+  display: flex;
+  justify-content: center;
+  width: calc(var(--adv) * 1em);
+  margin-left: calc(var(--kern, 0) * 1em);
+  transition: width var(--enter) cubic-bezier(.3, 1.3, .5, 1), margin-left var(--enter) ease-out;
+}
+.boing .letter {
+  --delay: calc(var(--i) * var(--stagger));
+  flex: none;
+  font-variation-settings: "PILL" var(--pill), "SQSH" calc(var(--sqsh) + var(--react));
+  transition: --react 240ms ease-out;
+}
+.boing .letter[data-state="in"] {
+  animation: boing-enter var(--enter) var(--delay) both;
+}
+.boing[data-idle] .letter[data-state="in"] {
+  animation:
+    boing-enter var(--enter) var(--delay) both,
+    boing-idle var(--loop) calc(var(--delay) + var(--enter)) ease-in-out infinite;
+}
+.boing .letter[data-state="out"] {
+  animation: boing-exit var(--exit) var(--delay) both;
+}
+.boing[data-offscreen] .letter { animation-play-state: paused; }
+
+/* PILL cannot pass its limits, so all overshoot lives on SQSH. */
+@keyframes boing-enter {
+  0%   { --pill: 100; --sqsh: 60;  animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  45%  { --pill: 0;   --sqsh: -60; animation-timing-function: ease-in-out; }
+  70%  { --pill: 0;   --sqsh: 28;  animation-timing-function: ease-in-out; }
+  87%  { --pill: 0;   --sqsh: -10; animation-timing-function: ease-in-out; }
+  100% { --pill: 0;   --sqsh: 0; }
+}
+/* Ends exactly where boing-enter starts. */
+@keyframes boing-exit {
+  0%   { --pill: 0;   --sqsh: 0;   animation-timing-function: ease-out; }
+  35%  { --pill: 0;   --sqsh: 45;  animation-timing-function: ease-in; }
+  100% { --pill: 100; --sqsh: 60; }
+}
+@keyframes boing-idle {
+  0%, 100% { --sqsh: 0; }
+  25% { --sqsh: 8; }
+  75% { --sqsh: -8; }
+}
+
+/* Still mode: set by the motion switch, which starts off when the system asks for less motion. */
+.boing[data-still] .letter { animation: none !important; transition: none; --react: 0 !important; }
+.boing[data-still] .slot { transition: none; }
+.boing[data-still] .letter[data-state="out"] { --pill: 100; }

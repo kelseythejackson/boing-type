@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="PILL" name="Pill" minimum="0" maximum="100" default="0"/>
+    <axis tag="SQSH" name="Squash" minimum="-100" maximum="100" default="0"/>
+  </axes>
+  <sources>
+    <source filename="Boing-Regular.ufo" name="Regular" familyname="Boing" stylename="Regular">
+      <info copy="1"/>
+      <location>
+        <dimension name="Pill" xvalue="0"/>
+        <dimension name="Squash" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="Boing-Tall.ufo" name="Tall" familyname="Boing" stylename="Tall">
+      <location>
+        <dimension name="Pill" xvalue="0"/>
+        <dimension name="Squash" xvalue="-100"/>
+      </location>
+    </source>
+    <source filename="Boing-Squashed.ufo" name="Squashed" familyname="Boing" stylename="Squashed">
+      <location>
+        <dimension name="Pill" xvalue="0"/>
+        <dimension name="Squash" xvalue="100"/>
+      </location>
+    </source>
+    <source filename="Boing-Pill.ufo" name="Pill" familyname="Boing" stylename="Pill">
+      <location>
+        <dimension name="Pill" xvalue="100"/>
+        <dimension name="Squash" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="Boing-PillTall.ufo" name="PillTall" familyname="Boing" stylename="PillTall">
+      <location>
+        <dimension name="Pill" xvalue="100"/>
+        <dimension name="Squash" xvalue="-100"/>
+      </location>
+    </source>
+    <source filename="Boing-PillFlat.ufo" name="PillFlat" familyname="Boing" stylename="PillFlat">
+      <location>
+        <dimension name="Pill" xvalue="100"/>
+        <dimension name="Squash" xvalue="100"/>
+      </location>
+    </source>
+  </sources>
+</designspace>

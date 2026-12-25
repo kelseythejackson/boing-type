@@ -1,0 +1,69 @@
+:root {
+  --ink: #211c2b; --soft: #625b70; --line: #c9c3d3; --chip: #e9e5ef; --hot: #ff4a1c;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0 clamp(16px, 2.4vw, 36px); color: var(--ink);
+  background: linear-gradient(160deg, #f6f3fb, #fbf3f1 45%, #f0f7f3) fixed;
+  font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.bar { display: flex; align-items: center; gap: 8px; padding: 14px 0; font: 13px/1 var(--mono); }
+.bar .switch { margin-left: auto; }
+.tag { background: var(--chip); padding: 8px 10px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+footer.bar { gap: 24px; padding: 28px 0 36px; border-top: 1px solid var(--line); }
+footer a { color: inherit; text-underline-offset: 4px; padding: 6px 0; }
+
+.stage { display: grid; place-items: center; min-height: min(68svh, 46vw); padding: 2vw 0; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
+h1 { margin: 0; font-size: min(91vw / var(--fit, 3.3), 62svh); transition: font-size 600ms cubic-bezier(.3, 1, .5, 1); line-height: 1; color: var(--hot); }
+
+button {
+  font: 500 15px/1 inherit; font-family: inherit; color: var(--ink); background: none;
+  min-height: 44px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 99px; cursor: pointer;
+}
+button:hover { background: var(--ink); color: #fff; }
+.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.switch:has(:disabled) { opacity: .5; cursor: default; }
+.switch input {
+  appearance: none; width: 38px; height: 22px; margin: 0; border: 1px solid var(--ink); border-radius: 99px; cursor: inherit;
+  background: radial-gradient(circle at 10px 50%, var(--ink) 6.5px, transparent 7px);
+}
+.switch input:checked { background: radial-gradient(circle at 26px 50%, #fff 6.5px, transparent 7px) var(--ink); }
+
+.controls { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
+.controls > div { padding: 20px 24px 22px; border-left: 1px solid var(--line); }
+.controls > div:first-child { padding-left: 0; border: 0; }
+.controls p { margin: 12px 0 0; max-width: 30ch; color: var(--soft); font-size: 15px; }
+
+h2 { margin: 0 0 24px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+.specimen { font-family: "Boing"; font-weight: 400; line-height: 1.1; white-space: nowrap; }
+.bench { display: grid; grid-template-columns: minmax(260px, 1fr) 2.4fr; gap: 5vw; align-items: center; padding: 72px 0; }
+.bench .specimen { font-size: min(8.6vw, 150px); line-height: 1; }
+.bench .specimen span { display: block; }
+
+.own { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.own input { font: 16px var(--mono); width: 19ch; min-height: 44px; padding: 0 14px; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 3px; }
+.own input::placeholder { color: var(--soft); }
+h1:has([data-still]) { transition: none; }
+.range { display: block; margin-bottom: 18px; font: 14px/1.4 var(--mono); }
+.range span { display: flex; justify-content: space-between; }
+.range input { width: 100%; height: 32px; margin: 0; accent-color: var(--hot); cursor: pointer; }
+pre { margin: 22px 0 0; font: 13px/1.6 var(--mono); color: var(--soft); white-space: pre-wrap; }
+
+.sizes { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; }
+th { font: 13px/1.4 var(--mono); text-align: left; color: var(--soft); padding: 0 40px 10px 0; white-space: nowrap; }
+td { padding: 8px 48px 8px 0; vertical-align: baseline; }
+tbody th { vertical-align: baseline; }
+
+@media (max-width: 860px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .controls > div { padding: 18px 16px 20px 0; border: 0; }
+  .bench { grid-template-columns: 1fr; padding: 48px 0; }
+  .bench .specimen { order: -1; font-size: 13.4vw; }
+}
