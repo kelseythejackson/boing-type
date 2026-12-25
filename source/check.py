@@ -84,11 +84,14 @@ def outlines(p):
         bad += [f"{g} {p}/{s}" for g in ABC if (g, p) not in KNOWN and crossings(flat(gs, g, 6))]
         bad += [f"{g} {p}/{s} width" for g in ABC if f["hmtx"][name(g)][0] != base[g]]
     return not bad, f"PILL {p}: no outline crosses itself{' (G exempt)' if ('G', p) in KNOWN else ''}, widths fixed {bad or ''}"
+def license(_):
+    f = TTFont(F); text = f["name"].getDebugName(13) or ""
+    return "Open Font License" in text and f["OS/2"].fsType == 0, "font carries its open license and has no embedding limits"
 def run(job): return globals()[job[0]](job[1])
 
 if __name__ == "__main__":
     from multiprocessing import Pool, cpu_count
-    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0)] + [("outlines", p) for p in range(0, 101, 10)]
+    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0), ("license", 0)] + [("outlines", p) for p in range(0, 101, 10)]
     with Pool(max(1, cpu_count()//2)) as pool:
         for r in pool.imap(run, jobs): report(*r)
     raise SystemExit(not ok)

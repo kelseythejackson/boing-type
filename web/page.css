@@ -15,7 +15,7 @@ body {
 .bar { display: flex; align-items: center; gap: 8px; padding: 14px 0; font: 13px/1 var(--mono); }
 .bar .switch { margin-left: auto; }
 .tag { background: var(--chip); padding: 8px 10px; border-radius: 3px; font-variant-numeric: tabular-nums; }
-footer.bar { gap: 24px; padding: 28px 0 36px; border-top: 1px solid var(--line); }
+footer.bar { flex-wrap: wrap; gap: 8px 24px; padding: 28px 0 36px; border-top: 1px solid var(--line); }
 footer a { color: inherit; text-underline-offset: 4px; padding: 6px 0; }
 
 .stage { display: grid; place-items: center; min-height: min(68svh, 46vw); padding: 2vw 0; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }

@@ -1,3 +1,4 @@
+/*! Boing | Copyright (c) 2026 Kelsey Jackson | MIT license | https://github.com/kelseythejackson/boing-type */
 /* Boing runtime: splits a word into letters and runs enter, exit, morph and pointer response. */
 class Boing {
   // Advance widths in em. build.sh rewrites this line from the font.

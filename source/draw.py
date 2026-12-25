@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Kelsey Jackson. The letter drawings are font source: SIL Open Font License 1.1.
 """Draws A-Z and 0-9 as six compatible UFO masters plus a designspace.
 
 Each letter is a function of width, height, stem and bar, so squashed letters
@@ -649,7 +650,12 @@ def main():
         i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -160
         i.openTypeOS2WinDescent = 160
         i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0
-        i.versionMajor, i.versionMinor = 0, 400   # three decimals: 0.400 is release 0.4
+        i.versionMajor, i.versionMinor = 0, 401   # three decimals: 0.401 is release 0.4.1
+        i.copyright = "Copyright (c) 2026 Kelsey Jackson (https://github.com/kelseythejackson/boing-type)"
+        i.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+                                 "This license is available with a FAQ at: https://openfontlicense.org")
+        i.openTypeNameLicenseURL = "https://openfontlicense.org"
+        i.openTypeOS2Type = []      # no embedding limits; the build tool would otherwise restrict it
         sp = f.newGlyph("space"); sp.width, sp.unicodes = 260, [32]
         for ch in sorted(LETTERS):
             g = f.newGlyph(name(ch)); g.unicodes = sorted({ord(ch), ord(ch.lower())})

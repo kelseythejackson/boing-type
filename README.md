@@ -21,3 +21,14 @@ and the `?v=` code on the font's address, so browsers fetch a changed font.
 
 On GitHub, `.github/workflows/font.yml` builds and checks the font on every pull request and every push to `main`.
 It also fails if `web/` is out of date, so run `./build.sh` before committing a change to `source/`.
+
+## License
+
+- **Font:** [SIL Open Font License 1.1](OFL.txt). Covers `web/Boing-VF.*` and its source: `source/draw.py`,
+  `source/kerning.json` and `source/masters/`.
+- **Code:** [MIT](LICENSE-MIT.txt). Covers everything else.
+
+You can use Boing in personal and commercial work, and change and share it. You can't sell the font by itself,
+and changed versions of the font must keep the same license.
+
+Release notes are in the [changelog](CHANGELOG.md).
