@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="images/boing-still.png">
+  <img src="images/boing.gif" alt="The word BOING on five colored tiles. Each letter squashes, stretches and hops in turn." width="640">
+</picture>
+
 # Boing
 
 An animated variable font with capitals A to Z and numerals 0 to 9, and its website.
@@ -43,6 +48,7 @@ Without a bundler, download the [repository](https://github.com/kelseythejackson
 | `web/night.js` | Night mode for the landing page and the guide |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
+| `images/` | The animation at the top of this page, and a still version for people who reduce motion |
 | `npm/`, `package.json` | The npm package. `npm test` makes `dist/` from `web/` and tests it; `npm pack` makes a file to install elsewhere |
 | `source/draw.py` | Letter drawings; edit widths and stems in `LETTERS` |
 | `source/kerning.json` | Pair kerning, in units per 1000 em. Edit by hand, or regenerate with `source/kern.py` (this replaces manual edits) |
