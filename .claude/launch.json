@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "boing-type",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5202", "--directory", "web"],
+      "port": 5202
+    }
+  ]
+}
