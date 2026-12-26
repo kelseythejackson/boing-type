@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", CHARS = LETTERS + `.,:;'"-+/()#!?&`;      // the last three get wide keys
+const tidy = text => [...text.toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const still = () => word.still;
@@ -16,10 +17,15 @@ function measure() {
   cap = clamp(Math.floor(W * Math.max(120, H - top) * (W < 760 ? .55 : .8) / (S * S * .6)), 16, 60);
   pit.style.fontSize = S + "px";
 }
-function add(ch = CHARS[Math.random() * 36 | 0], x = rnd(S, W - S), y = -S, vx = rnd(-120, 120), vy = 0) {
+// Small marks sit high or low in their box: [radius, shift up], in em, so they tumble around their own middle
+const SMALL = { ".": [.14, .26], ",": [.18, .3], ":": [.24, 0], ";": [.26, .08], "'": [.16, -.21], '"': [.22, -.21], "-": [.17, 0] };
+const POUR = LETTERS + "!?&#";
+const radius = ch => S * (SMALL[ch]?.[0] ?? clamp(Boing.ADV[ch] * .52, .3, .46));
+function add(ch = POUR[Math.random() * POUR.length | 0], x = rnd(S, W - S), y = -S, vx = rnd(-120, 120), vy = 0) {
   const el = document.createElement("span");
   el.textContent = ch; el.style.color = PAINT[n++ % PAINT.length]; pit.append(el);
-  bodies.push({ el, x, y, vx, vy, a: rnd(-.6, .6), w: rnd(-2, 2), r: S * clamp(Boing.ADV[ch] * .52, .3, .46), q: 0, qv: 0, shown: null });
+  const up = SMALL[ch]?.[1] ?? 0; el.style.padding = `${Math.max(0, -up) * 2}em 0 ${Math.max(0, up) * 2}em`;
+  bodies.push({ el, x, y, vx, vy, a: rnd(-.6, .6), w: rnd(-2, 2), r: radius(ch), q: 0, qv: 0, shown: null });
   while (bodies.length > cap) bodies.shift().el.remove();
   wake();
 }
@@ -89,17 +95,18 @@ hero.onclick = e => {
 };
 addEventListener("keydown", e => {
   document.documentElement.classList.add("has-keys");   // phones show the typing switch once a keyboard is used
-  if ($("shortcuts").getAttribute("aria-checked") !== "true" || e.metaKey || e.ctrlKey || e.altKey || !onscreen || e.target.matches("input") || !/^[a-z0-9]$/i.test(e.key)) return;
-  add(e.key.toUpperCase());
+  if ($("shortcuts").getAttribute("aria-checked") !== "true" || e.metaKey || e.ctrlKey || e.altKey || !onscreen || e.target.matches("input") || e.key.length !== 1 || !tidy(e.key)) return;
+  if (/['/]/.test(e.key)) e.preventDefault();       // Firefox opens its search bar on these
+  add(tidy(e.key));
 });
 $("shortcuts").onclick = e => {
   const on = e.currentTarget.getAttribute("aria-checked") !== "true";
   e.currentTarget.setAttribute("aria-checked", on);
-  $("hint").textContent = on ? "Press any letter or number key." : "Click the big letters.";
+  $("hint").textContent = on ? "Press almost any key." : "Click the big letters.";
 };
 function pour(k) { for (let i = 0; i < k; i++) still() ? add() : setTimeout(add, i * 70); }
 $("drop").onclick = () => pour(8);
-let resize; addEventListener("resize", () => { clearTimeout(resize); resize = setTimeout(() => { const w = W; measure(); if (w !== W) bodies.forEach(b => { b.r = S * clamp(Boing.ADV[b.el.textContent] * .52, .3, .46); b.x *= W / w; }); while (bodies.length > cap) bodies.shift().el.remove(); wake(); }, 150); });
+let resize; addEventListener("resize", () => { clearTimeout(resize); resize = setTimeout(() => { const w = W; measure(); if (w !== W) bodies.forEach(b => { b.r = radius(b.el.textContent); b.x *= W / w; }); while (bodies.length > cap) bodies.shift().el.remove(); wake(); }, 150); });
 
 /* Squeeze */
 let sq = 0, pl = 0, drag = null, back = 0;
@@ -122,7 +129,7 @@ show();
 const fit = w => $("say").parentNode.style.setProperty("--fit", Math.max(2.4, w ? Boing.width(w) : 0));
 fit("HELLO");
 $("own").oninput = e => {
-  const v = e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""), old = say.typed ?? "";
+  const v = e.target.value = tidy(e.target.value), old = say.typed ?? "";
   say.typed = v; fit(v); tell(v || "HELLO", 700);
   if (!v) return say.morph("HELLO"), fit("HELLO");
   if (old && v.length === old.length + 1 && v.startsWith(old) && say.word === old && say.letters.length === old.length) {
@@ -141,13 +148,15 @@ function tell(w, wait = 0) {
   $("say-text").textContent = w.toLowerCase();      // lowercase, so it is read as a word and not spelled out
   clearTimeout(telling); telling = setTimeout(() => $("status").textContent = `The word is now ${w.toLowerCase()}`, wait);
 }
+const SPOKEN = { ".": "period", ",": "comma", ":": "colon", ";": "semicolon", "'": "apostrophe", '"': "quotation mark", "-": "hyphen", "+": "plus", "/": "slash",
+  "(": "left parenthesis", ")": "right parenthesis", "#": "number sign", "!": "exclamation point", "?": "question mark", "&": "ampersand" };
 const TILES = [0, 1, 2, 3, 4, 5, 6].map(i => [`var(--b${i})`, `var(--f${i})`]);
-$("board").innerHTML = [...CHARS].map((c, i) => { const [bg, fg] = TILES[(i * 3 + (i / 9 | 0)) % 7]; return `<button class="key" style="--bg:${bg};--fg:${fg}"><span>${c}</span></button>`; }).join("");
+$("board").innerHTML = [...CHARS].map((c, i) => { const [bg, fg] = TILES[(i * 3 + (i / 9 | 0)) % 7]; return `<button class="key"${SPOKEN[c] ? ` aria-label="${SPOKEN[c]}"` : ""} style="--bg:${bg};--fg:${fg}"><span>${c === "&" ? "&amp;" : c}</span></button>`; }).join("");
 $("board").onclick = e => {
   const k = e.target.closest(".key"); if (!k) return;
   k.classList.remove("hit"); const s = k.firstChild; s.style.animation = "none"; s.offsetWidth; s.style.animation = ""; k.classList.add("hit");
   if ($("sound").getAttribute("aria-checked") !== "true") return;
-  audio ??= new AudioContext(); const i = CHARS.indexOf(k.textContent), t = audio.currentTime, o = audio.createOscillator(), v = audio.createGain();
+  audio ??= new AudioContext(); const i = CHARS.indexOf(k.textContent) % 36, t = audio.currentTime, o = audio.createOscillator(), v = audio.createGain();
   const f = 130 * 2 ** ([0, 2, 4, 7, 9][i % 5] / 12 + (i / 5 | 0) / 2.6);
   o.type = "triangle"; o.frequency.setValueAtTime(f * .6, t); o.frequency.exponentialRampToValueAtTime(f * 1.5, t + .07); o.frequency.exponentialRampToValueAtTime(f, t + .22);
   v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(.22, t + .015); v.gain.exponentialRampToValueAtTime(.0001, t + .45);

@@ -1,7 +1,7 @@
 """Measures the gap between neighbouring letters, including while they squash at different moments."""
 import draw
 
-ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+ABC = draw.CHARS
 STEP, REACH = 10, 3                 # band height; bands above and below that count as close
 SQUASH = (-100, -50, 0, 50, 100)
 _master = {m[2]: m for m in draw.MASTERS if m[1] == 0}
@@ -9,8 +9,8 @@ _master = {m[2]: m for m in draw.MASTERS if m[1] == 0}
 def _outline(g, s):
     """Letter outline at PILL 0 and any SQSH, as points."""
     adv, c0 = draw.draw(g, _master[0]); far = draw.draw(g, _master[100 if s > 0 else -100])[1]; t = abs(s)/100
-    pts = []
-    for (a, _), (b, _) in zip(c0[0], far[0]):
+    pts = []; n = draw.outers(g)
+    for (a, _), (b, _) in zip(sum(c0[:n], []), sum(far[:n], [])):
         q = [tuple(a[i][j]+(b[i][j]-a[i][j])*t for j in (0, 1)) for i in range(4)]
         for u in (i/60 for i in range(60)):
             pts.append(tuple((1-u)**3*q[0][j]+3*u*(1-u)**2*q[1][j]+3*u*u*(1-u)*q[2][j]+u**3*q[3][j] for j in (0, 1)))
@@ -39,8 +39,8 @@ def moving_clearance(a, b):
     return min(clearance(a, b, x, y) for x in SQUASH for y in SQUASH)
 
 def openness(a, b, depth=150):
-    """Average white space between two letters at rest. Deep notches count only so far."""
+    """Average white space between two letters at rest. Deep notches and empty rows count only so far."""
     A, B = SIDES[a, 0], SIDES[b, 0]
     ra = min(v[1] for v in A.values()); lb = min(v[0] for v in B.values())
     rows = range(1, draw.CAP//STEP)
-    return sum(min(A[k][1], ra+depth)+min(B[k][0], lb+depth) for k in rows)/len(rows)
+    return sum((min(A[k][1], ra+depth) if k in A else ra+depth)+(min(B[k][0], lb+depth) if k in B else lb+depth) for k in rows)/len(rows)

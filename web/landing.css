@@ -400,6 +400,12 @@ input[type="range"]::-moz-range-thumb {
 .key:hover {
   scale: 1;
 }
+/* 48 keys fill whole rows of 9 or 6, so three wide ones finish the board either way */
+.key:nth-last-child(-n + 3) {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  border-radius: 12% / 24%;
+}
 .key:hover span,
 .key.hit span {
   animation: poke 620ms both;

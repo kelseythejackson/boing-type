@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const WORDS = ["BOING", "JUMPY", "QUICK", "WALTZ", "FEVER", "SHADY", "BOXER", "13579", "24680"];   // every character appears at least once
+const WORDS = ["BOING", "JUMPY", "QUICK", "WALTZ", "FEVER", "SHADY", "BOXER", "13579", "24680", "WHAT?!", "(R&B)", '"IT\'S"', "#1-2+3", "A/B:C;", "YES.,"];   // every character appears at least once
 let at = 0, out = false, current = WORDS[0];
 
 const fit = () => $("word").parentNode.style.setProperty("--fit", Boing.width(current));
@@ -16,7 +16,7 @@ function label() {
 $("toggle").onclick = () => { out = !out; out ? word.exit() : word.enter(); label(); };
 function change(to) { current = to; out = false; word.morph(to); fit(); label(); }
 $("morph").onclick = () => { at = (at + 1) % WORDS.length; change(WORDS[at]); };
-$("own").oninput = e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+$("own").oninput = e => e.target.value = [...e.target.value.toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
 $("own-form").onsubmit = e => { e.preventDefault(); if ($("own").value) change($("own").value); };
 $("idle").onchange = e => word.idle = e.target.checked;
 

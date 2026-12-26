@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Kelsey Jackson. The letter drawings are font source: SIL Open Font License 1.1.
-"""Draws A-Z and 0-9 as six compatible UFO masters plus a designspace.
+"""Draws A-Z, 0-9 and punctuation as six compatible UFO masters plus a designspace.
 
 Each letter is a function of width, height, stem and bar, so squashed letters
 are redrawn with sensible stroke weights instead of being scaled.
@@ -450,6 +450,114 @@ def nine(W, H, S, T, r):            # six, turned half way round
     turn = lambda segs: [(tuple((W-x, H-y) for x, y in s), o) for s, o in segs]
     return turn(outer), [turn(h) for h in holes]
 
+# ---------- punctuation. These return ([outer contours], [counters]); every outer becomes the whole pill ----------
+DOT = .272                              # dot height, as a share of the cap height
+
+def spin(segs, W, H): return [(tuple((W-x, H-y) for x, y in s), o) for s, o in segs]
+
+def dot(x0, x1, y0, H): return oval(x0, y0-H*.008, x1, y0+H*(DOT-.008))
+
+def wedge(W, H, lo, hi, base):              # comma and quote: leans, thick at the top
+    r = min(W*.34, (hi-lo)*.26)
+    return polygon([(0, lo, r*.8, 1), (W*base, lo, r*.8, 1), (W, hi, r, 1), (W*.17, hi, r, 1)])
+
+def period(W, H, S, T, r): return [dot(0, W, 0, H)], []
+
+def comma(W, H, S, T, r):  return [wedge(W, H, -H*.150, H*.265, .56)], []
+
+def colon(W, H, S, T, r):  return [dot(0, W, H*.07, H), dot(0, W, H*.56, H)], []
+
+def semicolon(W, H, S, T, r):   return [wedge(W, H, -H*.090, H*.325, .56), dot(W*.04, W, H*.56, H)], []
+
+def quote(W, H, S, T, r):  return [wedge(W, H, H*.60, H, .60)], []
+
+def dquote(W, H, S, T, r):
+    w = W*.44; a = wedge(w, H, H*.60, H, .60)
+    return [a, [(tuple((x+W-w, y) for x, y in s), o) for s, o in a]], []
+
+def bang(W, H, S, T, r):
+    a = W*.13
+    return [polygon([(a, H*.378, r*.9, 1), (W-a, H*.378, r*.9, 1), (W, H, r, 1), (0, H, r, 1)]), dot(W*.02, W*.98, 0, H)], []
+
+def question(W, H, S, T, r):
+    c, R, l, y = W*.490, W, W*.325, H*.352; po, pi = (W*.010, H*.755), (W*.300, H*.715); d = T*.5; q = r*.85; e = l+S*.98; b = H*.470
+    p = Path((l+q, y)); p.line((e-q, y)); p.curve((e-q*.42, y), (e, y+q*.42), (e, y+q))
+    p.line((e, b-H*.012), outer=False); p.curve((e, b+H*.004), (e+W*.012, b+H*.012), (e+W*.040, b+H*.020), outer=False)
+    p.curve((W*.880, H*.520), (R, H*.610), (R, H*.742))
+    p.curve((R, H*.905), (W*.78, H*1.012), (c, H*1.012), halve=True)
+    p.curve((W*.240, H*1.012), (W*.055, H*.920), po, halve=True)
+    p.curve((po[0]-d*.22, po[1]-d*.98), (pi[0]-d*.42, pi[1]-d*.80), pi)
+    p.curve((W*.335, H-T-H*.012), (W*.405, H-T*.98), (c, H-T*.98))
+    p.curve((W*.595, H-T*.98), (R-S, H*.805), (R-S, H*.742))
+    p.curve((R-S, H*.660), (W*.560, H*.625), (W*.440, H*.610))
+    p.curve((W*.360, H*.600), (l, H*.575), (l, H*.520))
+    p.line((l, y+q)); p.curve((l, y+q*.42), (l+q*.42, y), (l+q, y))
+    m = (l+e)/2; h = W*.178
+    return [p.segs, oval(m-h, -H*.010, m+h, H*.248)], []
+
+def hyphen(W, H, S, T, r):
+    a = min(r, T*.44); y = H*.5-T/2
+    return [polygon([(0, y, a, 1), (W, y, a, 1), (W, y+T, a, 1), (0, y+T, a, 1)])], []
+
+def plus(W, H, S, T, r):
+    c, y, v, t, h = W/2, H*.5, S/2, T/2, H*.345; a, b, q = min(r, T*.44), min(r, S*.42), r*.2
+    return [polygon([(c-v, y-h, b, 1), (c+v, y-h, b, 1), (c+v, y-t, q, 0), (W, y-t, a, 1), (W, y+t, a, 1), (c+v, y+t, q, 0),
+                     (c+v, y+h, b, 1), (c-v, y+h, b, 1), (c-v, y+t, q, 0), (0, y+t, a, 1), (0, y-t, a, 1), (c-v, y-t, q, 0)])], []
+
+def slash(W, H, S, T, r):
+    f = S*1.04
+    return [polygon([(0, 0, r, 1), (f, 0, r*.85, 1), (W, H, r, 1), (W-f, H, r*.85, 1)])], []
+
+def lparen(W, H, S, T, r):
+    f = S*.98; m = H/2; t = .25
+    inner = ((W, 0), (S+(W-S)*.42, H*.17), (S, H*.33), (S, m))
+    outer = ((W-f, 0), ((W-f)*.36, H*.15), (0, H*.32), (0, m))
+    up = lambda c: tuple((x, H-y) for x, y in c[::-1])
+    i1 = split(*inner, t)[1]; i2 = split(*up(inner), 1-t)[0]
+    o2 = split(*up(outer), 1-t)[0]; o1 = split(*outer, t)[1]
+    p = Path((W-f+r*.8, 0)); segs = p
+    def corner(c, e): a = segs.p; segs.curve(lerp(a, c, .58), lerp(e, c, .58), e)
+    p.line((W-r*.8, 0)); corner((W, 0), i1[0]); p.curve(*i1[1:]); p.curve(*i2[1:])
+    corner((W, H), (W-r*.8, H)); p.line((W-f+r*.8, H)); corner((W-f, H), o2[3])
+    p.curve(o2[2], o2[1], o2[0]); p.curve(o1[2], o1[1], o1[0]); corner((W-f, 0), (W-f+r*.8, 0))
+    return [p.segs], []
+
+def rparen(W, H, S, T, r): return [spin(lparen(W, H, S, T, r)[0][0], W, H)], []
+
+def ampersand(W, H, S, T, r):
+    p = Path((W*.370, -H*.012))
+    p.curve((W*.480, -H*.012), (W*.565, H*.025), (W*.635, H*.085))
+    p.curve((W*.668, H*.030), (W*.700, 0), (W*.765, 0), outer=False)
+    p.line((W-r, 0)); p.curve((W-r*.15, 0), (W+r*.10, r*.60), (W-r*.45, r*1.20))
+    p.line((W*.838, H*.262), outer=False)
+    p.curve((W*.900, H*.330), (W*.945, H*.410), (W*.965, H*.475))
+    p.curve((W*.980, H*.535), (W*.950, H*.565), (W*.900, H*.565))
+    p.line((W*.815, H*.565)); p.curve((W*.765, H*.565), (W*.752, H*.540), (W*.735, H*.490))
+    p.curve((W*.725, H*.455), (W*.712, H*.430), (W*.695, H*.402), outer=False)
+    p.line((W*.562, H*.548), outer=False)
+    p.curve((W*.655, H*.600), (W*.712, H*.680), (W*.712, H*.780))
+    p.curve((W*.712, H*.925), (W*.590, H*1.012), (W*.415, H*1.012), halve=True)
+    p.curve((W*.235, H*1.012), (W*.110, H*.920), (W*.110, H*.775), halve=True)
+    p.curve((W*.110, H*.700), (W*.140, H*.630), (W*.195, H*.560))
+    p.curve((W*.070, H*.495), (0, H*.400), (0, H*.275), outer=True)
+    p.curve((0, H*.100), (W*.145, -H*.012), (W*.370, -H*.012), halve=True)
+    k = Path((W*.515, H*.200))
+    k.curve((W*.470, H*.265), (W*.415, H*.345), (W*.360, H*.418))
+    k.curve((W*.342, H*.440), (W*.318, H*.436), (W*.300, H*.418))
+    k.curve((W*.258, H*.378), (W*.240, H*.335), (W*.240, H*.288))
+    k.curve((W*.240, H*.205), (W*.300, H*.165), (W*.385, H*.165))
+    k.curve((W*.440, H*.165), (W*.485, H*.178), (W*.515, H*.200))
+    return [p.segs], [k.segs, oval(W*.318, H*.660, W*.505, H*.862)]
+
+def number_sign(W, H, S, T, r):
+    v, h = S*.80, T*.84; a, b = min(r, h*.44), min(r, v*.42); q = r*.18
+    x1, x2 = W*.175, W*.825-v; y1, y2 = H*.205, H*.795-h; X1, X2 = x1+v, x2+v
+    n = lambda x, y: (x, y, q, 0)
+    P = [(x1, 0, b, 1), (X1, 0, b, 1), n(X1, y1), n(x2, y1), (x2, 0, b, 1), (X2, 0, b, 1), n(X2, y1), (W, y1, a, 1), (W, y1+h, a, 1), n(X2, y1+h),
+         n(X2, y2), (W, y2, a, 1), (W, y2+h, a, 1), n(X2, y2+h), (X2, H, b, 1), (x2, H, b, 1), n(x2, y2+h), n(X1, y2+h), (X1, H, b, 1), (x1, H, b, 1),
+         n(x1, y2+h), (0, y2+h, a, 1), (0, y2, a, 1), n(x1, y2), n(x1, y1+h), (0, y1+h, a, 1), (0, y1, a, 1), n(x1, y1)]
+    return [polygon(P)], [polygon([(X1, y1+h, q, 1), (x2, y1+h, q, 1), (x2, y2, q, 1), (X1, y2, q, 1)])]
+
 def on_hull(segs):
     """Mark the nodes that touch the letter's convex hull; everything else is a notch."""
     pts = [s[0] for s, _ in segs]; hull = []
@@ -504,7 +612,27 @@ LETTERS = {  # draw function, width, stem, bar, side bearing, vertical overshoot
     "8": (eight, 610, 186, 138, 36, 12),
     "9": (nine,  610, 188, 146, 36, 12),
 }
+MARKS = {  # draw function, width, stem, bar, side bearing, glyph name
+    ".": (period,      204, 204, 0,   34, "period"),
+    ",": (comma,       220, 212, 0,   32, "comma"),
+    ":": (colon,       204, 204, 0,   40, "colon"),
+    ";": (semicolon,   220, 212, 0,   38, "semicolon"),
+    "'": (quote,       200, 200, 0,   34, "quotesingle"),
+    '"': (dquote,      462, 200, 0,   34, "quotedbl"),
+    "-": (hyphen,      320, 0,   150, 40, "hyphen"),
+    "+": (plus,        510, 176, 150, 38, "plus"),
+    "/": (slash,       470, 186, 0,   26, "slash"),
+    "(": (lparen,      325, 186, 0,   36, "parenleft"),
+    ")": (rparen,      325, 186, 0,   36, "parenright"),
+    "#": (number_sign, 680, 172, 144, 34, "numbersign"),
+    "!": (bang,        232, 200, 0,   46, "exclam"),
+    "?": (question,    560, 188, 150, 34, "question"),
+    "&": (ampersand,   745, 180, 150, 30, "ampersand"),
+}
+CHARS = [*LETTERS, *MARKS]
+ALSO = {"'": "\u2018\u2019", '"': "\u201c\u201d", "-": "\u2013"}   # curly quotes and the en dash share a shape
 NAMES = dict(zip("0123456789", "zero one two three four five six seven eight nine".split()))
+NAMES.update({ch: row[5] for ch, row in MARKS.items()})
 name = lambda ch: NAMES.get(ch, ch)     # glyph name inside the font
 FLAGGED = set("BOING")   # outer nodes marked by hand; the rest use the convex hull
 
@@ -611,28 +739,44 @@ MASTERS = [("Regular",    0,   0, 1.00, 1.00, 1.00, 1.00, None),
            ("PillTall", 100, -100, 1, 1, 1, 1, (170, 430)),
            ("PillFlat", 100,  100, 1, 1, 1, 1, (270, 200))]
 
-def draw(letter, m):
-    fn, W, S, T, sb, ov = LETTERS[letter]
+def box(segs):
+    xs = [p[0] for s, _ in segs for p in (s[0], s[3])]; ys = [p[1] for s, _ in segs for p in (s[0], s[3])]
+    return min(xs), min(ys), max(xs), max(ys)
+
+def draw(ch, m):
+    """Advance width and contours. The first outers(ch) contours are ink, the rest are counters."""
+    fn, W, S, T, sb, ov = LETTERS[ch] if ch in LETTERS else (*MARKS[ch][:5], 0)
     adv = W+2*sb; cx = adv/2
     _, _, _, fw, fh, fs, ft, pill = m
     w, h, ov = W*fw, CAP*fh, ov*fh
-    stem = w if letter == "I" else S*fs
-    r = min(78, stem*.42)*(.88 if fh < 1 else 1)
+    stem = w if ch == "I" else S*fs
+    r = min(78, (stem or w)*.42)*(.88 if fh < 1 else 1)
     outer, counters = fn(w, h+2*ov, stem, T*ft, r)
+    parts = outer if ch in MARKS else [outer]
     shift = lambda segs: [(tuple((x+cx-w/2, y-ov) for x, y in s), o) for s, o in segs]
-    contours = [shift(outer)]+[shift(c) for c in counters]
     if pill:
-        if letter not in FLAGGED: outer = on_hull(outer)
-        where = assign(outer, w, h+2*ov, 0)
+        def close_outer(segs):
+            x0, y0, x1, y1 = (0, 0, w, h+2*ov) if ch in LETTERS else box(segs)     # a dot is measured in its own box
+            segs = [(tuple((x-x0, y-y0) for x, y in s), o) for s, o in segs]
+            if ch not in FLAGGED: segs = on_hull(segs)
+            return to_pill(segs, assign(segs, x1-x0, y1-y0, 0), *pill, cx)
         # Counters close, then turn slightly inside out. A flipped contour fills instead of
         # cutting, so rounding can never leave a pinhole in the finished pill.
         def close(c):
             xs = [s[0][0] for s, _ in c]; ys = [s[0][1] for s, _ in c]
             mx, my = (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
             return [(tuple((cx-.06*(x-mx), pill[1]/2+.06*(y-my)) for x, y in s), o) for s, o in c]
-        contours = [to_pill(outer, where, *pill, cx)]+[close(c) for c in counters]
+        ink, holes = [close_outer(p) for p in parts], [close(c) for c in counters]
+    else:
+        ink, holes = [shift(p) for p in parts], [shift(c) for c in counters]
     # counters run the other way so they cut holes
-    return adv, [contours[0]]+[[(s[::-1], o) for s, o in reversed(c)] for c in contours[1:]]
+    return adv, ink+[[(s[::-1], o) for s, o in reversed(c)] for c in holes]
+
+def outers(ch):
+    """How many separate pieces of ink a character has."""
+    if ch in LETTERS: return 1
+    fn, W, S, T = MARKS[ch][:4]
+    return len(fn(W, CAP, S, T, 78)[0])
 
 def main():
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
@@ -650,15 +794,15 @@ def main():
         i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -160
         i.openTypeOS2WinDescent = 160
         i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0
-        i.versionMajor, i.versionMinor = 0, 500   # three decimals: 0.500 is release 0.5.0
+        i.versionMajor, i.versionMinor = 0, 600   # three decimals: 0.600 is release 0.6.0
         i.copyright = "Copyright (c) 2026 Kelsey Jackson (https://github.com/kelseythejackson/boing-type)"
         i.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                                  "This license is available with a FAQ at: https://openfontlicense.org")
         i.openTypeNameLicenseURL = "https://openfontlicense.org"
         i.openTypeOS2Type = []      # no embedding limits; the build tool would otherwise restrict it
         sp = f.newGlyph("space"); sp.width, sp.unicodes = 260, [32]
-        for ch in sorted(LETTERS):
-            g = f.newGlyph(name(ch)); g.unicodes = sorted({ord(ch), ord(ch.lower())})
+        for ch in sorted(CHARS):
+            g = f.newGlyph(name(ch)); g.unicodes = sorted({ord(c) for c in ch+ch.lower()+ALSO.get(ch, "")})
             g.width, contours = draw(ch, m)
             pen = g.getPen()
             for c in contours:
@@ -668,7 +812,7 @@ def main():
                 pen.closePath()
         # the same in every master, so kerning never shifts while letters move
         f.kerning.update({(name(a), name(b)): k for a, row in kerning.items() for b, k in row.items()})
-        f.lib["public.glyphOrder"] = ["space", *map(name, sorted(LETTERS))]
+        f.lib["public.glyphOrder"] = ["space", *map(name, sorted(CHARS))]
         path = f"{OUT}/Boing-{m[0]}.ufo"; f.save(path)
         ds.addSource(SourceDescriptor(path=path, name=m[0], familyName="Boing", styleName=m[0],
                                       location={"Pill": m[1], "Squash": m[2]}, copyInfo=m[0] == "Regular"))

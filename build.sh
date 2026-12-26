@@ -14,14 +14,15 @@ import json, re, sys
 from fontTools.ttLib import TTFont
 hm = TTFont('web/Boing-VF.ttf')['hmtx']
 sys.path.insert(0, 'source')
-from draw import LETTERS, name
-adv = ', '.join(f"{c}: {hm[name(c)][0]/1000:g}" for c in LETTERS)
+from draw import CHARS, name
+key = lambda c: c if c.isalnum() else json.dumps(c)      # only punctuation needs quotes
+adv = ', '.join(f"{key(c)}: {hm[name(c)][0]/1000:g}" for c in CHARS)
 s = open('web/boing.js').read()
-s, n = re.subn(r'static ADV = \{.*?\};', 'static ADV = { ' + adv + ' };', s, flags=re.S)
+s, n = re.subn(r'static ADV = \{.*?\};', lambda _: 'static ADV = { ' + adv + ' };', s, flags=re.S)
 assert n == 1, 'ADV table not found in boing.js'
 kern = json.load(open('source/kerning.json'))
-rows = ', '.join(f"{a}: {{ " + ', '.join(f"{b}: {k}" for b, k in r.items()) + " }" for a, r in kern.items())
-s, n = re.subn(r'static KERN = \{.*\};', 'static KERN = { ' + rows + ' };', s)
+rows = ', '.join(f"{key(a)}: {{ " + ', '.join(f"{key(b)}: {k}" for b, k in r.items()) + " }" for a, r in kern.items())
+s, n = re.subn(r'static KERN = \{.*\};', lambda _: 'static KERN = { ' + rows + ' };', s)
 assert n == 1, 'KERN table not found in boing.js'
 open('web/boing.js', 'w').write(s)
 # Stamp the font's address with a code that changes only when the font does, so caches refresh.

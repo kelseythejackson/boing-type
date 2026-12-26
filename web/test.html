@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boing test page</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="Boing-VF.woff2?v=294842a6" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=a53c4233" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <header class="bar">
-  <span class="tag">Boing 0.5.0</span>
+  <span class="tag">Boing 0.6.0</span>
   <a class="tag" href="index.html">Home</a>
   <span class="tag" id="fps" title="Frames per second, measured in this tab">-- fps</span>
   <label class="switch"><input type="checkbox" id="motion" checked> Motion</label>
@@ -31,7 +31,7 @@
 
   <form class="own" id="own-form">
     <label for="own">Your text</label>
-    <input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A to Z, 0 to 9">
+    <input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Letters, 0-9, !?&amp;">
     <button>Set text</button>
   </form>
 
@@ -43,7 +43,7 @@
       <button id="reset">Reset to 0 / 0</button>
       <pre id="css"></pre>
     </div>
-    <div class="specimen" id="alphabet" role="img" aria-label="Capitals A to Z and numerals 0 to 9"><span>ABCDEFGHI</span><span>JKLMNOPQR</span><span>STUVWXYZ</span><span>0123456789</span></div>
+    <div class="specimen" id="alphabet" role="img" aria-label="Capitals A to Z, numerals 0 to 9 and punctuation"><span>ABCDEFGHI</span><span>JKLMNOPQR</span><span>STUVWXYZ</span><span>0123456789</span><span>.,:;'"-+/()#!?&amp;</span></div>
   </section>
 
   <section class="sizes" aria-labelledby="legibility">

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boing: a typeface that can’t sit still</title>
-<meta name="description" content="A free animated variable font for bouncy web headlines, with capitals A to Z and numerals 0 to 9.">
+<meta name="description" content="A free animated variable font for bouncy web headlines, with capitals, numerals and punctuation.">
 <script src="night.js"></script>
 <link rel="icon" href="data:,">
-<link rel="preload" href="Boing-VF.woff2?v=294842a6" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=a53c4233" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
 <link rel="stylesheet" href="landing.css">
 </head>
@@ -16,14 +16,14 @@
 <main>
 <section class="hero" id="hero">
   <nav aria-label="Main">
-    <strong class="tag">Boing 0.5.0</strong>
+    <strong class="tag">Boing 0.6.0</strong>
     <a class="wide" href="#squeeze">Squeeze</a><a class="wide" href="#type">Type</a><a class="wide" href="#keys">Play</a><a class="wide" href="#take">Get it</a>
     <button class="switch" id="night" role="switch" aria-checked="false">Night<i></i></button>
     <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
   </nav>
   <h1 id="start" tabindex="-1"><span class="sr">Boing</span><span class="boing" id="word" aria-hidden="true"></span></h1>
   <div class="pitch">
-    <div class="tagline"><p>A typeface that can’t sit still. <span class="mouse" id="hint">Press any letter or number key.</span><span class="touch">Tap the big letters.</span></p>
+    <div class="tagline"><p>A typeface that can’t sit still. <span class="mouse" id="hint">Press almost any key.</span><span class="touch">Tap the big letters.</span></p>
       <button class="switch" id="shortcuts" role="switch" aria-checked="true">Type to drop letters<i></i></button></div>
     <div class="acts"><button data-copy="npm install boing-type"><code>npm install boing-type</code></button><button class="btn light" id="drop">Drop more letters</button></div>
   </div>
@@ -43,11 +43,11 @@
   <div class="split"><h2>SAY SOMETHING</h2><p>Every letter closes into the same pill, so any word can turn into any other.</p></div>
   <div class="say"><span class="sr" id="say-text">hello</span><span class="boing" id="say" aria-hidden="true"></span></div>
   <form id="form"><label class="sr" for="own">Your word</label><input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type a word">
-    <button type="button" data-word="PARTY">PARTY</button><button type="button" data-word="PIZZA">PIZZA</button><button type="button" data-word="WOOHOO">WOOHOO</button></form>
+    <button type="button" data-word="PARTY!">PARTY!</button><button type="button" data-word="PIZZA?">PIZZA?</button><button type="button" data-word="WOOHOO!">WOOHOO!</button></form>
 </section>
 
 <section class="keys" id="keys">
-  <div class="split"><h2>36 THINGS TO POKE</h2><button class="switch" id="sound" role="switch" aria-checked="false">Sound<i></i></button></div>
+  <div class="split"><h2>51 THINGS TO POKE</h2><button class="switch" id="sound" role="switch" aria-checked="false">Sound<i></i></button></div>
   <div class="board" id="board"></div>
 </section>
 
@@ -62,7 +62,7 @@ const word = new Boing(element, "HELLO");
 word.idle = true;
 word.morph("PARTY");</code></pre>
       <button data-copy="npm install boing-type">Copy install command</button></div>
-    <div class="way"><h3>Just want the font?</h3><p>One variable file with every letter, number and squash. Free for personal and paid work.</p>
+    <div class="way"><h3>Just want the font?</h3><p>One variable file with every letter, number, mark and squash. Free for personal and paid work.</p>
       <div class="links"><a class="btn" href="Boing-VF.ttf" download>Download</a><a class="btn" style="background:var(--mint);color:var(--ink)" href="hosting.html">Hosting guide</a></div></div>
   </div>
   <div class="bye"><span class="boing" id="bye" aria-hidden="true"></span></div>

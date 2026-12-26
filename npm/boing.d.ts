@@ -2,7 +2,7 @@
 export declare class Boing {
   /**
    * Draws a word inside an element, replacing what's there. Give the element the class `boing`.
-   * @param word One word, A to Z and 0 to 9. Lowercase shows as capitals.
+   * @param word One word, using A to Z, 0 to 9 and `. , : ; ' " - + / ( ) # ! ? &`. Lowercase shows as capitals, and curly quotes as straight ones.
    * @throws {TypeError} If the element is missing or there is no word.
    * @throws {RangeError} If the font can't show a character. The message names it.
    */
@@ -40,7 +40,7 @@ export declare class Boing {
 
   /** Width of a word in em, for fitting it to a space. */
   static width(word: string | number): number;
-  /** Kerning between two capitals or numerals in em. */
+  /** Kerning between two characters in em. Give letters as capitals. */
   static kern(a: string | undefined, b: string): number;
   /** Advance widths in em. */
   static readonly ADV: Readonly<Record<string, number>>;

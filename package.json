@@ -1,7 +1,7 @@
 {
   "name": "boing-type",
-  "version": "0.5.0",
-  "description": "An animated variable font for bouncy web headlines: capitals A to Z and numerals 0 to 9",
+  "version": "0.6.0",
+  "description": "An animated variable font for bouncy web headlines: capitals, numerals and punctuation",
   "keywords": ["font", "variable-font", "typeface", "animation", "headline"],
   "license": "(MIT AND OFL-1.1)",
   "author": "Kelsey Jackson",

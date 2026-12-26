@@ -3,12 +3,14 @@ import json, re, sys
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont as inst
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+sys.path.insert(0, "source")
+from draw import CHARS, name, outers
 F = "web/Boing-VF.ttf"
 def flat(gs, g, steps=40):
-    """Outer contour as points sampled along the curves."""
-    pen = DecomposingRecordingPen(gs); gs[name(g)].draw(pen); pts = []; cur = None
+    """Each piece of ink as points sampled along the curves. Counters are left out."""
+    pen = DecomposingRecordingPen(gs); gs[name(g)].draw(pen); out = []; cur = None
     for op, a in pen.value:
-        if op == "moveTo": cur = a[0]; pts.append(cur)
+        if op == "moveTo": cur = a[0]; pts = [cur]; out.append(pts)
         elif op == "lineTo":
             pts += [tuple(cur[k]+(a[0][k]-cur[k])*t/steps for k in (0, 1)) for t in range(1, steps+1)]; cur = a[0]
         elif op == "qCurveTo":
@@ -16,11 +18,9 @@ def flat(gs, g, steps=40):
             for i, c in enumerate(off):
                 e = a[-1] if i == len(off)-1 else tuple((c[k]+off[i+1][k])/2 for k in (0, 1))
                 pts += [tuple((1-u)**2*cur[k]+2*u*(1-u)*c[k]+u*u*e[k] for k in (0, 1)) for u in (t/steps for t in range(1, steps+1))]; cur = e
-        elif op == "closePath": break
-    return pts
-sys.path.insert(0, "source")
-from draw import name
-ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    return out[:OUTERS[g]]
+ABC = CHARS
+OUTERS = {g: outers(g) for g in ABC}
 ok = True
 def report(good, msg):
     global ok; ok &= good; print("PASS" if good else "FAIL", msg)
@@ -45,12 +45,13 @@ at = lambda p, s: inst(TTFont(F), {"PILL": p, "SQSH": s})
 
 def pill(sq):
     gs = at(100, sq).getGlyphSet(); far = {}
-    ref = [(x-base["I"]/2, y) for x, y in flat(gs, "I", 24)]
+    ref = [(x-base["I"]/2, y) for x, y in flat(gs, "I", 24)[0]]
     for g in ABC:
-        pts = [(x-base[g]/2, y) for x, y in flat(gs, g, 12)]
-        far[g] = max(min(((x-a)**2+(y-b)**2)**.5 for a, b in ref) for x, y in pts)
+        for i, part in enumerate(flat(gs, g, 12)):
+            pts = [(x-base[g]/2, y) for x, y in part]
+            far[g+(f" part {i+1}" if i else "")] = max(min(((x-a)**2+(y-b)**2)**.5 for a, b in ref) for x, y in pts)
     w = max(far, key=far.get)
-    return far[w] < 6, f"same pill in all 36 characters at SQSH {sq}: worst gap {far[w]:.1f} units ({w})"
+    return far[w] < 6, f"same pill in all {len(ABC)} characters at SQSH {sq}: worst gap {far[w]:.1f} units ({w})"
 def pairs(_):
     """Kerned gaps with the two letters at any mix of five squash positions."""
     from spacing import moving_clearance, clearance
@@ -59,7 +60,7 @@ def pairs(_):
     move = {a+b: moving_clearance(a, b)+kern(a, b) for a in ABC for b in ABC}
     rest = min(clearance(a, b)+kern(a, b) for a in ABC for b in ABC)
     t = sorted(move, key=move.get)[:5]
-    return move[t[0]] > 0 and rest >= 50, (f"no kerned pair touches in 1,296 pairs x 25 squash mixes: tightest "
+    return move[t[0]] > 0 and rest >= 50, (f"no kerned pair touches in {len(ABC)**2:,} pairs x 25 squash mixes: tightest "
         + ", ".join(f"{x} {move[x]:.0f}" for x in t) + f"; tightest at rest {rest:.0f}")
 def kerning(_):
     """The font's GPOS table, the JSON and boing.js must agree."""
@@ -73,7 +74,8 @@ def kerning(_):
             for g, ps in zip(st.Coverage.glyphs, st.PairSet):
                 for r in ps.PairValueRecord: font.setdefault((g, r.SecondGlyph), r.Value1.XAdvance)
     line = re.search(r"static KERN = \{(.*)\};", open("web/boing.js").read())[1]
-    js = {(name(a), name(b)): int(v) for a, row in re.findall(r"(\w): \{(.*?)\}", line) for b, v in re.findall(r"(\w): (-?\d+)", row)}
+    rows = json.loads("{"+re.sub(r'(^|[{ ])(\w): ', r'\1"\2": ', line)+"}")       # put quotes back on the plain keys
+    js = {(name(a), name(b)): v for a, row in rows.items() for b, v in row.items()}
     return k == font == js, f"kerning matches in font ({len(font)}), script ({len(js)}) and source ({len(k)})"
 # The gap under G's bar closes by overlapping ink with ink, which still fills solid.
 KNOWN = {("G", p) for p in (60, 70, 80, 90)}
@@ -81,7 +83,7 @@ def outlines(p):
     bad = []
     for s in (-100, -50, 0, 50, 100):
         f = at(p, s); gs = f.getGlyphSet()
-        bad += [f"{g} {p}/{s}" for g in ABC if (g, p) not in KNOWN and crossings(flat(gs, g, 6))]
+        bad += [f"{g} {p}/{s}" for g in ABC if (g, p) not in KNOWN and any(crossings(part) for part in flat(gs, g, 6))]
         bad += [f"{g} {p}/{s} width" for g in ABC if f["hmtx"][name(g)][0] != base[g]]
     return not bad, f"PILL {p}: no outline crosses itself{' (G exempt)' if ('G', p) in KNOWN else ''}, widths fixed {bad or ''}"
 def license(_):

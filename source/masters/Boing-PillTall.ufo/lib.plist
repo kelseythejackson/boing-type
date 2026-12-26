@@ -5,6 +5,18 @@
     <key>public.glyphOrder</key>
     <array>
       <string>space</string>
+      <string>exclam</string>
+      <string>quotedbl</string>
+      <string>numbersign</string>
+      <string>ampersand</string>
+      <string>quotesingle</string>
+      <string>parenleft</string>
+      <string>parenright</string>
+      <string>plus</string>
+      <string>comma</string>
+      <string>hyphen</string>
+      <string>period</string>
+      <string>slash</string>
       <string>zero</string>
       <string>one</string>
       <string>two</string>
@@ -15,6 +27,9 @@
       <string>seven</string>
       <string>eight</string>
       <string>nine</string>
+      <string>colon</string>
+      <string>semicolon</string>
+      <string>question</string>
       <string>A</string>
       <string>B</string>
       <string>C</string>

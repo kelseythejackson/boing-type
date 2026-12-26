@@ -5,8 +5,8 @@
 
 # Boing
 
-An animated variable font with capitals A to Z and numerals 0 to 9, and its website.
-Lowercase keys type the same capitals. There is no punctuation yet.
+An animated variable font with capitals A to Z, numerals 0 to 9 and punctuation, and its website.
+Lowercase keys type the same capitals. The marks are `. , : ; ' " - + / ( ) # ! ? &`, and curly quotes work too.
 
 ## Use it
 
@@ -50,7 +50,7 @@ Without a bundler, download the [repository](https://github.com/kelseythejackson
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
 | `images/` | The animation at the top of this page, and a still version for people who reduce motion |
 | `npm/`, `package.json` | The npm package. `npm test` makes `dist/` from `web/` and tests it; `npm pack` makes a file to install elsewhere |
-| `source/draw.py` | Letter drawings; edit widths and stems in `LETTERS` |
+| `source/draw.py` | Letter drawings; edit widths and stems in `LETTERS` and `MARKS` |
 | `source/kerning.json` | Pair kerning, in units per 1000 em. Edit by hand, or regenerate with `source/kern.py` (this replaces manual edits) |
 | `source/masters/` | Six UFO masters and a designspace, for opening in a font editor. `build.sh` regenerates them, so copy them elsewhere before editing by hand |
 
