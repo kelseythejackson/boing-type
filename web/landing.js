@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", CHARS = LETTERS + `.,:;'"-+/()#!?&`;      // the last three get wide keys
-const tidy = text => [...text.toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
+const tidy = text => [...text.replace(/\s+/g, " ").toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const still = () => word.still;
@@ -95,7 +95,7 @@ hero.onclick = e => {
 };
 addEventListener("keydown", e => {
   document.documentElement.classList.add("has-keys");   // phones show the typing switch once a keyboard is used
-  if ($("shortcuts").getAttribute("aria-checked") !== "true" || e.metaKey || e.ctrlKey || e.altKey || !onscreen || e.target.matches("input") || e.key.length !== 1 || !tidy(e.key)) return;
+  if ($("shortcuts").getAttribute("aria-checked") !== "true" || e.metaKey || e.ctrlKey || e.altKey || !onscreen || e.target.matches("input") || e.key.length !== 1 || !tidy(e.key).trim()) return;      // the space bar still scrolls
   if (/['/]/.test(e.key)) e.preventDefault();       // Firefox opens its search bar on these
   add(tidy(e.key));
 });
@@ -129,18 +129,22 @@ show();
 const fit = w => $("say").parentNode.style.setProperty("--fit", Math.max(2.4, w ? Boing.width(w) : 0));
 fit("HELLO");
 $("own").oninput = e => {
-  const v = e.target.value = tidy(e.target.value), old = say.typed ?? "";
+  explain($("note"), cannotDraw(e.target.value));
+  const v = e.target.value = tidy(e.target.value).trimStart(), old = say.typed ?? "";
   say.typed = v; fit(v); tell(v || "HELLO", 700);
   if (!v) return say.morph("HELLO"), fit("HELLO");
   if (old && v.length === old.length + 1 && v.startsWith(old) && say.word === old && say.letters.length === old.length) {
     const slot = document.createElement("span"), l = document.createElement("span");
-    slot.className = "slot"; l.className = "letter"; l.textContent = v.at(-1); l.dataset.state = "in";
+    slot.className = "slot"; l.className = "letter"; l.textContent = v.at(-1); l.dataset.state = "in"; l.toggleAttribute("data-gap", v.at(-1) === " ");
     slot.style.setProperty("--adv", Boing.ADV[v.at(-1)]); slot.style.setProperty("--kern", Boing.kern(old.at(-1), v.at(-1))); l.style.setProperty("--i", 0);
     slot.append(l); $("say").append(slot); say.letters.push(l); say.word = v;
   } else say.morph(v);
 };
-$("form").onsubmit = e => e.preventDefault();
-document.querySelectorAll("[data-word]").forEach(b => b.onclick = () => { $("own").value = say.typed = ""; say.morph(b.dataset.word); fit(b.dataset.word); tell(b.dataset.word); });
+// A preset leaves your word in the box; going back to the box, or pressing Enter, shows it again
+function mine() { const v = $("own").value; if (v && say.word !== v) { say.typed = v; say.morph(v); fit(v); tell(v); } }
+$("own").onfocus = mine;
+$("form").onsubmit = e => { e.preventDefault(); mine(); };
+document.querySelectorAll("[data-word]").forEach(b => b.onclick = () => { $("note").textContent = ""; say.morph(b.dataset.word); fit(b.dataset.word); tell(b.dataset.word); });
 
 /* Keys */
 let audio, telling;
@@ -169,18 +173,42 @@ $("sound").onclick = e => e.currentTarget.setAttribute("aria-checked", e.current
 bye.exit();
 new IntersectionObserver(([e]) => e.isIntersecting ? bye.enter() : bye.exit(), { threshold: .5 }).observe($("bye"));
 
-document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
-  const was = b.innerHTML, w = b.offsetWidth; let msg = "Copied";
-  try { await navigator.clipboard.writeText(b.dataset.copy); } catch { msg = "Couldn’t copy"; }
-  b.style.minWidth = w + "px"; b.textContent = $("status").textContent = msg; setTimeout(() => { b.innerHTML = was; }, 1400);
+/* Sample code tabs. Without this script all three samples show, one after another. */
+const tabs = [...document.querySelectorAll(".code [role=tab]")], copyCode = document.querySelector(".code .copy");
+function openTab(tab) {
+  tabs.forEach(t => {
+    t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = t !== tab;
+  });
+  copyCode.dataset.copyFrom = tab.id.replace("tab", "sample");
+  copyCode.setAttribute("aria-label", `Copy ${tab.textContent}`);
+}
+tabs.forEach((tab, i) => {
+  tab.onclick = () => openTab(tab);
+  tab.onkeydown = e => {
+    const to = { ArrowRight: tabs[(i + 1) % tabs.length], ArrowLeft: tabs.at(i - 1), Home: tabs[0], End: tabs.at(-1) }[e.key];
+    if (to) { e.preventDefault(); openTab(to); to.focus(); }
+  };
+});
+openTab(tabs[0]);
+document.querySelector(".code-bar").hidden = false;
+
+document.querySelectorAll("[data-copy], [data-copy-from]").forEach(b => {
+  const label = b.innerHTML; let back;      // the label is read once, so a second press can't mistake "Copied" for it
+  b.onclick = async () => {
+    b.style.minWidth = b.offsetWidth + "px"; let msg = "Copied";
+    try { await navigator.clipboard.writeText(b.dataset.copy ?? $(b.dataset.copyFrom).textContent); } catch { msg = "Couldn’t copy"; }
+    $("status").textContent = msg;
+    if (b === copyCode) b.innerHTML = withIcon(msg === "Copied" ? "done" : "fail", msg);
+    else b.textContent = msg;
+    clearTimeout(back); back = setTimeout(() => { b.innerHTML = label; b.style.minWidth = ""; }, 1400);
+  };
 });
 
 function setMotion(on) {
   $("motion").setAttribute("aria-checked", on); document.documentElement.classList.toggle("still", !on);
   [word, say, bye].forEach(b => b.still = !on); if (!on) { bye.enter(); mouse = null; word.react(null); }
 }
-const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-setMotion(!reduce.matches);
-reduce.onchange = () => { setMotion(!reduce.matches); wake(); };
-$("motion").onclick = () => { setMotion(still()); wake(); };
+const chooseMotion = watchMotion(on => { setMotion(on); if (bodies.length) wake(); });
+$("motion").onclick = () => chooseMotion(still());
 document.fonts.ready.then(() => { measure(); pour(Math.round(cap * .9)); });

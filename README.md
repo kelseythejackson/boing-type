@@ -5,8 +5,10 @@
 
 # Boing
 
-An animated variable font with capitals A to Z, numerals 0 to 9 and punctuation, and its website.
-Lowercase keys type the same capitals. The marks are `. , : ; ' " - + / ( ) # ! ? &`, and curly quotes work too.
+Boing is a free, all-capitals variable font for short, bouncy web headlines. Its letters squash, stretch and melt
+into rounded pills, so one word can morph into another. Use it as a still font with plain CSS, or add the small script to make it move.
+
+**[Play with it](https://kelseythejackson.github.io/boing-type/)** or read the [hosting guide](https://kelseythejackson.github.io/boing-type/hosting.html).
 
 ## Use it
 
@@ -16,6 +18,13 @@ With a bundler such as Vite:
 npm install boing-type
 ```
 
+```html
+<h1 style="font-size: 6rem">
+  <span id="hello-text" style="position: absolute; clip-path: inset(50%)">Hello</span>
+  <span class="boing" id="hello" aria-hidden="true"></span>
+</h1>
+```
+
 ```js
 import "boing-type/boing.css";
 import { Boing } from "boing-type";
@@ -23,30 +32,93 @@ import { Boing } from "boing-type";
 const word = new Boing(document.getElementById("hello"), "HELLO");
 word.idle = true;
 word.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-word.morph("WORLD");
 ```
+
+The first span is the text that search engines and screen readers get. Boing doesn't change it, so update it whenever you change the word:
+
+```js
+word.morph("WORLD");
+document.getElementById("hello-text").textContent = "World";
+```
+
+For a still headline, import `boing.css` and skip the script:
 
 ```html
-<h1 style="font-size: 6rem">
-  <span style="position: absolute; clip-path: inset(50%)">Hello</span>
-  <span class="boing" id="hello" aria-hidden="true"></span>
-</h1>
+<h1 style="font: 400 6rem/1.1 Boing, sans-serif">Hello</h1>
 ```
 
-The first span is the text that search engines and screen readers get. TypeScript types are included.
+TypeScript types are included.
 Importing is safe on a server, but create the word in the browser, after its element exists.
-Without a bundler, download the [repository](https://github.com/kelseythejackson/boing-type) and open `web/hosting.html`, the hosting guide.
+Without a bundler, download the [repository](https://github.com/kelseythejackson/boing-type) and follow the [hosting guide](https://kelseythejackson.github.io/boing-type/hosting.html).
+
+## How it works
+
+The font has two sliders, called axes. The script animates them for you, one letter after another.
+
+| Axis | Lowest | Rest | Highest |
+|---|---|---|---|
+| `PILL`, pill shape | | 0, a normal letter | 100, a rounded pill |
+| `SQSH`, squash | -100, stretched tall | 0, a normal letter | 100, squashed flat |
+
+Every letter closes into the same pill, so any letter can turn into any other. To set a shape yourself, without the script:
+
+```css
+h1 { font-variation-settings: "PILL" 0, "SQSH" 60; }
+```
+
+## Reference
+
+### Motion
+
+| Code | What it does |
+|---|---|
+| `new Boing(element, "HELLO")` | Draws the word and plays its entrance. The element needs the class `boing` |
+| `word.exit()` | Closes the letters into pills |
+| `word.enter()` | Opens them again. It does nothing if they are already open, so call `exit()` first |
+| `word.idle = true` | Turns on a gentle, endless squash and stretch. You can set this but not read it |
+| `word.morph("WORLD")` | Changes the word. At the same length, letters morph in place; otherwise the whole word closes and a new one opens. Returns a promise |
+| `word.react({ x, y }, 70)` | Squashes the letters near a point in the window. The second number is the strength, up to 100. `word.react(null)` lets go |
+| `word.still = true` | Turns all motion off. Changes then happen at once |
+| `Boing.width("HELLO")` | The word's width in em, for fitting it to a space |
+
+To make letters react to the pointer:
+
+```js
+word.el.addEventListener("pointermove", e => word.react({ x: e.clientX, y: e.clientY }));
+word.el.addEventListener("pointerleave", () => word.react(null));
+```
+
+### Timing
+
+| CSS property | Default | What it sets |
+|---|---|---|
+| `--enter` | `600ms` | How long each letter takes to open |
+| `--exit` | `300ms` | How long each letter takes to close |
+| `--stagger` | `45ms` | The delay between one letter and the next |
+| `--loop` | `2.4s` | The length of one idle squash and stretch |
+
+Set them on the `.boing` element itself. Setting them on a parent has no effect.
+
+```css
+#hello { --stagger: 90ms; --loop: 4s; }
+```
+
+### Characters
+
+A to Z, 0 to 9, the space and `. , : ; ' " - + / ( ) # ! ? &`. Lowercase shows as capitals, and curly quotes work too.
+Animated text stays on one line. If it has a character Boing can't draw, such as `%` or an accented letter, the script gives an error that names it.
 
 ## Work on it
 
 | File | What it is |
 |---|---|
-| `web/index.html`, `landing.css`, `landing.js` | Landing page |
+| `web/index.html`, `landing.css`, `landing.js` | Landing page. `landing.css` is also the base look for the other two pages |
 | `web/test.html`, `page.css`, `page.js` | Test page: axis sliders, size comparison and frame rate |
 | `web/hosting.html`, `hosting.css`, `hosting.js` | Guide to hosting the font on another site |
 | `web/favicon.svg`, `favicon.png`, `apple-touch-icon.png` | The B icon for browser tabs and phone home screens |
+| `web/share.png` | The picture shown when someone shares a link to the site |
 | `web/night.js` | Night mode for the landing page and the guide |
+| `web/shared.js` | Remembers the Motion switch between pages, and names characters Boing can't draw |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
 | `images/` | The animation at the top of this page, and a still version for people who reduce motion |

@@ -1,70 +1,66 @@
-:root {
-  --ink: #211c2b; --soft: #625b70; --line: #c9c3d3; --chip: #e9e5ef; --hot: #ff4a1c;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0; padding: 0 clamp(16px, 2.4vw, 36px); color: var(--ink);
-  background: linear-gradient(160deg, #f6f3fb, #fbf3f1 45%, #f0f7f3) fixed;
-  font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Test page only, and always light. Colors, headings, buttons, sliders and switches come from landing.css. */
+.lab { background: var(--sun); padding: 0 var(--pad) clamp(48px, 5vw, 76px); }
+.lab nav #motion { margin-left: auto; }
+#fps { font: 600 15px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.stage { display: grid; place-items: center; min-height: min(58svh, 38 * var(--vw)); margin: 0 calc(var(--pad) * -1); touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
+.stage h1 { margin: 0; color: var(--green); font-size: min(90 * var(--vw) / var(--fit, 3.3), 56svh); transition: font-size 600ms cubic-bezier(.3, 1, .5, 1); }
+.still .stage h1 { transition: none; }
 
-.bar { display: flex; align-items: center; gap: 8px; padding: 14px 0; font: 13px/1 var(--mono); }
-.bar .switch { margin-left: auto; }
-.tag { background: var(--chip); padding: 8px 10px; border-radius: 3px; font-variant-numeric: tabular-nums; }
-a.tag { color: inherit; text-underline-offset: 3px; }
-footer.bar { flex-wrap: wrap; gap: 8px 24px; padding: 28px 0 36px; border-top: 1px solid var(--line); }
-footer a { color: inherit; text-underline-offset: 4px; padding: 6px 0; }
+.moves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px clamp(20px, 3vw, 44px); margin-top: 24px; }
+.moves > div { display: grid; grid-template-rows: 54px auto; align-items: center; justify-items: start; }
+.moves p { align-self: start; margin: 12px 0 0; font-size: 17px; }
+.moves button { white-space: nowrap; }
+.moves button:not(.switch) { background: var(--green); font: 400 21px/1 "Boing"; }
+.moves .switch { font-size: 18px; font-weight: 700; text-align: left; }
+.switch:disabled { opacity: .55; cursor: default; }
 
-.stage { display: grid; place-items: center; min-height: min(68svh, 46vw); padding: 2vw 0; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
-h1 { margin: 0; font-size: min(91vw / var(--fit, 3.3), 62svh); transition: font-size 600ms cubic-bezier(.3, 1, .5, 1); line-height: 1; color: var(--hot); }
+.own { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 44px; font-weight: 700; }
+.own #note { padding-left: 14px; }
+.own div { grid-column: 1 / -1; display: flex; gap: 10px; }
+.own input { flex: 1; min-width: 0; min-height: 68px; padding: 0 30px; border: 3px solid var(--ink); border-radius: 99px; background: var(--white); color: var(--ink); font: 400 30px/1 "Boing"; }
+.own input:placeholder-shown { font: 500 19px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.own input::placeholder { color: #75647e; opacity: 1; }
+.own button { min-height: 68px; padding: 0 30px; }
 
-button {
-  font: 500 15px/1 inherit; font-family: inherit; color: var(--ink); background: none;
-  min-height: 44px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 99px; cursor: pointer;
-}
-button:hover { background: var(--ink); color: var(--on-ink, #fff); }
-.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
-.switch:has(:disabled) { opacity: .5; cursor: default; }
-.switch input {
-  appearance: none; width: 38px; height: 22px; margin: 0; border: 1px solid var(--ink); border-radius: 99px; cursor: inherit;
-  background: radial-gradient(circle at 10px 50%, var(--ink) 6.5px, transparent 7px);
-}
-.switch input:checked { background: radial-gradient(circle at 26px 50%, var(--on-ink, #fff) 6.5px, transparent 7px) var(--ink); }
-
-.controls { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
-.controls > div { padding: 20px 24px 22px; border-left: 1px solid var(--line); }
-.controls > div:first-child { padding-left: 0; border: 0; }
-.controls p { margin: 12px 0 0; max-width: 30ch; color: var(--soft); font-size: 15px; }
-
-h2 { margin: 0 0 24px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+.bench { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2.1fr); gap: 40px calc(6 * var(--vw)); align-items: center; background: var(--sky); }
+.bench .dials { grid-template-columns: 1fr; margin: 32px 0 28px; }
+.bench pre { margin: 26px 0 0; font: 600 15px/1.6 var(--mono); white-space: pre-wrap; }
 .specimen { font-family: "Boing"; font-weight: 400; line-height: 1.1; white-space: nowrap; }
-.bench { display: grid; grid-template-columns: minmax(260px, 1fr) 2.4fr; gap: 5vw; align-items: center; padding: 72px 0; }
-.bench .specimen { font-size: min(8.6vw, 150px); line-height: 1; }
-.bench .specimen span { display: block; }
+#alphabet { color: var(--blue); font-size: calc(9.1 * var(--vw)); line-height: 1; }
+#alphabet span { display: block; }
 
-.own { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.own input { font: 16px var(--mono); width: 19ch; min-height: 44px; padding: 0 14px; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 3px; }
-.own input::placeholder { color: var(--soft); }
-h1:has([data-still]) { transition: none; }
-.range { display: block; margin-bottom: 18px; font: 14px/1.4 var(--mono); }
-.range span { display: flex; justify-content: space-between; }
-.range input { width: 100%; height: 32px; margin: 0; accent-color: var(--hot); cursor: pointer; }
-pre { margin: 22px 0 0; font: 13px/1.6 var(--mono); color: var(--soft); white-space: pre-wrap; }
-
-.sizes { padding: 56px 0 64px; border-top: 1px solid var(--line); }
-.scroll { overflow-x: auto; }
+.sizes { background: var(--white); }
+.scroll { margin-top: 32px; padding-bottom: 14px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
 table { border-collapse: collapse; }
-th { font: 13px/1.4 var(--mono); text-align: left; color: var(--soft); padding: 0 40px 10px 0; white-space: nowrap; }
-td { padding: 8px 48px 8px 0; vertical-align: baseline; }
-tbody th { vertical-align: baseline; }
+th { padding: 0 40px 14px 0; font-size: 17px; font-weight: 700; text-align: left; white-space: nowrap; }
+td { padding: 12px 56px 12px 0; }
+td, tbody th { vertical-align: baseline; }
+tbody tr:nth-child(1) td { color: var(--red); }
+tbody tr:nth-child(2) td { color: var(--blue); }
+tbody tr:nth-child(3) td { color: var(--green); }
 
 @media (max-width: 860px) {
-  .controls { grid-template-columns: 1fr 1fr; }
-  .controls > div { padding: 18px 16px 20px 0; border: 0; }
-  .bench { grid-template-columns: 1fr; padding: 48px 0; }
-  .bench .specimen { order: -1; font-size: 13.4vw; }
+  .moves { grid-template-columns: 1fr 1fr; }
+  /* Heading, alphabet, sliders, then reset, so the letters stay near the sliders that change them */
+  .bench { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .bench > div:first-child { display: contents; }
+  #alphabet { order: 1; font-size: 13.6vw; }
+  .bench .dials { order: 2; margin: 0; }
+  #reset, #css { order: 3; margin: 0; }
+  #reset { justify-self: start; }
 }
+@media (max-width: 520px) {
+  .lab .tag { display: none; }
+  .moves button:not(.switch) { padding: 0 15px; font-size: 15px; }
+  .moves .switch { gap: 7px; font-size: 16px; }
+  .moves .switch i { width: 44px; height: 28px; }
+  .moves .switch i::after { left: 5px; top: 5px; width: 18px; height: 18px; }
+  .moves .switch[aria-checked="true"] i::after { translate: 16px 0; }
+  .own { grid-template-columns: 1fr; }
+  .own #note { order: 3; padding: 0; }
+  .own #note:empty { position: absolute; }
+  .own div { flex-wrap: wrap; }
+  .own input { flex-basis: 100%; }
+  .own button { flex: 1; }
+}
+@media (max-width: 375px) { .moves { grid-template-columns: 1fr; gap: 22px; } }

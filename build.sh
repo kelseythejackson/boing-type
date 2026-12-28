@@ -15,8 +15,9 @@ from fontTools.ttLib import TTFont
 hm = TTFont('web/Boing-VF.ttf')['hmtx']
 sys.path.insert(0, 'source')
 from draw import CHARS, name
+glyph = lambda c: 'space' if c == ' ' else name(c)
 key = lambda c: c if c.isalnum() else json.dumps(c)      # only punctuation needs quotes
-adv = ', '.join(f"{key(c)}: {hm[name(c)][0]/1000:g}" for c in CHARS)
+adv = ', '.join(f"{key(c)}: {hm[glyph(c)][0]/1000:g}" for c in ' ' + ''.join(CHARS))
 s = open('web/boing.js').read()
 s, n = re.subn(r'static ADV = \{.*?\};', lambda _: 'static ADV = { ' + adv + ' };', s, flags=re.S)
 assert n == 1, 'ADV table not found in boing.js'

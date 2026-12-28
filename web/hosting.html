@@ -4,29 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Host Boing on your site</title>
+<meta name="description" content="Put Boing on your own site with three files and one stylesheet link. No font service, account or build step.">
+<link rel="canonical" href="https://kelseythejackson.github.io/boing-type/hosting.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boing">
+<meta property="og:title" content="Host Boing on your site">
+<meta property="og:description" content="Put Boing on your own site with three files and one stylesheet link. No font service, account or build step.">
+<meta property="og:url" content="https://kelseythejackson.github.io/boing-type/hosting.html">
+<meta property="og:image" content="https://kelseythejackson.github.io/boing-type/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word BOING on five colored tiles, mid-bounce, above the words It can’t sit still!">
+<meta name="twitter:card" content="summary_large_image">
 <script src="night.js"></script>
 <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="Boing-VF.woff2?v=a53c4233" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=3a46fe29" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
-<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="landing.css">
 <link rel="stylesheet" href="hosting.css">
 </head>
 <body>
-<header class="bar">
-  <span class="tag">Boing 0.6.0</span>
-  <a class="tag" href="index.html">Home</a>
-  <label class="switch"><input type="checkbox" id="night"> Night</label>
-  <label class="switch"><input type="checkbox" id="motion" checked> Motion</label>
-</header>
-
 <main>
-  <h1><span class="sr">Host Boing on your site</span><span class="boing" id="word" aria-hidden="true"></span></h1>
-  <p class="lede">Put three files on your own site and link one stylesheet. There is no font service, account or build step.</p>
+  <header class="top">
+    <nav aria-label="Main">
+      <strong class="tag">Boing 0.7.0</strong>
+      <a href="index.html">Home</a><a class="wide" href="test.html">Test page</a>
+      <button class="switch" id="night" role="switch" aria-checked="false">Night<i></i></button>
+      <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
+    </nav>
+    <h1><span class="sr">Host Boing on your site</span><span class="boing" id="word" aria-hidden="true"></span></h1>
+    <p class="lede">Put three files on your own site and link one stylesheet. There is no font service, account or build step.</p>
+    <nav class="steps" aria-label="Steps in this guide">
+      <a class="s1" href="#s1"><span class="n" aria-hidden="true"><b>1</b></span><span><span class="sr">Step 1: </span>Copy the files</span></a>
+      <a class="s2" href="#s2"><span class="n" aria-hidden="true"><b>2</b></span><span><span class="sr">Step 2: </span>Link the stylesheet</span></a>
+      <a class="s3" href="#s3"><span class="n" aria-hidden="true"><b>3</b></span><span><span class="sr">Step 3: </span>Set a headline</span></a>
+      <a class="s4" href="#s4"><span class="n" aria-hidden="true"><b>4</b></span><span><span class="sr">Step 4: </span>Set the headers</span></a>
+      <a class="s5" href="#s5"><span class="n" aria-hidden="true"><b>5</b></span><span><span class="sr">Step 5: </span>Check it</span></a>
+    </nav>
+    <div class="more"><a class="btn" href="#how">How it works</a><a class="btn" href="#fixes">Fix a problem</a><a class="btn" href="#s6">Updating later</a></div>
+  </header>
 
-  <section class="step" aria-labelledby="s1">
-    <div><h2 id="s1">1. Copy the files</h2>
+  <section class="step s1" aria-labelledby="s1">
+    <h2 id="s1"><span class="n" aria-hidden="true"><b>1</b></span><span><span class="sr">Step 1: </span>Copy the files</span></h2>
+    <div>
       <p>Keep all three in one folder. The stylesheet looks for the font right beside it.</p>
       <p>Boing is free to use, including in commercial work. Leave the license notes inside the files as they are.</p>
       <p>In Next.js, Vite or Astro, that folder goes inside <code>public</code>.</p></div>
@@ -36,61 +58,75 @@
         <tr><th scope="row"><a href="boing.css" download>boing.css</a></th><td>Loads the font and holds the motion.</td></tr>
         <tr><th scope="row"><a href="boing.js" download>boing.js</a></th><td>Splits words into letters. Needed for animation only.</td></tr>
       </table>
-      <figure><figcaption>Your site</figcaption><pre><code>your-site/
+      <figure class="code"><figcaption>Your site</figcaption><pre><code><span class="t">your-site/</span>
   index.html
-  boing/
+  <span class="t">boing/</span>
     Boing-VF.woff2
     boing.css
     boing.js</code></pre></figure>
     </div>
   </section>
 
-  <section class="step" aria-labelledby="s2">
-    <div><h2 id="s2">2. Link the stylesheet</h2>
+  <section class="step s2" aria-labelledby="s2">
+    <h2 id="s2"><span class="n" aria-hidden="true"><b>2</b></span><span><span class="sr">Step 2: </span>Link the stylesheet</span></h2>
+    <div>
       <p>The preload line fetches the font early, so the headline appears sooner. Its address must match the one in <code>boing.css</code> exactly, including the part after the question mark. Otherwise the font downloads twice.</p></div>
-    <figure><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head">&lt;link rel="preload" href="/boing/Boing-VF.woff2?v=a53c4233" as="font" type="font/woff2" crossorigin&gt;
-&lt;link rel="stylesheet" href="/boing/boing.css"&gt;</code></pre></figure>
+    <figure class="code"><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"preload"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/Boing-VF.woff2?v=3a46fe29"</span> <span class="a">as</span><span class="p">=</span><span class="s">"font"</span> <span class="a">type</span><span class="p">=</span><span class="s">"font/woff2"</span> <span class="a">crossorigin</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"stylesheet"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/boing.css"</span><span class="p">&gt;</span></code></pre></figure>
   </section>
 
-  <section class="step" aria-labelledby="s3">
-    <div><h2 id="s3">3. Set a headline</h2>
-      <p>For a still headline, use the font like any other. Keep the weight at 400, because browsers fake a bolder one and smear the shapes.</p>
-      <p>For an animated headline, the hidden copy of the word is what search engines and screen readers get. The last line respects visitors who ask for less motion.</p>
-      <p>Boing has A to Z, 0 to 9, the space and <code>. , : ; ' " - + / ( ) # ! ? &amp;</code>. Anything else, such as <code>%</code> or an accented letter, shows in the next font you list. The animated version takes one word at a time, in capitals or lowercase. If it can't show a character, it stops and names that character in the browser's console.</p></div>
+  <section class="step s3" aria-labelledby="s3">
+    <h2 id="s3"><span class="n" aria-hidden="true"><b>3</b></span><span><span class="sr">Step 3: </span>Set a headline</span></h2>
     <div>
-      <figure><figcaption>Still</figcaption><pre><code data-snippet="still">&lt;h1 style="font: 400 6rem/1.1 Boing, 'Arial Black', sans-serif"&gt;Hello&lt;/h1&gt;</code></pre></figure>
-      <figure><figcaption>Animated</figcaption><pre><code data-snippet="animated">&lt;h1 style="font-size: 6rem"&gt;
-  &lt;span style="position: absolute; clip-path: inset(50%)"&gt;Hello&lt;/span&gt;
-  &lt;span class="boing" id="hello" aria-hidden="true"&gt;&lt;/span&gt;
-&lt;/h1&gt;
+      <p>For a still headline, use the font like any other. Keep the weight at 400, because browsers fake a bolder one and smear the shapes.</p>
+    </div>
+    <div>
+      <figure class="code"><figcaption>Still</figcaption><pre><code data-snippet="still"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font: 400 6rem/1.1 Boing, 'Arial Black', sans-serif"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span></code></pre></figure>
+    </div>
+    <div>
+      <p>For an animated headline, the hidden copy of the word is what search engines and screen readers get. The last line respects visitors who ask for less motion. Boing doesn't change the hidden copy, so update it whenever you change the word.</p>
+      <p>Boing has A to Z, 0 to 9, the space and <code class="chars">. , : ; ' " - + / ( ) # ! ? &amp;</code>. Anything else, such as <code>%</code> or an accented letter, shows in the next font you list. The animated version shows one line of text, in capitals or lowercase. If it can't show a character, it stops and names that character in the browser's console.</p>
+    </div>
+    <div>
+      <figure class="code"><figcaption>Animated</figcaption><pre><code data-snippet="animated"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font-size: 6rem"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">span</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello-text"</span> <span class="a">style</span><span class="p">=</span><span class="s">"position: absolute; clip-path: inset(50%)"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span><span class="p">=</span><span class="s">"boing"</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello"</span> <span class="a">aria-hidden</span><span class="p">=</span><span class="s">"true"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
 
-&lt;script src="/boing/boing.js"&gt;&lt;/script&gt;
-&lt;script&gt;
-  const word = new Boing(document.getElementById("hello"), "HELLO");
-  word.idle = true;
-  word.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-&lt;/script&gt;</code></pre></figure>
+<span class="p">&lt;</span><span class="t">script</span> <span class="a">src</span><span class="p">=</span><span class="s">"/boing/boing.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">script</span><span class="p">&gt;</span>
+  <span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), <span class="s">"HELLO"</span>);
+  word.idle = <span class="k">true</span>;
+  word.still = <span class="t">matchMedia</span>(<span class="s">"(prefers-reduced-motion: reduce)"</span>).matches;
+<span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
+      <figure class="code"><figcaption>Change it later</figcaption><pre><code data-snippet="change">word.<span class="t">morph</span>(<span class="s">"WORLD"</span>);  <span class="c">// same length: letters morph in place</span>
+document.<span class="t">getElementById</span>(<span class="s">"hello-text"</span>).textContent = <span class="s">"World"</span>;  <span class="c">// for screen readers</span>
+
+word.<span class="t">exit</span>();          <span class="c">// close into pills</span>
+word.<span class="t">enter</span>();         <span class="c">// open again</span></code></pre></figure>
+    </div>
+    <div>
       <h3>If JavaScript builds your page</h3>
       <p>Script tags added through <code>innerHTML</code> never run, and the browser shows no error. This affects Vite's plain JavaScript starter. Load <code>boing.js</code> in <code>index.html</code> instead, and start the animation after your HTML is in the page.</p>
-      <figure><figcaption>index.html, before your own script</figcaption><pre><code data-snippet="vitehtml">&lt;script src="/boing/boing.js"&gt;&lt;/script&gt;
-&lt;script type="module" src="/src/main.js"&gt;&lt;/script&gt;</code></pre></figure>
-      <figure><figcaption>src/main.js</figcaption><pre><code data-snippet="vitejs">document.querySelector("#app").innerHTML = `
-  &lt;h1 style="font-size: 6rem"&gt;
-    &lt;span style="position: absolute; clip-path: inset(50%)"&gt;Hello&lt;/span&gt;
-    &lt;span class="boing" id="hello" aria-hidden="true"&gt;&lt;/span&gt;
-  &lt;/h1&gt;`;
+    </div>
+    <div>
+      <figure class="code"><figcaption>index.html, before your own script</figcaption><pre><code data-snippet="vitehtml"><span class="p">&lt;</span><span class="t">script</span> <span class="a">src</span><span class="p">=</span><span class="s">"/boing/boing.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">script</span> <span class="a">type</span><span class="p">=</span><span class="s">"module"</span> <span class="a">src</span><span class="p">=</span><span class="s">"/src/main.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
+      <figure class="code"><figcaption>src/main.js</figcaption><pre><code data-snippet="vitejs">document.<span class="t">querySelector</span>(<span class="s">"#app"</span>).innerHTML = <span class="s">`</span>
+  <span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font-size: 6rem"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="t">span</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello-text"</span> <span class="a">style</span><span class="p">=</span><span class="s">"position: absolute; clip-path: inset(50%)"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span><span class="p">=</span><span class="s">"boing"</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello"</span> <span class="a">aria-hidden</span><span class="p">=</span><span class="s">"true"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span><span class="s">`</span>;
 
-const word = new Boing(document.getElementById("hello"), "HELLO");
-word.idle = true;
-word.still = matchMedia("(prefers-reduced-motion: reduce)").matches;</code></pre></figure>
-      <figure><figcaption>Change it later</figcaption><pre><code data-snippet="change">word.morph("WORLD");  // same length: letters morph in place
-word.exit();          // close into pills
-word.enter();         // open again</code></pre></figure>
+<span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), <span class="s">"HELLO"</span>);
+word.idle = <span class="k">true</span>;
+word.still = <span class="t">matchMedia</span>(<span class="s">"(prefers-reduced-motion: reduce)"</span>).matches;</code></pre></figure>
     </div>
   </section>
 
-  <section class="step" aria-labelledby="s4">
-    <div><h2 id="s4">4. Set the headers</h2>
+  <section class="step s4" aria-labelledby="s4">
+    <h2 id="s4"><span class="n" aria-hidden="true"><b>4</b></span><span><span class="sr">Step 4: </span>Set the headers</span></h2>
+    <div>
       <p>The font works without this step if it's on the same domain as your pages.</p>
       <p><code>Cache-Control</code> lets browsers keep the font for a year, so repeat visits skip the download.</p>
       <p><code>Access-Control-Allow-Origin</code> matters only when the font is on another domain, such as a CDN. Browsers refuse the font without it. Use <code>*</code> to allow any site, or name just yours.</p></div>
@@ -103,68 +139,112 @@ word.enter();         // open again</code></pre></figure>
         <option value="apache">Apache</option>
         <option value="nginx">nginx</option>
       </select>
-      <div data-host="netlify"><figure><figcaption>_headers, in the folder you publish</figcaption><pre><code data-snippet="netlify">/boing/Boing-VF.woff2
-  Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *</code></pre></figure>
+      <div data-host="netlify"><figure class="code"><figcaption>_headers, in the folder you publish</figcaption><pre><code data-snippet="netlify"><span class="t">/boing/Boing-VF.woff2</span>
+  <span class="a">Cache-Control</span><span class="p">:</span> <span class="s">public, max-age=31536000, immutable</span>
+  <span class="a">Access-Control-Allow-Origin</span><span class="p">:</span> <span class="s">*</span></code></pre></figure>
         <p>If you already have a broader rule that sets <code>Cache-Control</code>, both hosts combine the two values, so exclude the font from that rule.</p></div>
-      <div data-host="vercel"><figure><figcaption>vercel.json, in the project root</figcaption><pre><code data-snippet="vercel">{
-  "headers": [
-    {
-      "source": "/boing/Boing-VF.woff2",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
-      ]
-    }
-  ]
-}</code></pre></figure></div>
+      <div data-host="vercel"><figure class="code"><figcaption>vercel.json, in the project root</figcaption><pre><code data-snippet="vercel"><span class="p">{</span>
+  <span class="a">"headers"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="a">"source"</span><span class="p">:</span> <span class="s">"/boing/Boing-VF.woff2"</span><span class="p">,</span>
+      <span class="a">"headers"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="a">"key"</span><span class="p">:</span> <span class="s">"Cache-Control"</span><span class="p">,</span> <span class="a">"value"</span><span class="p">:</span> <span class="s">"public, max-age=31536000, immutable"</span> <span class="p">}</span><span class="p">,</span>
+        <span class="p">{</span> <span class="a">"key"</span><span class="p">:</span> <span class="s">"Access-Control-Allow-Origin"</span><span class="p">,</span> <span class="a">"value"</span><span class="p">:</span> <span class="s">"*"</span> <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre></figure></div>
       <div data-host="github"><p>There is nothing to set. GitHub Pages already allows other domains to use the font. It caches files for 10 minutes and doesn't let you change that.</p></div>
-      <div data-host="apache"><figure><figcaption>.htaccess, in the boing folder</figcaption><pre><code data-snippet="apache">AddType font/woff2 .woff2
-&lt;Files "Boing-VF.woff2"&gt;
-  Header set Cache-Control "public, max-age=31536000, immutable"
-  Header set Access-Control-Allow-Origin "*"
-&lt;/Files&gt;</code></pre></figure>
+      <div data-host="apache"><figure class="code"><figcaption>.htaccess, in the boing folder</figcaption><pre><code data-snippet="apache"><span class="t">AddType</span> font/woff2 .woff2
+<span class="p">&lt;</span><span class="t">Files</span> <span class="s">"Boing-VF.woff2"</span><span class="p">&gt;</span>
+<span class="t">  Header</span> set <span class="a">Cache-Control</span> <span class="s">"public, max-age=31536000, immutable"</span>
+<span class="t">  Header</span> set <span class="a">Access-Control-Allow-Origin</span> <span class="s">"*"</span>
+<span class="p">&lt;/</span><span class="t">Files</span><span class="p">&gt;</span></code></pre></figure>
         <p>This needs <code>mod_headers</code> turned on and <code>.htaccess</code> files allowed.</p></div>
-      <div data-host="nginx"><figure><figcaption>Inside your server block</figcaption><pre><code data-snippet="nginx">location = /boing/Boing-VF.woff2 {
-    types { font/woff2 woff2; }
-    add_header Cache-Control "public, max-age=31536000, immutable";
-    add_header Access-Control-Allow-Origin "*";
-}</code></pre></figure>
+      <div data-host="nginx"><figure class="code"><figcaption>Inside your server block</figcaption><pre><code data-snippet="nginx"><span class="t">location</span> = /boing/Boing-VF.woff2 <span class="p">{</span>
+<span class="t">    types</span> <span class="p">{</span> font/woff2 woff2<span class="p">;</span> <span class="p">}</span>
+<span class="t">    add_header</span> <span class="a">Cache-Control</span> <span class="s">"public, max-age=31536000, immutable"</span><span class="p">;</span>
+<span class="t">    add_header</span> <span class="a">Access-Control-Allow-Origin</span> <span class="s">"*"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
         <p>Reload nginx afterwards.</p></div>
     </div>
   </section>
 
-  <section class="step" aria-labelledby="s5">
-    <div><h2 id="s5">5. Check it</h2>
+  <section class="step s5" aria-labelledby="s5">
+    <h2 id="s5"><span class="n" aria-hidden="true"><b>5</b></span><span><span class="sr">Step 5: </span>Check it</span></h2>
+    <div>
       <p>Swap in your own address. Look for status 200, <code>font/woff2</code> and the headers you set.</p></div>
     <div>
-      <figure><figcaption>Terminal</figcaption><pre><code data-snippet="check">curl -I https://example.com/boing/Boing-VF.woff2</code></pre></figure>
-      <table class="fixes">
-        <caption>If something looks wrong</caption>
-        <tr><th scope="row">A plain system font shows</th><td>The address is probably wrong. Open the browser's Network panel, reload, and look for a 404 on the font.</td></tr>
-        <tr><th scope="row">The console mentions CORS</th><td>The font is on another domain. Add the <code>Access-Control-Allow-Origin</code> header from step 4.</td></tr>
-        <tr><th scope="row">The font downloads twice</th><td>The preload address doesn't match <code>boing.css</code>, or <code>crossorigin</code> is missing from the preload line.</td></tr>
-        <tr><th scope="row">Letters look too heavy</th><td>The headline is bold. Set <code>font-weight: 400</code>.</td></tr>
-        <tr><th scope="row">The headline is missing</th><td>Look in the browser's console first. Boing names any character it can't show, and says if it can't find your element. If there's no error, the script never ran. If your page adds its HTML with <code>innerHTML</code>, follow "If JavaScript builds your page" in step 3.</td></tr>
-        <tr><th scope="row">Nothing moves</th><td>Check whether your system is set to reduce motion, and that <code>boing.js</code> loads before your own script.</td></tr>
-      </table>
+      <figure class="code"><figcaption>Terminal</figcaption><pre><code data-snippet="check"><span class="t">curl</span> <span class="a">-I</span> <span class="s">https://example.com/boing/Boing-VF.woff2</span></code></pre></figure>
     </div>
   </section>
 
-  <section class="step" aria-labelledby="s6">
-    <div><h2 id="s6">Updating later</h2></div>
+  <section class="how" aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <p>The font has two sliders, called axes. The script animates them for you, one letter after another. Every letter closes into the same pill, so any letter can turn into any other.</p>
+
+    <h3>Shapes</h3>
+    <table>
+      <tr><th scope="row"><code>PILL</code></th><td>Pill shape, from 0 (a normal letter) to 100 (a rounded pill).</td></tr>
+      <tr><th scope="row"><code>SQSH</code></th><td>Squash, from -100 (stretched tall) to 100 (squashed flat). 0 is a normal letter.</td></tr>
+    </table>
+    <figure class="code"><figcaption>Set a shape yourself, without the script</figcaption><pre><code data-snippet="axes"><span class="t">h1</span> <span class="p">{</span> <span class="a">font-variation-settings</span><span class="p">:</span> <span class="s">"PILL"</span> <span class="k">0</span><span class="p">,</span> <span class="s">"SQSH"</span> <span class="k">60</span><span class="p">;</span> <span class="p">}</span></code></pre></figure>
+
+    <h3>Motion</h3>
+    <table>
+      <tr><th scope="row"><code>new Boing(element, "HELLO")</code></th><td>Draws the word and plays its entrance. The element needs the class <code>boing</code>.</td></tr>
+      <tr><th scope="row"><code>word.exit()</code></th><td>Closes the letters into pills.</td></tr>
+      <tr><th scope="row"><code>word.enter()</code></th><td>Opens them again. It does nothing if they are already open, so call <code>exit()</code> first.</td></tr>
+      <tr><th scope="row"><code>word.idle = true</code></th><td>Turns on a gentle, endless squash and stretch. You can set this but not read it.</td></tr>
+      <tr><th scope="row"><code>word.morph("WORLD")</code></th><td>Changes the word. At the same length, letters morph in place. Otherwise the whole word closes and a new one opens. Returns a promise.</td></tr>
+      <tr><th scope="row"><code>word.react({ x, y }, 70)</code></th><td>Squashes the letters near a point in the window. The second number is the strength, up to 100. <code>word.react(null)</code> lets go.</td></tr>
+      <tr><th scope="row"><code>word.still = true</code></th><td>Turns all motion off. Changes then happen at once.</td></tr>
+      <tr><th scope="row"><code>Boing.width("HELLO")</code></th><td>The word's width in em, for fitting it to a space.</td></tr>
+    </table>
+    <figure class="code"><figcaption>React to the pointer</figcaption><pre><code data-snippet="react">word.el.<span class="t">addEventListener</span>(<span class="s">"pointermove"</span>, e =&gt; word.<span class="t">react</span>({ x: e.clientX, y: e.clientY }));
+word.el.<span class="t">addEventListener</span>(<span class="s">"pointerleave"</span>, () =&gt; word.<span class="t">react</span>(<span class="k">null</span>));</code></pre></figure>
+
+    <h3>Timing</h3>
+    <p>Set these on the <code>.boing</code> element itself. Setting them on a parent has no effect.</p>
+    <table>
+      <tr><th scope="row"><code>--enter</code></th><td>How long each letter takes to open. Default <code>600ms</code>.</td></tr>
+      <tr><th scope="row"><code>--exit</code></th><td>How long each letter takes to close. Default <code>300ms</code>.</td></tr>
+      <tr><th scope="row"><code>--stagger</code></th><td>The delay between one letter and the next. Default <code>45ms</code>.</td></tr>
+      <tr><th scope="row"><code>--loop</code></th><td>The length of one idle squash and stretch. Default <code>2.4s</code>.</td></tr>
+    </table>
+    <figure class="code"><figcaption>Slow it down</figcaption><pre><code data-snippet="timing"><span class="t">#hello</span> <span class="p">{</span> <span class="a">--stagger</span><span class="p">:</span> <span class="k">90ms</span><span class="p">;</span> <span class="a">--loop</span><span class="p">:</span> <span class="k">4s</span><span class="p">;</span> <span class="p">}</span></code></pre></figure>
+  </section>
+
+  <section class="trouble" aria-labelledby="fixes">
+    <h2 id="fixes">Something looks wrong?</h2>
+  <table>
+    <tr><th scope="row">A plain system font shows</th><td>The address is probably wrong. Open the browser's Network panel, reload, and look for a 404 on the font.</td></tr>
+    <tr><th scope="row">The console mentions CORS</th><td>The font is on another domain. Add the <code>Access-Control-Allow-Origin</code> header from step 4.</td></tr>
+    <tr><th scope="row">The font downloads twice</th><td>The preload address doesn't match <code>boing.css</code>, or <code>crossorigin</code> is missing from the preload line.</td></tr>
+    <tr><th scope="row">Letters look too heavy</th><td>The headline is bold. Set <code>font-weight: 400</code>.</td></tr>
+    <tr><th scope="row">The headline is missing</th><td>Look in the browser's console first. Boing names any character it can't show, and says if it can't find your element. If there's no error, the script never ran. If your page adds its HTML with <code>innerHTML</code>, follow "If JavaScript builds your page" in step 3.</td></tr>
+    <tr><th scope="row">Nothing moves</th><td>Check whether your system is set to reduce motion, and that <code>boing.js</code> loads before your own script.</td></tr>
+  </table>
+  </section>
+
+  <section class="later" aria-labelledby="s6">
+    <h2 id="s6">Updating later</h2>
     <p>Replace all three files together, because the script carries the font's letter widths and kerning. Then copy the new preload line from step 2. The code after <code>?v=</code> changes with each version of the font, so browsers fetch the new one instead of their saved copy.</p>
   </section>
 </main>
-
-<footer class="bar">
+<footer>
+  <span>Made by Kelsey Jackson</span>
   <a href="index.html">Home</a>
   <a href="test.html">Test page</a>
-  <a href="Boing-VF.ttf" download>TTF for design apps</a>
+  <a href="#top">Back to top</a>
+  <a href="Boing-VF.ttf" download>Variable TTF</a>
+  <a href="https://github.com/kelseythejackson/boing-type">GitHub</a>
   <a href="https://github.com/kelseythejackson/boing-type/blob/main/OFL.txt">Font license: OFL 1.1</a>
   <a href="https://github.com/kelseythejackson/boing-type/blob/main/LICENSE-MIT.txt">Code license: MIT</a>
 </footer>
+<div class="sr" role="status" id="status"></div>
 <script src="boing.js"></script>
+<script src="shared.js"></script>
 <script src="hosting.js"></script>
 </body>
 </html>

@@ -794,7 +794,7 @@ def main():
         i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -160
         i.openTypeOS2WinDescent = 160
         i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0
-        i.versionMajor, i.versionMinor = 0, 600   # three decimals: 0.600 is release 0.6.0
+        i.versionMajor, i.versionMinor = 0, 700   # three decimals: 0.700 is release 0.7.0
         i.copyright = "Copyright (c) 2026 Kelsey Jackson (https://github.com/kelseythejackson/boing-type)"
         i.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                                  "This license is available with a FAQ at: https://openfontlicense.org")

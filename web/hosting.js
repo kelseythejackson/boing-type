@@ -4,11 +4,12 @@ const word = new Boing(el, "HOSTING");
 word.idle = true;
 
 const motion = document.getElementById("motion");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const setMotion = on => { motion.checked = on; word.still = !on; };
-setMotion(!reduce.matches);
-reduce.onchange = () => setMotion(!reduce.matches);
-motion.onchange = () => setMotion(motion.checked);
+const chooseMotion = watchMotion(on => {
+  motion.setAttribute("aria-checked", on);
+  document.documentElement.classList.toggle("still", !on);
+  word.still = !on;
+});
+motion.onclick = () => chooseMotion(word.still);
 
 // Without this script every host's instructions stay visible
 const host = document.getElementById("host");
@@ -20,17 +21,22 @@ document.querySelectorAll("[data-snippet]").forEach(code => {
   const button = document.createElement("button");
   const name = code.closest("figure").querySelector("figcaption").textContent;
   button.className = "copy";
-  button.textContent = "Copy";
+  button.innerHTML = withIcon("copy", "Copy");
   button.setAttribute("aria-label", `Copy: ${name}`);
+  let back;
   button.onclick = async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
-      button.textContent = "Copied";
+      button.innerHTML = withIcon("done", "Copied");
+      document.getElementById("status").textContent = `Copied: ${name}`;
     } catch {
       getSelection().selectAllChildren(code);   // no clipboard access: select it for a manual copy
-      button.textContent = "Selected";
+      button.innerHTML = withIcon("copy", "Selected");
     }
-    setTimeout(() => button.textContent = "Copy", 1600);
+    clearTimeout(back); back = setTimeout(() => button.innerHTML = withIcon("copy", "Copy"), 1600);
   };
   code.closest("figure").append(button);
 });
+
+// Long code scrolls sideways, so the keyboard can reach it too
+document.querySelectorAll("figure pre").forEach(pre => { if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0; });

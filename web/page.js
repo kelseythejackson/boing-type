@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const WORDS = ["BOING", "JUMPY", "QUICK", "WALTZ", "FEVER", "SHADY", "BOXER", "13579", "24680", "WHAT?!", "(R&B)", '"IT\'S"', "#1-2+3", "A/B:C;", "YES.,"];   // every character appears at least once
+const WORDS = ["BOING", "GO ON", "JUMPY", "QUICK", "WALTZ", "FEVER", "SHADY", "BOXER", "13579", "24680", "WHAT?!", "(R&B)", '"IT\'S"', "#1-2+3", "A/B:C;", "YES.,"];   // every character appears at least once
 let at = 0, out = false, current = WORDS[0];
 
 const fit = () => $("word").parentNode.style.setProperty("--fit", Boing.width(current));
@@ -16,9 +16,13 @@ function label() {
 $("toggle").onclick = () => { out = !out; out ? word.exit() : word.enter(); label(); };
 function change(to) { current = to; out = false; word.morph(to); fit(); label(); }
 $("morph").onclick = () => { at = (at + 1) % WORDS.length; change(WORDS[at]); };
-$("own").oninput = e => e.target.value = [...e.target.value.toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
-$("own-form").onsubmit = e => { e.preventDefault(); if ($("own").value) change($("own").value); };
-$("idle").onchange = e => word.idle = e.target.checked;
+$("own").oninput = e => {
+  explain($("note"), cannotDraw(e.target.value));
+  e.target.value = [...e.target.value.replace(/\s+/g, " ").toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
+};
+$("own-form").onsubmit = e => { e.preventDefault(); $("note").textContent = ""; const text = $("own").value.trim(); if (text) return change(text); $("note").textContent = "Type something first."; $("own").focus(); };
+const isOn = id => $(id).getAttribute("aria-checked") === "true", flip = id => $(id).setAttribute("aria-checked", !isOn(id));
+$("idle").onclick = () => { flip("idle"); word.idle = isOn("idle"); };
 
 // Pointer response, at most once per frame
 let point = null, queued = false;
@@ -26,24 +30,22 @@ function respond(p) {
   point = p;
   if (queued) return;
   queued = true;
-  requestAnimationFrame(() => { queued = false; word.react($("follow").checked && !word.still ? point : null); });
+  requestAnimationFrame(() => { queued = false; word.react(isOn("follow") && !word.still ? point : null); });
 }
 const stage = $("stage");
 stage.onpointermove = stage.onpointerdown = e => respond({ x: e.clientX, y: e.clientY });
 stage.onpointerleave = stage.onpointercancel = () => respond(null);
-$("follow").onchange = () => respond(null);
+$("follow").onclick = () => { flip("follow"); respond(null); };
 
 // Motion switch follows the system setting until the visitor chooses
-const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const setMotion = on => {
-  $("motion").checked = on;
+const chooseMotion = watchMotion(on => {
+  $("motion").setAttribute("aria-checked", on);
+  document.documentElement.classList.toggle("still", !on);
   word.still = !on;
   $("idle").disabled = $("follow").disabled = !on;
   respond(null);
-};
-setMotion(!reduce.matches);
-reduce.onchange = () => setMotion(!reduce.matches);
-$("motion").onchange = e => setMotion(e.target.checked);
+});
+$("motion").onclick = () => chooseMotion(word.still);
 
 // Axis bench
 function axes() {

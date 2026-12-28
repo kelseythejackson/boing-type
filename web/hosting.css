@@ -1,47 +1,94 @@
-/* Guide page only. Shared colors, type and controls live in page.css. */
-h1 { padding: clamp(56px, 9vw, 120px) 0 clamp(28px, 4vw, 48px); font-size: min(91vw / var(--fit, 5), 230px); }
-.lede { margin: 0 0 72px; max-width: 34ch; font-size: clamp(21px, 2.1vw, 28px); line-height: 1.3; letter-spacing: -.015em; }
+/* Hosting guide only. Colors, headings, buttons and switches come from landing.css. */
+:root { --stage: #d92408; --stage-text: #ffbfe1; --on-stage: #fff8f2; }
+.night { --stage: #641010; --stage-text: #ff9fd3; --on-stage: #fff1f8; }
+html { scroll-behavior: auto; }      /* long jumps between steps land at once */
+body { background: var(--white); }
 
-.step { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.7fr); gap: 24px 6vw; padding: 40px 0 56px; border-top: 1px solid var(--line); }
-.step h2 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 18px; }
-.step p { margin: 0 0 14px; max-width: 58ch; }
-.step p code, td code { font: .9em var(--mono); background: var(--chip); padding: 2px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+/* Opening */
+.top { background: var(--stage); color: var(--on-stage); padding: 0 var(--pad) clamp(44px, 5vw, 76px); }
+.top .switch { --on: var(--on-stage); --off: var(--stage); }
+.top :focus-visible { outline-color: var(--on-stage); }
+.top h1 { margin-top: clamp(4px, 1vw, 16px); color: var(--stage-text); font-size: calc(90 * var(--vw) / var(--fit, 5)); }
+.lede { max-width: 32ch; margin: clamp(18px, 2vw, 30px) 0 0; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; letter-spacing: -.01em; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px clamp(10px, 1.4vw, 20px); align-items: start; min-height: 0; margin-top: clamp(32px, 4vw, 56px); font-size: 18px; }
+.steps a { display: grid; gap: 12px; padding: 0; font-weight: 700; line-height: 1.2; }
+.n { display: grid; place-items: center; height: calc(11 * var(--vw)); border-radius: clamp(18px, 2.4vw, 34px); background: var(--bg); color: var(--fg); font: 400 calc(9 * var(--vw))/1 "Boing"; }
+.n b { font-weight: 400; font-variation-settings: "PILL" var(--pill), "SQSH" var(--sqsh); }
+.steps a:hover b, .step h2:target b { animation: poke 620ms both; }      /* the step's number bounces when you arrive */
+.still .n b { animation: none !important; }
+.more { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.more .btn { background: var(--on-stage); color: var(--stage); }
 
-figure { position: relative; margin: 0 0 24px; border: 1px solid var(--ink); border-radius: 4px; background: var(--card, #fff); }
-figcaption { display: flex; align-items: center; min-height: 45px; padding: 0 100px 0 16px; border-bottom: 1px solid var(--line); font: 13px/1.3 var(--mono); color: var(--soft); }
-figure pre { margin: 0; padding: 16px; overflow-x: auto; white-space: pre; color: var(--ink); font-size: 14px; }
-figure pre code { font: inherit; }
-.copy { position: absolute; top: 0; right: 0; min-height: 44px; padding: 0 16px; border: 0; border-left: 1px solid var(--line); border-radius: 0 3px 0 0; font-size: 14px; }
+/* Each step keeps one color, on its number */
+.s1 { --bg: var(--b0); --fg: var(--f0); }
+.s2 { --bg: var(--b2); --fg: var(--f2); }
+.s3 { --bg: var(--b4); --fg: var(--f4); }
+.s4 { --bg: var(--b1); --fg: var(--f1); }
+.s5 { --bg: var(--b5); --fg: var(--f5); }
 
-.step table { width: 100%; margin-bottom: 24px; }
-.step tr { border-top: 1px solid var(--line); }
-.step tr:last-child { border-bottom: 1px solid var(--line); }
-.step th, .step td { padding: 12px 24px 12px 0; vertical-align: top; white-space: normal; }
-.files th { width: 13em; font-size: 14px; }
-.files a { color: var(--ink); text-underline-offset: 4px; }
-.fixes th { width: 34%; font: inherit; font-weight: 500; color: var(--ink); }
-caption { text-align: left; padding: 8px 0 12px; font-weight: 500; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 28px calc(6 * var(--vw)); padding-block: clamp(48px, 5vw, 76px) 0; }
+.step.s5 { padding-bottom: clamp(64px, 8vw, 120px); }
+.step h2 { grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(14px, 1.5vw, 20px); font-size: clamp(32px, 4.4vw, 60px); scroll-margin-top: 40px; }
+.step .n { flex: none; width: 1.3em; height: 1.3em; border-radius: 24%; font-size: 1em; }
+.step > div > :first-child { margin-top: 0; }
+.step > div > :last-child { margin-bottom: 0; }
+.step > figure { align-self: start; }
+section p { max-width: 52ch; }
+h3 { margin: 40px 0 0; font-size: 25px; line-height: 1.15; letter-spacing: -.02em; }
+code { font: .88em var(--mono); }
+p code, td code { padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.chars { display: inline-block; line-height: 1.35; }      /* the list of marks stays in one piece */
 
-.hosts label { display: block; margin-bottom: 8px; }
-select { font: inherit; min-height: 44px; margin-bottom: 20px; padding: 0 12px; color: var(--ink); background: var(--card, #fff); border: 1px solid var(--ink); border-radius: 4px; max-width: 100%; }
+/* Code: the panel and its colors come from landing.css */
+figure { position: relative; margin: 0 0 14px; }
+p + figure { margin-top: 22px; }
+figcaption { display: flex; align-items: center; min-height: 64px; padding: 10px 124px 10px 28px; border-bottom: 2px solid var(--edge); font-size: 16px; font-weight: 700; line-height: 1.25; }
+.copy { position: absolute; top: 10px; right: 12px; }
 
+/* Tables and the host picker */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 16px 24px 16px 0; text-align: left; vertical-align: top; }
+tr + tr { border-top: 3px solid var(--rule, var(--ink)); }
+.files { margin-bottom: 22px; }
+.files tr:first-child > * { padding-top: 0; }
+.files th { width: 11.5em; font: 700 16px/1.5 var(--mono); }
+.files th a { display: inline-block; margin: -8px 0; padding: 8px 0; }
+.hosts label { display: block; margin-bottom: 10px; font-weight: 700; }
+select {
+  appearance: none; width: 100%; min-height: 64px; margin-bottom: 14px; padding: 0 60px 0 28px; border: 3px solid var(--ink); border-radius: 99px;
+  color: var(--ink); font: 500 19px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 33px center / 9px 9px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 24px center / 9px 9px no-repeat, var(--white);
+}
+
+/* How it works */
+.how { background: var(--sky); }
+.how h2 { scroll-margin-top: 60px; }
+.how table { margin-top: 14px; }
+.how th { width: 34%; }
+.how th code { overflow-wrap: anywhere; }
+.how table + figure { margin-top: 14px; }
+
+/* Ending */
+.trouble { --rule: #654d72; background: #2b0f3a; color: #fff8f2; }
+.night .trouble { background: #1a0822; }
+.trouble h2 { margin-bottom: 28px; color: #ffce1f; }
+.trouble h2, .later h2 { scroll-margin-top: 60px; }
+.trouble th { width: 34%; font-size: 21px; line-height: 1.25; }
+.trouble td { max-width: 60ch; }
+.trouble code { background: #57416a; }
+.later { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 20px calc(6 * var(--vw)); padding-block: clamp(56px, 7vw, 100px); background: var(--mint); }
+.later p { margin: 4px 0 0; }
+
+@media (min-width: 861px) { .s3 > div:nth-of-type(n+3) { padding-top: 20px; } }
 @media (max-width: 860px) {
-  .step { grid-template-columns: minmax(0, 1fr); padding: 32px 0 40px; }
-  .lede { margin-bottom: 48px; }
+  .step, .later { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: 1fr; gap: 10px; }
+  .steps a { grid-template-columns: 64px 1fr; align-items: center; gap: 16px; font-size: 20px; }
+  .steps .n { height: 64px; border-radius: 24%; font-size: 48px; }
 }
 @media (max-width: 560px) {
-  .fixes th, .fixes td, .files th, .files td { display: block; width: auto; padding-right: 0; }
-  .fixes td, .files td { padding-top: 0; }
+  .files th, .files td, .how th, .how td, .trouble th, .trouble td { display: block; width: auto; padding-right: 0; }
+  .files td, .how td, .trouble td { padding-top: 0; }
+  .files th, .how th, .trouble th { padding-bottom: 6px; }
+  figcaption { padding-left: 20px; }
 }
-
-.step h3 { margin: 8px 0 10px; font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
-
-header .switch + .switch { margin-left: 12px; }
-@media (max-width: 480px) { header span.tag { display: none; } }   /* room for both switches; the landing page still shows the version */
-
-/* Night. The test page shares page.css but never gets this class, so it stays light. */
-.night {
-  --ink: #f8effb; --soft: #c0aecb; --line: #503a5c; --chip: #3a2446; --hot: #ff7f61; --on-ink: #220d2b; --card: #160719;
-  color-scheme: dark;
-}
-.night body { background: linear-gradient(160deg, #2b0f36, #2f0e28 45%, #10292c) fixed; }

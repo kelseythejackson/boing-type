@@ -2,7 +2,7 @@
 /* Boing motion system. Reusable: needs only this file, boing.js and the font. */
 @font-face {
   font-family: "Boing";
-  src: url("Boing-VF.woff2?v=a53c4233") format("woff2");
+  src: url("Boing-VF.woff2?v=3a46fe29") format("woff2");
   font-display: block;
 }
 @property --pill  { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -30,8 +30,11 @@
   --delay: calc(var(--i) * var(--stagger));
   flex: none;
   font-variation-settings: "PILL" var(--pill), "SQSH" calc(var(--sqsh) + var(--react));
-  transition: --react 240ms ease-out;
+  transform-origin: 50% 71%;      /* the middle of the pill */
+  transition: --react 240ms ease-out, scale 240ms var(--delay) cubic-bezier(.3, 1.5, .5, 1);
 }
+/* A space has no pill: the old one shrinks into it, and a new one grows out. */
+.boing .letter[data-gap] { scale: 0; transition: scale 150ms ease-in; }
 .boing .letter[data-state="in"] {
   animation: boing-enter var(--enter) var(--delay) both;
 }

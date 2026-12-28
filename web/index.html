@@ -5,11 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boing: a typeface that can’t sit still</title>
 <meta name="description" content="A free animated variable font for bouncy web headlines, with capitals, numerals and punctuation.">
+<link rel="canonical" href="https://kelseythejackson.github.io/boing-type/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boing">
+<meta property="og:title" content="Boing: a typeface that can’t sit still">
+<meta property="og:description" content="A free animated variable font for bouncy web headlines, with capitals, numerals and punctuation.">
+<meta property="og:url" content="https://kelseythejackson.github.io/boing-type/">
+<meta property="og:image" content="https://kelseythejackson.github.io/boing-type/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word BOING on five colored tiles, mid-bounce, above the words It can’t sit still!">
+<meta name="twitter:card" content="summary_large_image">
 <script src="night.js"></script>
 <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="Boing-VF.woff2?v=a53c4233" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=3a46fe29" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
 <link rel="stylesheet" href="landing.css">
 </head>
@@ -18,16 +29,16 @@
 <main>
 <section class="hero" id="hero">
   <nav aria-label="Main">
-    <strong class="tag">Boing 0.6.0</strong>
-    <a class="wide" href="#squeeze">Squeeze</a><a class="wide" href="#type">Type</a><a class="wide" href="#keys">Play</a><a class="wide" href="#take">Get it</a>
+    <strong class="tag">Boing 0.7.0</strong>
+    <a class="wide" href="#squeeze">Squeeze</a><a class="wide" href="#type">Type</a><a class="wide" href="#keys">Play</a><a href="#take">Get it</a>
     <button class="switch" id="night" role="switch" aria-checked="false">Night<i></i></button>
     <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
   </nav>
   <h1 id="start" tabindex="-1"><span class="sr">Boing</span><span class="boing" id="word" aria-hidden="true"></span></h1>
   <div class="pitch">
-    <div class="tagline"><p>A typeface that can’t sit still. <span class="mouse" id="hint">Press almost any key.</span><span class="touch">Tap the big letters.</span></p>
+    <div class="tagline"><p>A typeface that can’t sit still.</p><p class="what">A free, all-capitals variable font for web headlines. <span class="mouse" id="hint">Press almost any key.</span><span class="touch">Tap the big letters.</span></p>
       <button class="switch" id="shortcuts" role="switch" aria-checked="true">Type to drop letters<i></i></button></div>
-    <div class="acts"><button data-copy="npm install boing-type"><code>npm install boing-type</code></button><button class="btn light" id="drop">Drop more letters</button></div>
+    <div class="acts"><button data-copy="npm install boing-type">Copy <code>npm install boing-type</code></button><button class="btn light" id="drop">Drop more letters</button></div>
   </div>
   <div id="pit" aria-hidden="true"></div>
 </section>
@@ -44,7 +55,7 @@
 <section class="type" id="type">
   <div class="split"><h2>SAY SOMETHING</h2><p>Every letter closes into the same pill, so any word can turn into any other.</p></div>
   <div class="say"><span class="sr" id="say-text">hello</span><span class="boing" id="say" aria-hidden="true"></span></div>
-  <form id="form"><label class="sr" for="own">Your word</label><input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type a word">
+  <form id="form"><label for="own">Your text, up to 10 characters</label><p class="note" id="note" role="status"></p><input id="own" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type something">
     <button type="button" data-word="PARTY!">PARTY!</button><button type="button" data-word="PIZZA?">PIZZA?</button><button type="button" data-word="WOOHOO!">WOOHOO!</button></form>
 </section>
 
@@ -57,15 +68,27 @@
   <h2>TAKE IT HOME</h2>
   <div class="ways">
     <div class="way"><h3>Make a headline bounce</h3>
-<pre tabindex="0"><code>import { Boing } from "boing-type";
-import "boing-type/boing.css";
+      <div class="code">
+        <div class="code-bar" hidden><div role="tablist" aria-label="Code samples"><button role="tab" id="tab-install" aria-controls="panel-install" aria-selected="true">Install</button><button role="tab" id="tab-html" aria-controls="panel-html" aria-selected="false">HTML</button><button role="tab" id="tab-js" aria-controls="panel-js" aria-selected="false">JavaScript</button></div><button class="copy" data-copy-from="sample-install" aria-label="Copy Install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="12" height="13" rx="3"/><path d="M5 8a2 2 0 0 0-2 2v8a3 3 0 0 0 3 3h7a2 2 0 0 0 2-2"/></svg><span>Copy</span></button></div>
+<div role="tabpanel" id="panel-install" aria-labelledby="tab-install"><pre tabindex="0" role="region" aria-label="Install sample"><code id="sample-install">npm install boing-type</code></pre></div>
+<div role="tabpanel" id="panel-html" aria-labelledby="tab-html"><pre tabindex="0" role="region" aria-label="HTML sample"><code id="sample-html"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font-size: 6rem"</span><span class="p">></span>
+  <span class="p">&lt;</span><span class="t">span</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello-text"</span> <span class="a">style</span><span class="p">=</span><span class="s">"position: absolute; clip-path: inset(50%)"</span><span class="p">></span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">></span>
+  <span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span><span class="p">=</span><span class="s">"boing"</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello"</span> <span class="a">aria-hidden</span><span class="p">=</span><span class="s">"true"</span><span class="p">></span><span class="p">&lt;/</span><span class="t">span</span><span class="p">></span>
+<span class="p">&lt;/</span><span class="t">h1</span><span class="p">></span></code></pre></div>
+<div role="tabpanel" id="panel-js" aria-labelledby="tab-js"><pre tabindex="0" role="region" aria-label="JavaScript sample"><code id="sample-js"><span class="k">import</span> <span class="s">"boing-type/boing.css"</span>;
+<span class="k">import</span> { Boing } <span class="k">from</span> <span class="s">"boing-type"</span>;
 
-const word = new Boing(element, "HELLO");
-word.idle = true;
-word.morph("PARTY");</code></pre>
-      <button data-copy="npm install boing-type">Copy install command</button></div>
+<span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), <span class="s">"HELLO"</span>);
+word.idle = <span class="k">true</span>;
+word.still = <span class="t">matchMedia</span>(<span class="s">"(prefers-reduced-motion: reduce)"</span>).matches;
+
+<span class="c">// Change the word, and the text screen readers get</span>
+word.<span class="t">morph</span>(<span class="s">"PARTY"</span>);
+document.<span class="t">getElementById</span>(<span class="s">"hello-text"</span>).textContent = <span class="s">"Party"</span>;</code></pre></div>
+      </div>
+      <div class="links"><a class="btn soft" href="hosting.html#how">How it works</a></div></div>
     <div class="way"><h3>Just want the font?</h3><p>One variable file with every letter, number, mark and squash. Free for personal and paid work.</p>
-      <div class="links"><a class="btn" href="Boing-VF.ttf" download>Download</a><a class="btn" style="background:var(--mint);color:var(--ink)" href="hosting.html">Hosting guide</a></div></div>
+      <div class="links"><a class="btn" href="Boing-VF.ttf" download>Download</a><a class="btn soft" href="hosting.html">Hosting guide</a></div></div>
   </div>
   <div class="bye"><span class="boing" id="bye" aria-hidden="true"></span></div>
 </section>
@@ -73,6 +96,7 @@ word.morph("PARTY");</code></pre>
 <footer><span>Made by Kelsey Jackson</span><a href="hosting.html">How to host it</a><a href="test.html">Test page</a><a href="https://github.com/kelseythejackson/boing-type">GitHub</a><a href="https://github.com/kelseythejackson/boing-type/blob/main/OFL.txt">Font license: OFL 1.1</a><a href="https://github.com/kelseythejackson/boing-type/blob/main/LICENSE-MIT.txt">Code license: MIT</a></footer>
 <div class="sr" role="status" id="status"></div>
 <script src="boing.js"></script>
+<script src="shared.js"></script>
 <script src="landing.js"></script>
 </body>
 </html>

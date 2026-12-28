@@ -3,11 +3,24 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
-## Unreleased
+## 0.7.0 (2026-12-27)
 
 Shapes and spacing: unchanged.
 
-- Added a favicon and a home-screen icon to the website.
+- Animated text can have spaces, so `HI THERE` works. It used to give an error. A letter that turns into a space closes into its pill and shrinks away.
+- The hosting guide and test page now match the landing page.
+- The README and hosting guide explain the two axes, every method and the timing settings.
+- The sample code is complete everywhere, and shows how to update the text screen readers get when the word changes.
+- Put the website online at https://kelseythejackson.github.io/boing-type/, with a favicon, a home-screen icon and a picture for shared links.
+- The npm package links to the website.
+- Landing page: SQUISH can be squeezed by touch, copy buttons say what they copy and always reset, and the sample code sits in a dark panel with Install, HTML and JavaScript tabs. The hosting guide uses the same dark panels.
+- Landing page: the word box has a visible label and keeps your word when you try a preset. Phones get a "Get it" link.
+- The landing and test pages say which characters Boing can't draw.
+- The Motion switch is remembered between pages.
+- The hosting guide starts with links to each step.
+- Page content stops growing at 1440 px on wide screens.
+
+**Updating:** with npm, run `npm install boing-type@latest`. If you host the files yourself, copy all three together, then copy the new preload line from the hosting guide.
 
 ## 0.6.0 (2026-12-25)
 

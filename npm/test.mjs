@@ -15,7 +15,7 @@ test("measures words, with kerning", () => {
 
 test("names characters it can't show", () => {
   assert.throws(() => Boing.width("50%"), { name: "RangeError", message: /"%"/ });
-  assert.throws(() => Boing.width("Hi there"), { name: "RangeError", message: /spaces/ });
+  assert.throws(() => Boing.width("Hi é"), { name: "RangeError", message: /"é"/ });
 });
 
 test("takes punctuation", () => {
@@ -23,6 +23,13 @@ test("takes punctuation", () => {
   assert.ok(Boing.width("T.") < Boing.width("T") + Boing.width("."));
   assert.equal(Boing.width("it’s"), Boing.width("IT'S"));
   assert.equal(Boing.width("“Hi”"), Boing.width('"HI"'));
+});
+
+test("takes spaces", () => {
+  assert.ok(Boing.ADV[" "] > 0);
+  const parts = Boing.width("HI") + Boing.ADV[" "] + Boing.width("THERE");
+  assert.ok(Math.abs(Boing.width("HI THERE") - parts) < 1e-9);      // sums of decimals can differ in the last digit
+  assert.equal(Boing.width("GO\nON"), Boing.width("GO ON"));
 });
 
 test("the stylesheet's font is in the package", () => {

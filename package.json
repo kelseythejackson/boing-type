@@ -1,10 +1,11 @@
 {
   "name": "boing-type",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "An animated variable font for bouncy web headlines: capitals, numerals and punctuation",
   "keywords": ["font", "variable-font", "typeface", "animation", "headline"],
   "license": "(MIT AND OFL-1.1)",
   "author": "Kelsey Jackson",
+  "homepage": "https://kelseythejackson.github.io/boing-type/",
   "repository": { "type": "git", "url": "git+https://github.com/kelseythejackson/boing-type.git" },
   "type": "module",
   "exports": {
