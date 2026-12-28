@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Boing share card 1: Press</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  #card { background: var(--pink); color: var(--red); }
+  #slab { position: absolute; left: -100px; width: 1400px; height: 1300px; bottom: 100%; background: var(--ink); color: var(--sun); transform-origin: 50% 100%; }
+</style>
+<div id="card"><div id="slab"></div></div>
+<script src="../web/boing.js"></script><script src="card.js"></script>
+<script>
+/* A slab carrying the tagline lands on the word, rocks on it, and gets thrown off. */
+const SIZE = 354, BASE = 586, T = 3.2, LAUNCH = 1.75;
+const card = document.getElementById("card"), slab = document.getElementById("slab");
+const word = line(card, "BOING", SIZE, 600, BASE);
+line(slab, "IT CAN'T", 172, 700, 1300 - 205);
+line(slab, "SIT STILL!", 172, 700, 1300 - 48);
+
+// Underside of the slab at the card's center, and its slope, in thousandths of an em above the baseline
+function press(u) {
+  if (u > LAUNCH) {
+    const up = 470 + 7000 * (u - LAUNCH), toGo = T - u;
+    return [Math.min(3000, u < 2.6 ? up : 700 + 2600 * toGo + 9000 * toGo * toGo), 0];
+  }
+  const rest = 565 + Math.exp(-5 * u) * (135 * Math.cos(12.5 * u) - 60 * Math.sin(12.5 * u));
+  const wind = ramp(u, 1.42, LAUNCH - .05);
+  return [mix(rest, 470, wind), 78 * Math.sin(u * 2 * Math.PI / .82) * ramp(u, 0, .3) * (1 - wind)];
+}
+play(T, t => {
+  const u = mod(t + .62, T), [h, tilt] = press(u);
+  word.forEach((l, i) => {
+    let s, hop = 0;
+    if (u <= LAUNCH) s = squashFor(h + tilt * (l.x - 600) / 480);
+    else {
+      const a = u - LAUNCH - .06 - i * .035, air = .5;
+      if (a < 0) s = squashFor(Math.min(h, 470));
+      else if (a < air) { hop = 150 * 4 * (a / air) * (1 - a / air); s = mix(96, -100, ramp(a, 0, .1)) + 70 * ramp(a, .2, air); }
+      else { const b = a - air; s = mix(-30, 0, ramp(b, 0, .03)) + 78 * Math.exp(-4.6 * b) * Math.sin(b * 15); }
+      if (u > T - .4) s *= 1 - ramp(u, T - .4, T);
+    }
+    shape(l.el, s); l.el.style.transform = `translateY(${-hop}px)`;
+  });
+  slab.style.bottom = `${630 - BASE + h * SIZE / 1000}px`;
+  slab.style.transform = `rotate(${-Math.atan(tilt * SIZE / 1000 / 480)}rad)`;
+});
+</script>

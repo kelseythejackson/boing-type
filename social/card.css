@@ -1,0 +1,6 @@
+@font-face { font-family: "Boing"; src: url("../web/Boing-VF.woff2") format("woff2"); }
+:root { --ink: #2b0f3a; --pink: #ffbfe1; --red: #d92408; --sky: #86caff; --blue: #1f2fd0; --sun: #ffce1f; --green: #08744a; --mint: #a4efc6; --white: #fff8f2; }
+html, body { margin: 0; }
+#card { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+/* line-height 1.1 is the font's own ascent plus descent, which puts the baseline .94em down */
+.g { position: absolute; font: 400 100px/1.1 "Boing"; text-align: center; display: flex; justify-content: center; white-space: pre; }

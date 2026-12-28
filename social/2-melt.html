@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Boing share card 2: Melt</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  .scene { position: absolute; overflow: hidden; }
+  .scene > div { position: absolute; width: 1200px; height: 630px; }
+</style>
+<div id="card"></div>
+<script src="../web/boing.js"></script><script src="card.js"></script>
+<script>
+/* Each word melts into pills. One pill grows until it is the next background, and a new word opens on it.
+   So every letter color is the next scene's background. */
+const WORDS = [["BOING", "pink", "red"], ["JELLY", "red", "sun"], ["PARTY", "sun", "blue"], ["HELLO", "blue", "pink"]];
+const ONE = 1.5, T = ONE * WORDS.length, BASE = 420, MELT = .98, FLOOD = 1.27, WAIT = .04;
+const card = document.getElementById("card");
+const scenes = WORDS.map(([text, bg, fg]) => {
+  const el = document.createElement("div"), inner = document.createElement("div");
+  el.className = "scene"; el.style.background = `var(--${bg})`; inner.style.color = `var(--${fg})`;
+  el.append(inner); card.append(el);
+  const size = Math.min(372, 1130 / Boing.width(text));
+  const letters = line(inner, text, size, 600, BASE);
+  line(inner, "A TYPEFACE THAT CAN'T SIT STILL", 58, 600, 560);
+  return { el, inner, letters, size };
+});
+// Same keyframes as boing-enter in boing.css: [time, pill, squash]
+const ENTER = [[0, 100, 60], [.24, 0, -70], [.38, 0, 34], [.49, 0, -12], [.58, 0, 0]], LEAVE = [[0, 0, 0], [.1, 0, 50], [.27, 100, 60]];
+function along(keys, t) {
+  const i = keys.findIndex(k => k[0] > t);
+  if (i < 0) return keys.at(-1).slice(1);
+  if (!i) return keys[0].slice(1);
+  const [a, b] = [keys[i - 1], keys[i]], k = ramp(t, a[0], b[0]);
+  return [mix(a[1], b[1], k), mix(a[2], b[2], k)];
+}
+// t is time since this scene began to flood in; it is full after ONE - FLOOD
+const IN = ONE - FLOOD;
+function pose(scene, t) {
+  scene.letters.forEach((l, i) => {
+    const open = t - IN * .55 - i * WAIT, shut = t - IN - MELT - Math.abs(i - 2) * WAIT * .5;
+    const [p, s] = shut > 0 ? along(LEAVE, shut) : along(ENTER, open);
+    shape(l.el, s, p);
+    l.el.style.transformOrigin = "50% 75%";
+    l.el.style.transform = `scale(${ramp(open, -.1, .06)})`;
+  });
+}
+play(T, t => {
+  const now = mod(t + .78, T), n = Math.floor(now / ONE), local = now - n * ONE;
+  scenes.forEach(s => s.el.style.display = "none");
+  const cur = scenes[n], next = scenes[(n + 1) % scenes.length];
+  Object.assign(cur.el.style, { display: "", zIndex: 1, left: 0, top: 0, width: "1200px", height: "630px", borderRadius: 0 });
+  Object.assign(cur.inner.style, { left: 0, top: 0 });
+  pose(cur, local + IN);
+  if (local < FLOOD) return;
+  // The pill at PILL 100, SQSH 60 is 246 by 252 units
+  const from = cur.letters[2], w0 = .246 * cur.size, h0 = .252 * cur.size, k = clamp((local - FLOOD) / IN) ** 1.7;
+  const w = mix(w0, 1500, k), h = mix(h0, 1200, k), left = mix(from.x, 600, k) - w / 2, top = mix(BASE - h0 / 2, 315, k) - h / 2;
+  Object.assign(next.el.style, { display: "", zIndex: 2, left: left + "px", top: top + "px", width: w + "px", height: h + "px", borderRadius: Math.min(w, h) * mix(.48, .3, k) + "px" });
+  Object.assign(next.inner.style, { left: -left + "px", top: -top + "px" });
+  pose(next, local - FLOOD);
+});
+</script>

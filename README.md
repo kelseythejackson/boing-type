@@ -116,7 +116,9 @@ Animated text stays on one line. If it has a character Boing can't draw, such as
 | `web/test.html`, `page.css`, `page.js` | Test page: axis sliders, size comparison and frame rate |
 | `web/hosting.html`, `hosting.css`, `hosting.js` | Guide to hosting the font on another site |
 | `web/favicon.svg`, `favicon.png`, `apple-touch-icon.png` | The B icon for browser tabs and phone home screens |
-| `web/share.png` | The picture shown when someone shares a link to the site |
+| `web/share-press.gif`, `share-press.png` | The animated picture shown when someone shares a link to the site, and a still of its first frame |
+| `web/share.png` | The earlier share picture, kept so links already shared still show it |
+| `social/` | Three animated share cards. `node social/render.mjs` draws them into `social/out/` (needs Google Chrome and ffmpeg). The site uses `1-press`; copy its GIF and PNG over the two files above after a change |
 | `web/night.js` | Night mode for the landing page and the guide |
 | `web/shared.js` | Remembers the Motion switch between pages, and names characters Boing can't draw |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
