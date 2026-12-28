@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Boing axes for Dribbble</title>
+<link rel="stylesheet" href="card.css">
+<style>#card { width: 1600px; height: 1200px; background: var(--blue); color: var(--pink); }</style>
+<div id="card"></div>
+<script src="../web/boing.js"></script><script src="card.js"></script>
+<script>
+/* A still: one letter at five stops along each of the font's two axes.
+   Both rows shrink to the right, which leaves room there for the axis name. */
+const SIZE = 350, NAME = 96, VALUE = 52, LEFT = 130, RIGHT = 1470, card = document.getElementById("card");
+const w = Boing.ADV.B * SIZE, column = i => LEFT + w / 2 + i * (RIGHT - LEFT - w) / 4;
+const AXES = [
+  { name: "PILL", stops: [0, 25, 50, 75, 100], y: [245, 423, 498], set: (el, v) => shape(el, 0, v) },
+  { name: "SQSH", stops: [-100, -50, 0, 50, 100], y: [705, 947, 1022], set: (el, v) => shape(el, v) },
+];
+const poses = AXES.flatMap(({ name, stops, y, set }) => {
+  line(card, name, NAME, RIGHT - Boing.width(name) * NAME / 2, y[0]);
+  return stops.map((v, i) => {
+    const [letter] = line(card, "B", SIZE, column(i), y[1]);
+    line(card, String(v), VALUE, column(i), y[2]);
+    return () => set(letter.el, v);
+  });
+});
+play(1, () => poses.forEach(pose => pose()));
+</script>

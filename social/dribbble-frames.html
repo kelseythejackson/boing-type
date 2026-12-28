@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Boing key frames for Dribbble</title>
+<link rel="stylesheet" href="card.css">
+<style>#card { width: 1600px; height: 1200px; background: var(--pink); color: var(--red); }</style>
+<div id="card"></div>
+<script src="../web/boing.js"></script><script src="card.js"></script>
+<script>
+/* A still: the five poses a word passes through as it melts into the next one. Rows are spaced by their real height. */
+const FRAMES = [["REST", "BOING", 0, 0], ["SQUASH", "BOING", 85, 0], ["STRETCH", "BOING", -100, 0], ["PILL", "BOING", 60, 100], ["NEW WORD", "JELLY", 0, 0]];
+const SIZE = 280, LABEL = 68, LEFT = 130, RIGHT = 1470, GAP = 52;
+const card = document.getElementById("card");
+const heights = FRAMES.map(([, , s, p]) => (p ? 252 : tall(s)) / 1000 * SIZE);
+let y = (1200 - heights.reduce((a, b) => a + b) - GAP * (FRAMES.length - 1)) / 2;
+const rows = FRAMES.map(([label, text, s, p], i) => {
+  y += heights[i];
+  line(card, label, LABEL, LEFT + Boing.width(label) * LABEL / 2, y - heights[i] / 2 + .35 * LABEL);
+  const letters = line(card, text, SIZE, RIGHT - Boing.width(text) * SIZE / 2, y);
+  y += GAP;
+  return () => letters.forEach(l => shape(l.el, s, p));
+});
+play(1, () => rows.forEach(pose => pose()));
+</script>

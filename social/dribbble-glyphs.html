@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Boing character set for Dribbble</title>
+<link rel="stylesheet" href="card.css">
+<style>#card { width: 1600px; height: 1200px; background: var(--sun); color: var(--blue); }</style>
+<div id="card"></div>
+<script src="../web/boing.js"></script><script src="card.js"></script>
+<script>
+/* A still: every character except the space, each row spread to the same width.
+   Tall and low punctuation alternate, so neighbors like ' and " don't read as one mark. */
+const ROWS = ["ABCDEFGHI", "JKLMNOPQR", "STUVWXYZ", "0123456789", "&.!'?,\":-;+/()#"];
+const SIZE = 180, LEFT = 120, RIGHT = 1480, PITCH = 215;
+const missing = Object.keys(Boing.ADV).filter(ch => ch !== " " && !ROWS.join("").includes(ch));
+if (missing.length) throw new Error("Not on the card: " + missing.join(" "));
+const top0 = (1200 - PITCH * (ROWS.length - 1) - .7 * SIZE) / 2 + .7 * SIZE;
+ROWS.forEach((row, r) => {
+  const used = [...row].reduce((sum, ch) => sum + Boing.ADV[ch] * SIZE, 0), gap = (RIGHT - LEFT - used) / (row.length - 1);
+  let x = LEFT;
+  for (const ch of row) {
+    const w = Boing.ADV[ch] * SIZE;
+    line(document.getElementById("card"), ch, SIZE, x + w / 2, top0 + r * PITCH);
+    x += w + gap;
+  }
+});
+play(1, () => {});
+</script>
