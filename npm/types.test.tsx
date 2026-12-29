@@ -18,7 +18,7 @@ export function Page({ name }: { name: string }) {
   const word = useRef<Boing>(null);
   return <>
     <h1><BoingText ref={word} idle start="open" className="big" onClick={() => word.current?.exit()}>Hello {name}</BoingText></h1>
-    <BoingText as="h2" still label="Five" style={{ fontSize: 80 }}>{5}</BoingText>
+    <BoingText as="h2" still label="Five" style={{ fontSize: 80, "--stagger": "90ms", "--rest-squash": 30 }}>{5}</BoingText>
     {/* @ts-expect-error: idle is on or off */}
     <BoingText idle="yes">Hello</BoingText>
   </>;

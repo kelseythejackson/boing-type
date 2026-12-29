@@ -142,6 +142,29 @@ test.describe("motion", () => {
     await expect.poll(async () => (await axes(page, 1)).squash).toBe(0);
   });
 
+  test("many pointer moves in one frame count as one", async ({ page }) => {
+    await make(page, { start: "open" });
+    expect(await page.evaluate(async () => {
+      let measured = 0;
+      const slot = word.letters[1].parentNode, measure = slot.getBoundingClientRect.bind(slot), r = measure();
+      slot.getBoundingClientRect = () => { measured++; return measure(); };
+      for (let i = 0; i < 50; i++) word.react({ x: 0, y: -5000 });
+      word.react({ x: r.left + r.width / 2, y: r.top + r.height * .55 });      // the last one wins
+      await new Promise(requestAnimationFrame);
+      return [measured, +word.letters[1].style.getPropertyValue("--react") > 60];
+    })).toEqual([1, true]);
+  });
+
+  test("a word can rest in another shape", async ({ page }) => {
+    await page.evaluate(() => { const { style } = document.getElementById("word"); style.setProperty("--rest-squash", 30); style.setProperty("--rest-pill", 20); });
+    await make(page);
+    await settle(page);
+    expect(await axes(page)).toEqual({ pill: 20, squash: 30 });
+    await page.evaluate(() => word.exit());
+    await settle(page);
+    expect((await axes(page)).pill).toBe(100);
+  });
+
   test("it pauses off screen", async ({ page }) => {
     await make(page, { start: "open", idle: true });
     const state = () => page.evaluate(() => getComputedStyle(word.letters[0]).animationPlayState);

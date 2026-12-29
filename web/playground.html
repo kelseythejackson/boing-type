@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boing playground: make a headline, copy the code</title>
+<meta name="description" content="Type a word, change its shape, timing and color, then copy the code or share a link to it.">
+<link rel="canonical" href="https://kelseythejackson.github.io/boing-type/playground.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boing">
+<meta property="og:title" content="Boing playground">
+<meta property="og:description" content="Type a word, change its shape, timing and color, then copy the code or share a link to it.">
+<meta property="og:url" content="https://kelseythejackson.github.io/boing-type/playground.html">
+<meta property="og:image" content="https://kelseythejackson.github.io/boing-type/share-press.gif">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word BOING, squashed under a dark slab that reads It can’t sit still!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kelseythejackson.github.io/boing-type/share-press.png">
+<script src="night.js?v=149bbcf1"></script>
+<link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="Boing-VF.woff2?v=ff6fdd6b" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="boing.css?v=73e6b818">
+<link rel="stylesheet" href="landing.css?v=a8274744">
+<link rel="stylesheet" href="playground.css?v=8933c65b">
+</head>
+<body>
+<a class="btn skip" href="#text">Skip to the controls</a>
+<main>
+  <nav aria-label="Main">
+    <strong class="tag">Boing 0.11.0</strong>
+    <a href="index.html">Home</a><a class="wide" href="hosting.html">Hosting guide</a>
+    <button class="switch" id="night" role="switch" aria-checked="false">Night<i></i></button>
+    <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
+  </nav>
+  <h1 class="sr">Boing playground</h1>
+  <div class="stage" id="stage" role="group" aria-label="Preview"><span class="boing" id="word">Boing</span></div>
+
+  <div class="bench">
+    <form class="tools" id="tools">
+      <div class="own">
+        <label for="text">Your text, up to 24 characters</label>
+        <input id="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Type something">
+        <p class="note" id="note" role="status"></p>
+      </div>
+
+      <fieldset><legend>Motion</legend>
+        <div class="row">
+          <button type="button" id="replay">Replay</button>
+          <button type="button" class="switch" id="idle" role="switch" aria-checked="true">Idle bounce<i></i></button>
+          <button type="button" class="switch" id="pointer" role="switch" aria-checked="true">React to pointer<i></i></button>
+        </div>
+        <p class="note" id="paused" hidden>Motion is off, so the preview holds still. Your code will still move for people who allow motion.</p>
+      </fieldset>
+
+      <fieldset><legend>Shape at rest</legend>
+        <div class="dials">
+          <div><span><label for="squash">Squash</label><output for="squash"></output></span><input type="range" id="squash" min="-100" max="100" value="0"></div>
+          <div><span><label for="pill">Pill shape</label><output for="pill"></output></span><input type="range" id="pill" min="0" max="60" value="0"></div>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Timing</legend>
+        <div class="dials">
+          <div><span><label for="enter">Opening</label><output for="enter"></output></span><input type="range" id="enter" min="200" max="1600" step="50" value="600"></div>
+          <div><span><label for="exit">Closing</label><output for="exit"></output></span><input type="range" id="exit" min="100" max="1000" step="50" value="300"></div>
+          <div><span><label for="stagger">Gap between letters</label><output for="stagger"></output></span><input type="range" id="stagger" min="0" max="200" step="5" value="45"></div>
+          <div><span><label for="loop">One idle bounce</label><output for="loop"></output></span><input type="range" id="loop" min="0.6" max="6" step="0.1" value="2.4"></div>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Color</legend>
+        <div class="row pairs" id="pairs"></div>
+        <div class="row">
+          <label class="color"><input type="color" id="letters" value="#d92408">Letters</label>
+          <label class="color"><input type="color" id="background" value="#ffbfe1">Background</label>
+        </div>
+        <p class="note" id="contrast" role="status"></p>
+      </fieldset>
+
+      <div class="row"><button type="button" class="soft" id="reset">Start over</button></div>
+    </form>
+
+    <section class="result" aria-labelledby="yours">
+      <h2 id="yours">IT’S YOURS</h2>
+      <div class="code">
+        <div class="code-bar"><div role="tablist" aria-label="Code for your headline"><button role="tab" id="tab-html" aria-controls="panel-html" aria-selected="true">HTML</button><button role="tab" id="tab-react" aria-controls="panel-react" aria-selected="false">React</button><button role="tab" id="tab-still" aria-controls="panel-still" aria-selected="false">Still</button></div><button class="copy" data-copy-from="sample-html" aria-label="Copy HTML"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="12" height="13" rx="3"/><path d="M5 8a2 2 0 0 0-2 2v8a3 3 0 0 0 3 3h7a2 2 0 0 0 2-2"/></svg><span>Copy</span></button></div>
+        <div role="tabpanel" id="panel-html" aria-labelledby="tab-html"><pre tabindex="0" role="region" aria-label="HTML code"><code id="sample-html"></code></pre><p>Paste it into any page. With npm, import <code>boing-type/boing.css</code> and <code>boing-type/element</code> instead of the first two lines.</p></div>
+        <div role="tabpanel" id="panel-react" aria-labelledby="tab-react"><pre tabindex="0" role="region" aria-label="React code"><code id="sample-react"></code></pre><p>Run <code>npm install boing-type</code> first. It needs React 18 or later.</p></div>
+        <div role="tabpanel" id="panel-still" aria-labelledby="tab-still"><pre tabindex="0" role="region" aria-label="Still code"><code id="sample-still"></code></pre><p>The same shape and colors with no script and no motion.</p></div>
+      </div>
+      <div class="share"><button id="link" data-copy="">Copy link</button><p>The link opens this page with your word and settings.</p></div>
+    </section>
+  </div>
+</main>
+<footer><span>Made by Kelsey Jackson</span><a href="index.html">Home</a><a href="hosting.html">How to host it</a><a href="https://github.com/kelseythejackson/boing-type">GitHub</a><a href="https://github.com/kelseythejackson/boing-type/blob/main/OFL.txt">Font license: OFL 1.1</a><a href="https://github.com/kelseythejackson/boing-type/blob/main/LICENSE-MIT.txt">Code license: MIT</a></footer>
+<div class="sr" role="status" id="status"></div>
+<script src="boing.js?v=19bd91ba"></script>
+<script src="shared.js?v=132d9f6c"></script>
+<script src="playground.js?v=b98620ff"></script>
+</body>
+</html>

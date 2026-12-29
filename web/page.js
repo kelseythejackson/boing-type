@@ -23,14 +23,8 @@ $("own-form").onsubmit = e => { e.preventDefault(); $("note").textContent = ""; 
 const isOn = id => $(id).getAttribute("aria-checked") === "true", flip = id => $(id).setAttribute("aria-checked", !isOn(id));
 $("idle").onclick = () => { flip("idle"); word.idle = isOn("idle"); };
 
-// Pointer response, at most once per frame
-let point = null, queued = false;
-function respond(p) {
-  point = p;
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => { queued = false; word.react(isOn("follow") && !word.still ? point : null); });
-}
+// Pointer response
+const respond = point => word.react(isOn("follow") && !word.still ? point : null);
 const stage = $("stage");
 stage.onpointermove = stage.onpointerdown = e => respond({ x: e.clientX, y: e.clientY });
 stage.onpointerleave = stage.onpointercancel = () => respond(null);

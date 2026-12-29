@@ -69,6 +69,13 @@ jobs:
       - name: Build and test
         run: npm test
 
+      - name: Check that the site's pages are up to date
+        run: |
+          if ! git diff --exit-code -- 'web/*.html'; then
+            echo "::error::The ?v= codes in web/*.html don't match the scripts and styles. Run npm test and commit the result."
+            exit 1
+          fi
+
       - name: Check that the types compile
         run: npm run test:types
 

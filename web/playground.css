@@ -1,0 +1,69 @@
+/* Playground only. Colors, buttons, sliders, switches and the code panel come from landing.css. */
+:root { --stage: clamp(190px, 40svh, 460px); }
+html { scroll-padding-top: calc(var(--stage) + 24px); }      /* so a focused control never hides behind the word */
+body { background: var(--white); }
+main > nav { padding: 0 var(--pad); }
+
+/* The word stays in view while everything below it scrolls */
+.stage { position: sticky; top: 0; z-index: 2; display: grid; place-items: center; height: var(--stage); overflow: clip; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
+.stage .boing { font-size: min(88 * var(--vw) / var(--fit, 3.3), var(--stage) * .78); translate: 0 -.04em; /* capitals sit low in their line */ transition: font-size 500ms cubic-bezier(.3, 1, .5, 1); }
+.still .stage .boing { transition: none; }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding: clamp(32px, 4vw, 56px) var(--pad) clamp(56px, 7vw, 100px); }
+.tools { display: grid; gap: 44px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 18px; font: 400 28px/1 "Boing", sans-serif; text-transform: uppercase; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.row + .row { margin-top: 18px; }
+.bench .note { margin: 14px 0 0; max-width: 52ch; }
+.bench .note:empty { display: none; }
+.bench button:disabled { opacity: .5; cursor: default; scale: none; }
+
+.own { display: grid; gap: 12px; }
+.own label { font-weight: 700; }
+.own input { width: 100%; min-height: 68px; padding: 0 30px; border: 3px solid var(--ink); border-radius: 99px; background: none; color: var(--ink); font: 400 30px/1 "Boing", sans-serif; }
+.own input:placeholder-shown { font: 500 19px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.own input::placeholder { color: var(--hush, #75647e); opacity: 1; }
+.night .own { --hush: #cf9fc2; }
+.own .note { margin: 0; font-weight: 700; }
+
+.tools .dials span { align-items: baseline; }
+.dials output { font: 600 15px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.tools input[type="range"] { background: var(--pink); }
+
+/* Each pair is a letter on its own background, like the keys on the landing page */
+.pairs { gap: 10px; }
+.pairs button { width: 58px; min-height: 58px; padding: 0; border-radius: 24%; font: 400 34px/1 "Boing"; background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+.pairs [aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pairs button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 5px; }
+.color { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.color input { appearance: none; width: 56px; height: 44px; padding: 0; border: 3px solid var(--ink); border-radius: 99px; background: none; overflow: hidden; cursor: pointer; }
+.color input::-webkit-color-swatch-wrapper { padding: 0; }
+.color input::-webkit-color-swatch { border: 0; border-radius: 0; }
+.color input::-moz-color-swatch { border: 0; border-radius: 0; }
+
+.result { position: sticky; top: calc(var(--stage) + clamp(24px, 3vw, 40px)); padding: 0; overflow: visible; }
+.result h2 { margin-bottom: 20px; font-size: clamp(30px, 3.4vw, 48px); }
+.result pre { max-height: max(220px, 100svh - var(--stage) - 340px); overflow-y: auto; }
+.code [role="tabpanel"] > p { max-width: none; margin: 0; padding: 14px 28px 18px; border-top: 2px solid var(--edge); font-size: 16px; color: var(--quiet); }
+.code [role="tabpanel"] > p code { font: 500 15px/1.4 var(--mono); color: #fff8f2; }
+.share { display: flex; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.share button { flex: none; }
+.share p { margin: 0; font-size: 16px; }
+
+@media (max-width: 960px) {
+  :root { --stage: clamp(150px, 30svh, 320px); }
+  .bench { grid-template-columns: minmax(0, 1fr); }
+  .result { position: static; }
+  .result pre { max-height: none; }
+}
+@media (max-width: 560px) {
+  main > nav .tag { display: none; }
+  .pairs { gap: 8px; }
+  .pairs button { width: calc((100% - 48px) / 7); min-height: 0; aspect-ratio: 1; font-size: 26px; }
+  .code [role="tabpanel"] > p { padding: 14px 20px 18px; }
+}
+@media (max-height: 480px) {      /* a phone on its side has no room to spare */
+  .stage, .result { position: static; }
+  html { scroll-padding-top: 0; }
+}

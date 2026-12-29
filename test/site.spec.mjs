@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index.html", "hosting.html", "test.html"];
+const PAGES = ["index.html", "hosting.html", "test.html", "playground.html"];
 
 // Fails the test on any script error or missing file
 test.beforeEach(({ page }) => {
