@@ -41,6 +41,7 @@ python3 -m http.server 5202 --directory web
 Before you open a pull request:
 
 - Don't edit `dist/`, the width and kerning tables in `web/boing.js`, or `source/masters/`. The builds rewrite them.
+- If you changed a script or stylesheet in `web/`, or ran `./build.sh`, run `npm test` last and commit the pages it updates. It puts a new `?v=` code on each changed file's address, so browsers fetch it.
 - If you changed `source/`, commit the rebuilt files in `web/` too. GitHub checks that they match.
 - Look at motion changes in the browser, with the Motion switch both on and off.
 - Add a line to the [changelog](CHANGELOG.md), and say if letter shapes or spacing changed.

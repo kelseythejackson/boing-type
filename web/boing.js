@@ -10,7 +10,7 @@ class Boing {
   static #on = new WeakMap();         // element -> its word
   static #media;
   static #pageStill = "auto";
-  #fallback; #eye; #label; #ref; #plain = false; #gone = false; #still = "auto";
+  #fallback; #eye; #label; #ref; #plain = false; #gone = false; #still = "auto"; #pull = null;
 
   constructor(el, word, options) {
     if (!(el instanceof Element)) {
@@ -208,8 +208,18 @@ class Boing {
     }));
   }
 
-  /** Squashes letters near a point. Pass null to release them. */
+  /** Squashes letters near a point. Pass null to release them. Works once per frame, however often it's called. */
   react(point, strength = 70) {
+    const waiting = this.#pull;
+    this.#pull = { point, strength };      // only the latest call counts
+    if (!waiting) requestAnimationFrame(() => {
+      const { point, strength } = this.#pull;
+      this.#pull = null;
+      this.#lean(point, strength);
+    });
+  }
+  #lean(point, strength) {
+    if (!this.letters.length) return;
     const reach = parseFloat(getComputedStyle(this.el).fontSize) * .9;
     // Read every position first, then write, so the browser lays out once.
     const near = this.letters.map(l => {

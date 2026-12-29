@@ -130,15 +130,10 @@ const fit = w => $("say").parentNode.style.setProperty("--fit", Math.max(2.4, w 
 fit("HELLO");
 $("own").oninput = e => {
   explain($("note"), cannotDraw(e.target.value));
-  const v = e.target.value = tidy(e.target.value).trimStart(), old = say.typed ?? "";
+  const v = e.target.value = tidy(e.target.value).trimStart();
   say.typed = v; fit(v); tell(v || "HELLO", 700);
   if (!v) return say.morph("HELLO"), fit("HELLO");
-  if (old && v.length === old.length + 1 && v.startsWith(old) && say.word === old && say.letters.length === old.length) {
-    const slot = document.createElement("span"), l = document.createElement("span");
-    slot.className = "slot"; l.className = "letter"; l.textContent = v.at(-1); l.dataset.state = "in"; l.toggleAttribute("data-gap", v.at(-1) === " ");
-    slot.style.setProperty("--adv", Boing.ADV[v.at(-1)]); slot.style.setProperty("--kern", Boing.kern(old.at(-1), v.at(-1))); l.style.setProperty("--i", 0);
-    slot.append(l); $("say").append(slot); say.letters.push(l); say.word = v;
-  } else say.morph(v);
+  if (!addLetters(say, v)) say.morph(v);
 };
 // A preset leaves your word in the box; going back to the box, or pressing Enter, shows it again
 function mine() { const v = $("own").value; if (v && say.word !== v) { say.typed = v; say.morph(v); fit(v); tell(v); } }
@@ -174,39 +169,7 @@ $("sound").onclick = e => e.currentTarget.setAttribute("aria-checked", e.current
 bye.exit();
 new IntersectionObserver(([e]) => e.isIntersecting ? bye.enter() : bye.exit(), { threshold: .5 }).observe($("bye"));
 
-/* Sample code tabs. Without this script all three samples show, one after another. */
-const tabs = [...document.querySelectorAll(".code [role=tab]")], copyCode = document.querySelector(".code .copy");
-function openTab(tab) {
-  tabs.forEach(t => {
-    t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1;
-    $(t.getAttribute("aria-controls")).hidden = t !== tab;
-  });
-  const row = tab.parentNode, gap = tab.getBoundingClientRect().right - row.getBoundingClientRect().right;
-  if (gap > 0 || tab === tabs[0]) row.scrollLeft = gap > 0 ? Math.ceil(row.scrollLeft + gap) : 0;      // on narrow phones, show the whole tab
-  copyCode.dataset.copyFrom = tab.id.replace("tab", "sample");
-  copyCode.setAttribute("aria-label", `Copy ${tab.textContent}`);
-}
-tabs.forEach((tab, i) => {
-  tab.onclick = () => openTab(tab);
-  tab.onkeydown = e => {
-    const to = { ArrowRight: tabs[(i + 1) % tabs.length], ArrowLeft: tabs.at(i - 1), Home: tabs[0], End: tabs.at(-1) }[e.key];
-    if (to) { e.preventDefault(); openTab(to); to.focus(); }
-  };
-});
-openTab(tabs[0]);
-document.querySelector(".code-bar").hidden = false;
-
-document.querySelectorAll("[data-copy], [data-copy-from]").forEach(b => {
-  const label = b.innerHTML; let back;      // the label is read once, so a second press can't mistake "Copied" for it
-  b.onclick = async () => {
-    b.style.minWidth = b.offsetWidth + "px"; let msg = "Copied";
-    try { await navigator.clipboard.writeText(b.dataset.copy ?? $(b.dataset.copyFrom).textContent); } catch { msg = "Couldn’t copy"; }
-    $("status").textContent = msg;
-    if (b === copyCode) b.innerHTML = withIcon(msg === "Copied" ? "done" : "fail", msg);
-    else b.textContent = msg;
-    clearTimeout(back); back = setTimeout(() => { b.innerHTML = label; b.style.minWidth = ""; }, 1400);
-  };
-});
+codePanel();
 
 function setMotion(on) {
   $("motion").setAttribute("aria-checked", on); document.documentElement.classList.toggle("still", !on);

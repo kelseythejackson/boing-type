@@ -3,6 +3,15 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0 still has font 0.900.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
+## Unreleased
+
+Shapes and spacing: unchanged.
+
+- Added a [playground](https://kelseythejackson.github.io/boing-type/playground.html): set a word's shape, timing and color, then copy the code or share a link.
+- Added `--rest-squash` and `--rest-pill`, so an animated word can rest in another shape.
+- `react()` now works once per frame, however often it's called. Its effect starts on the next frame instead of at once.
+- The React component's types accept Boing's CSS settings in `style`.
+
 ## 0.10.0 (2026-12-29)
 
 Shapes and spacing: unchanged.

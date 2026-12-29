@@ -65,6 +65,7 @@ export declare class Boing {
   morph(word: string | number): Promise<void>;
   /**
    * Squashes the letters near a point. Pass `null` to release them.
+   * Takes effect on the next frame, and only the latest call counts, so it's safe to call on every pointer event.
    * @param point Position in the viewport, such as a pointer event's `clientX` and `clientY`.
    * @param strength Squash at the closest letter, up to 100. Default 70.
    */

@@ -8,7 +8,7 @@
 Boing is a free, all-capitals variable font for short, bouncy web headlines. Its letters squash, stretch and melt
 into rounded pills, so one word can morph into another. Use it as a still font with plain CSS, or add the small script to make it move.
 
-**[Play with it](https://kelseythejackson.github.io/boing-type/)** or read the [hosting guide](https://kelseythejackson.github.io/boing-type/hosting.html).
+**[Play with it](https://kelseythejackson.github.io/boing-type/)**, [make your own headline](https://kelseythejackson.github.io/boing-type/playground.html) and copy the code, or read the [hosting guide](https://kelseythejackson.github.io/boing-type/hosting.html).
 
 ## Use it
 
@@ -114,7 +114,7 @@ h1 { font-variation-settings: "PILL" 0, "SQSH" 60; }
 | `word.enter()` | Opens them again. It does nothing if they are already open, so call `exit()` first |
 | `word.idle = true` | Turns on a gentle, endless squash and stretch |
 | `word.morph("WORLD")` | Changes the word. At the same length, letters morph in place; otherwise the whole word closes and a new one opens. Returns a promise |
-| `word.react({ x, y }, 70)` | Squashes the letters near a point in the window. The second number is the strength, up to 100. `word.react(null)` lets go |
+| `word.react({ x, y }, 70)` | Squashes the letters near a point in the window. The second number is the strength, up to 100. `word.react(null)` lets go. It works once per frame, so you can call it on every pointer event |
 | `word.still = true` | Turns this word's motion off, so changes happen at once. `false` keeps it on, and `"auto"` follows `Boing.still` |
 | `Boing.still = true` | The same for every word on the page that has no setting of its own. It starts as `"auto"`, which follows the device |
 | `word.label = "Hello!"` | What screen readers get. It follows the word, so set this only to say something different |
@@ -151,7 +151,7 @@ Both take the options above, as attributes or props. `fallback` is always on, so
 | Reach `exit()`, `enter()` and `react()` | `element.boing.exit()` | `ref.current.exit()` |
 | Also | | `as="h1"` picks the tag. `className`, `style`, `id` and events go on it |
 
-### Timing
+### Timing and resting shape
 
 | CSS property | Default | What it sets |
 |---|---|---|
@@ -159,6 +159,8 @@ Both take the options above, as attributes or props. `fallback` is always on, so
 | `--exit` | `300ms` | How long each letter takes to close |
 | `--stagger` | `45ms` | The delay between one letter and the next |
 | `--loop` | `2.4s` | The length of one idle squash and stretch |
+| `--rest-squash` | `0` | The squash each letter rests at, from -100 to 100 |
+| `--rest-pill` | `0` | The pill shape each letter rests at, from 0 to 100. Past about 60, letters are hard to read |
 
 Set them on the `.boing` or `<boing-text>` element itself. Setting them on a parent has no effect.
 
@@ -175,15 +177,16 @@ Animated text stays on one line. If it has a character Boing can't draw, such as
 
 | File | What it is |
 |---|---|
-| `web/index.html`, `landing.css`, `landing.js` | Landing page. `landing.css` is also the base look for the other two pages |
+| `web/index.html`, `landing.css`, `landing.js` | Landing page. `landing.css` is also the base look for the other pages |
 | `web/test.html`, `page.css`, `page.js` | Test page: axis sliders, size comparison and frame rate |
+| `web/playground.html`, `playground.css`, `playground.js` | Playground: shapes, timing and color, with code to copy and links to share |
 | `web/hosting.html`, `hosting.css`, `hosting.js` | Guide to hosting the font on another site |
 | `web/favicon.svg`, `favicon.png`, `apple-touch-icon.png` | The B icon for browser tabs and phone home screens |
 | `web/share-press.gif`, `share-press.png` | The animated picture shown when someone shares a link to the site, and a still of its first frame |
 | `web/share.png` | The earlier share picture, kept so links already shared still show it |
 | `social/` | Three animated share cards. `node social/render.mjs` draws them into `social/out/` (needs Google Chrome and ffmpeg). The site uses `1-press`; copy its GIF and PNG over the two files above after a change |
 | `web/night.js` | Night mode for the landing page and the guide |
-| `web/shared.js` | Remembers the Motion switch between pages, and names characters Boing can't draw |
+| `web/shared.js` | Helpers the pages share: the Motion switch, code tabs and copy buttons, and naming characters Boing can't draw |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
 | `web/boing-text.js` | The `<boing-text>` element |

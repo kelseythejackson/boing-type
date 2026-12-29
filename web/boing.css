@@ -42,7 +42,7 @@
 :is(.boing, boing-text) .letter {
   --delay: calc(var(--i) * var(--stagger));
   flex: none;
-  font-variation-settings: "PILL" var(--pill), "SQSH" calc(var(--sqsh) + var(--react));
+  font-variation-settings: "PILL" max(var(--pill), var(--rest-pill, 0)), "SQSH" calc(var(--sqsh) + var(--react) + var(--rest-squash, 0));
   transform-origin: 50% 71%;      /* the middle of the pill */
   transition: --react 240ms ease-out, scale 240ms var(--delay) cubic-bezier(.3, 1.5, .5, 1);
 }
