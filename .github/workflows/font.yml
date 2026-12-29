@@ -71,3 +71,34 @@ jobs:
 
       - name: Check that it packs
         run: npm pack --dry-run
+
+  browsers:
+    name: Test in ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false      # a problem in one browser shouldn't hide the others
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Test the package and the site
+        run: npm run test:browser -- --project=${{ matrix.browser }}
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: report-${{ matrix.browser }}
+          path: playwright-report/
+          if-no-files-found: ignore
