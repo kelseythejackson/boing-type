@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont as inst
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 sys.path.insert(0, "source")
-from draw import CHARS, name, outers
+from draw import CHARS, POSES, name, outers
 F = "web/Boing-VF.ttf"
 def flat(gs, g, steps=40):
     """Each piece of ink as points sampled along the curves. Counters are left out."""
@@ -89,11 +89,16 @@ def outlines(p):
 def license(_):
     f = TTFont(F); text = f["name"].getDebugName(13) or ""
     return "Open Font License" in text and f["OS/2"].fsType == 0, "font carries its open license and has no embedding limits"
+def poses(_):
+    """Design apps list these by name, so the names and positions must match draw.py."""
+    f = TTFont(F)
+    got = {f["name"].getDebugName(i.subfamilyNameID): (i.coordinates["PILL"], i.coordinates["SQSH"]) for i in f["fvar"].instances}
+    return got == POSES, f"font lists its named poses: {', '.join(got) or 'none'}"
 def run(job): return globals()[job[0]](job[1])
 
 if __name__ == "__main__":
     from multiprocessing import Pool, cpu_count
-    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0), ("license", 0)] + [("outlines", p) for p in range(0, 101, 10)]
+    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0), ("license", 0), ("poses", 0)] + [("outlines", p) for p in range(0, 101, 10)]
     with Pool(max(1, cpu_count()//2)) as pool:
         for r in pool.imap(run, jobs): report(*r)
     raise SystemExit(not ok)

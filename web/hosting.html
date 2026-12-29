@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="Boing-VF.woff2?v=3a46fe29" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=7a95c296" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
 <link rel="stylesheet" href="landing.css">
 <link rel="stylesheet" href="hosting.css">
@@ -32,7 +32,7 @@
 <main>
   <header class="top">
     <nav aria-label="Main">
-      <strong class="tag">Boing 0.7.0</strong>
+      <strong class="tag">Boing 0.8.0</strong>
       <a href="index.html">Home</a><a class="wide" href="test.html">Test page</a>
       <button class="switch" id="night" role="switch" aria-checked="false">Night<i></i></button>
       <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
@@ -46,8 +46,22 @@
       <a class="s4" href="#s4"><span class="n" aria-hidden="true"><b>4</b></span><span><span class="sr">Step 4: </span>Set the headers</span></a>
       <a class="s5" href="#s5"><span class="n" aria-hidden="true"><b>5</b></span><span><span class="sr">Step 5: </span>Check it</span></a>
     </nav>
-    <div class="more"><a class="btn" href="#how">How it works</a><a class="btn" href="#fixes">Fix a problem</a><a class="btn" href="#s6">Updating later</a></div>
+    <div class="more"><a class="btn" href="#cdn">Use a CDN instead</a><a class="btn" href="#how">How it works</a><a class="btn" href="#fixes">Fix a problem</a><a class="btn" href="#s6">Updating later</a></div>
   </header>
+
+  <section class="how" aria-labelledby="cdn">
+    <h2 id="cdn">In a hurry?</h2>
+    <p>Paste this into any page. It loads Boing from jsDelivr, a free public CDN, so there is nothing to copy or install. The address names an exact version, so your headline won't change until you change the number.</p>
+    <figure class="code"><figcaption>The whole thing</figcaption><pre><code data-snippet="cdn"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span> <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.css"</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span>=<span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span>=<span class="s">"boing"</span> <span class="a">id</span>=<span class="s">"hello"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="t">script</span> <span class="a">type</span>=<span class="s">"module"</span><span class="p">&gt;</span>
+  <span class="k">import</span> { Boing } <span class="k">from</span> <span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.js"</span>;
+  <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), { idle: <span class="k">true</span> });
+<span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
+    <p>Your visitors' browsers will contact jsDelivr. To keep everything on your own site, follow the steps below.</p>
+  </section>
 
   <section class="step s1" aria-labelledby="s1">
     <h2 id="s1"><span class="n" aria-hidden="true"><b>1</b></span><span><span class="sr">Step 1: </span>Copy the files</span></h2>
@@ -74,7 +88,7 @@
     <h2 id="s2"><span class="n" aria-hidden="true"><b>2</b></span><span><span class="sr">Step 2: </span>Link the stylesheet</span></h2>
     <div>
       <p>The preload line fetches the font early, so the headline appears sooner. Its address must match the one in <code>boing.css</code> exactly, including the part after the question mark. Otherwise the font downloads twice.</p></div>
-    <figure class="code"><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"preload"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/Boing-VF.woff2?v=3a46fe29"</span> <span class="a">as</span><span class="p">=</span><span class="s">"font"</span> <span class="a">type</span><span class="p">=</span><span class="s">"font/woff2"</span> <span class="a">crossorigin</span><span class="p">&gt;</span>
+    <figure class="code"><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"preload"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/Boing-VF.woff2?v=7a95c296"</span> <span class="a">as</span><span class="p">=</span><span class="s">"font"</span> <span class="a">type</span><span class="p">=</span><span class="s">"font/woff2"</span> <span class="a">crossorigin</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"stylesheet"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/boing.css"</span><span class="p">&gt;</span></code></pre></figure>
   </section>
 
@@ -87,26 +101,21 @@
       <figure class="code"><figcaption>Still</figcaption><pre><code data-snippet="still"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font: 400 6rem/1.1 Boing, 'Arial Black', sans-serif"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span></code></pre></figure>
     </div>
     <div>
-      <p>For an animated headline, the hidden copy of the word is what search engines and screen readers get. The last line respects visitors who ask for less motion. Boing doesn't change the hidden copy, so update it whenever you change the word.</p>
-      <p>Boing has A to Z, 0 to 9, the space and <code class="chars">. , : ; ' " - + / ( ) # ! ? &amp;</code>. Anything else, such as <code>%</code> or an accented letter, shows in the next font you list. The animated version shows one line of text, in capitals or lowercase. If it can't show a character, it stops and names that character in the browser's console.</p>
+      <p>For an animated headline, write the word as normal text and point Boing at it. Screen readers and search engines keep getting that text, and Boing updates it when the word changes. If the script never loads, the word still shows.</p>
+      <p>Motion turns itself off for visitors whose device asks for less of it.</p>
+      <p>Boing has A to Z, 0 to 9, the space and <code class="chars">. , : ; ' " - + / ( ) # ! ? &amp;</code>. Anything else, such as <code>%</code> or an accented letter, shows in the next font you list. The animated version shows one line of text, in capitals or lowercase. If it can't show a character, it stops and names that character in the browser's console. For text you don't control, add <code>fallback: true</code> and Boing shows the whole line as still text instead.</p>
     </div>
     <div>
-      <figure class="code"><figcaption>Animated</figcaption><pre><code data-snippet="animated"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font-size: 6rem"</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="t">span</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello-text"</span> <span class="a">style</span><span class="p">=</span><span class="s">"position: absolute; clip-path: inset(50%)"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span><span class="p">=</span><span class="s">"boing"</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello"</span> <span class="a">aria-hidden</span><span class="p">=</span><span class="s">"true"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
+      <figure class="code"><figcaption>Animated</figcaption><pre><code data-snippet="animated"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span>=<span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span>=<span class="s">"boing"</span> <span class="a">id</span>=<span class="s">"hello"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
 
-<span class="p">&lt;</span><span class="t">script</span> <span class="a">src</span><span class="p">=</span><span class="s">"/boing/boing.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">script</span> <span class="a">src</span>=<span class="s">"/boing/boing.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="t">script</span><span class="p">&gt;</span>
-  <span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), <span class="s">"HELLO"</span>);
-  word.idle = <span class="k">true</span>;
-  word.still = <span class="t">matchMedia</span>(<span class="s">"(prefers-reduced-motion: reduce)"</span>).matches;
+  <span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), { idle: <span class="k">true</span> });
 <span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
-      <figure class="code"><figcaption>Change it later</figcaption><pre><code data-snippet="change">word.<span class="t">morph</span>(<span class="s">"WORLD"</span>);  <span class="c">// same length: letters morph in place</span>
-document.<span class="t">getElementById</span>(<span class="s">"hello-text"</span>).textContent = <span class="s">"World"</span>;  <span class="c">// for screen readers</span>
-
+      <figure class="code"><figcaption>Change it later</figcaption><pre><code data-snippet="change">word.<span class="t">morph</span>(<span class="s">"World"</span>);  <span class="c">// same length: letters morph in place</span>
 word.<span class="t">exit</span>();          <span class="c">// close into pills</span>
-word.<span class="t">enter</span>();         <span class="c">// open again</span></code></pre></figure>
+word.<span class="t">enter</span>();         <span class="c">// open again</span>
+word.<span class="t">destroy</span>();       <span class="c">// stop, and put plain text back</span></code></pre></figure>
     </div>
     <div>
       <h3>If JavaScript builds your page</h3>
@@ -115,15 +124,10 @@ word.<span class="t">enter</span>();         <span class="c">// open again</span
     <div>
       <figure class="code"><figcaption>index.html, before your own script</figcaption><pre><code data-snippet="vitehtml"><span class="p">&lt;</span><span class="t">script</span> <span class="a">src</span><span class="p">=</span><span class="s">"/boing/boing.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="t">script</span> <span class="a">type</span><span class="p">=</span><span class="s">"module"</span> <span class="a">src</span><span class="p">=</span><span class="s">"/src/main.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
-      <figure class="code"><figcaption>src/main.js</figcaption><pre><code data-snippet="vitejs">document.<span class="t">querySelector</span>(<span class="s">"#app"</span>).innerHTML = <span class="s">`</span>
-  <span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font-size: 6rem"</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="t">span</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello-text"</span> <span class="a">style</span><span class="p">=</span><span class="s">"position: absolute; clip-path: inset(50%)"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span><span class="p">=</span><span class="s">"boing"</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello"</span> <span class="a">aria-hidden</span><span class="p">=</span><span class="s">"true"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span>
-  <span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span><span class="s">`</span>;
+      <figure class="code"><figcaption>src/main.js</figcaption><pre><code data-snippet="vitejs">document.<span class="t">querySelector</span>(<span class="s">"#app"</span>).innerHTML = `
+  <span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span>=<span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span>=<span class="s">"boing"</span> <span class="a">id</span>=<span class="s">"hello"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>`;
 
-<span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), <span class="s">"HELLO"</span>);
-word.idle = <span class="k">true</span>;
-word.still = <span class="t">matchMedia</span>(<span class="s">"(prefers-reduced-motion: reduce)"</span>).matches;</code></pre></figure>
+<span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), { idle: <span class="k">true</span> });</code></pre></figure>
     </div>
   </section>
 
@@ -191,19 +195,44 @@ word.still = <span class="t">matchMedia</span>(<span class="s">"(prefers-reduced
       <tr><th scope="row"><code>PILL</code></th><td>Pill shape, from 0 (a normal letter) to 100 (a rounded pill).</td></tr>
       <tr><th scope="row"><code>SQSH</code></th><td>Squash, from -100 (stretched tall) to 100 (squashed flat). 0 is a normal letter.</td></tr>
     </table>
+    <p>The font also has four ready-made styles: Regular, Squashed, Stretched and Pill. Design apps that support variable fonts can list them in the font's style menu.</p>
     <figure class="code"><figcaption>Set a shape yourself, without the script</figcaption><pre><code data-snippet="axes"><span class="t">h1</span> <span class="p">{</span> <span class="a">font-variation-settings</span><span class="p">:</span> <span class="s">"PILL"</span> <span class="k">0</span><span class="p">,</span> <span class="s">"SQSH"</span> <span class="k">60</span><span class="p">;</span> <span class="p">}</span></code></pre></figure>
 
     <h3>Motion</h3>
     <table>
-      <tr><th scope="row"><code>new Boing(element, "HELLO")</code></th><td>Draws the word and plays its entrance. The element needs the class <code>boing</code>.</td></tr>
+      <tr><th scope="row"><code>new Boing(element, options)</code></th><td>Draws the text already in the element and plays its entrance. The element needs the class <code>boing</code>. To give the word yourself, use <code>new Boing(element, "HELLO", options)</code>.</td></tr>
       <tr><th scope="row"><code>word.exit()</code></th><td>Closes the letters into pills.</td></tr>
       <tr><th scope="row"><code>word.enter()</code></th><td>Opens them again. It does nothing if they are already open, so call <code>exit()</code> first.</td></tr>
-      <tr><th scope="row"><code>word.idle = true</code></th><td>Turns on a gentle, endless squash and stretch. You can set this but not read it.</td></tr>
+      <tr><th scope="row"><code>word.idle = true</code></th><td>Turns on a gentle, endless squash and stretch.</td></tr>
       <tr><th scope="row"><code>word.morph("WORLD")</code></th><td>Changes the word. At the same length, letters morph in place. Otherwise the whole word closes and a new one opens. Returns a promise.</td></tr>
       <tr><th scope="row"><code>word.react({ x, y }, 70)</code></th><td>Squashes the letters near a point in the window. The second number is the strength, up to 100. <code>word.react(null)</code> lets go.</td></tr>
-      <tr><th scope="row"><code>word.still = true</code></th><td>Turns all motion off. Changes then happen at once.</td></tr>
+      <tr><th scope="row"><code>word.still = true</code></th><td>Turns this word's motion off, so changes happen at once. <code>false</code> keeps it on, and <code>"auto"</code> follows <code>Boing.still</code>.</td></tr>
+      <tr><th scope="row"><code>Boing.still = true</code></th><td>The same for every word on the page that has no setting of its own. It starts as <code>"auto"</code>, which follows the device.</td></tr>
+      <tr><th scope="row"><code>word.label = "Hello!"</code></th><td>What screen readers get. It follows the word, so set this only to say something different.</td></tr>
+      <tr><th scope="row"><code>word.destroy()</code></th><td>Stops everything and puts plain text back. Call it when your component unmounts.</td></tr>
       <tr><th scope="row"><code>Boing.width("HELLO")</code></th><td>The word's width in em, for fitting it to a space.</td></tr>
     </table>
+
+    <h3>Options</h3>
+    <table>
+      <tr><th scope="row"><code>idle: true</code></th><td>Starts with the idle motion on.</td></tr>
+      <tr><th scope="row"><code>start: "closed"</code></th><td>Waits as pills until you call <code>enter()</code>. Use <code>"open"</code> to skip the entrance.</td></tr>
+      <tr><th scope="row"><code>still: true</code></th><td>Starts with motion off. See <code>word.still</code>.</td></tr>
+      <tr><th scope="row"><code>label: "Hello!"</code></th><td>Starts with different text for screen readers.</td></tr>
+      <tr><th scope="row"><code>fallback: true</code></th><td>Shows text Boing can't fully draw as still text, instead of stopping with an error.</td></tr>
+    </table>
+
+    <h3>Give people a pause button</h3>
+    <p>If your headline idles, add a button that stops it. Some people find endless motion hard to read past, and accessibility rules (WCAG 2.2.2) ask for a way to pause it.</p>
+    <figure class="code"><figcaption>Pause every word on the page</figcaption><pre><code data-snippet="pause"><span class="p">&lt;</span><span class="t">button</span> <span class="a">id</span>=<span class="s">"pause"</span><span class="p">&gt;</span>Pause motion<span class="p">&lt;/</span><span class="t">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">script</span><span class="p">&gt;</span>
+  <span class="k">const</span> pause = document.<span class="t">getElementById</span>(<span class="s">"pause"</span>);
+  <span class="k">const</span> label = () =&gt; pause.textContent = Boing.still ? <span class="s">"Play motion"</span> : <span class="s">"Pause motion"</span>;
+  pause.onclick = () =&gt; { Boing.still = !Boing.still; label(); };
+  label();      <span class="c">// motion may already be off on this device</span>
+<span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
+
+    <h3>Pointer</h3>
     <figure class="code"><figcaption>React to the pointer</figcaption><pre><code data-snippet="react">word.el.<span class="t">addEventListener</span>(<span class="s">"pointermove"</span>, e =&gt; word.<span class="t">react</span>({ x: e.clientX, y: e.clientY }));
 word.el.<span class="t">addEventListener</span>(<span class="s">"pointerleave"</span>, () =&gt; word.<span class="t">react</span>(<span class="k">null</span>));</code></pre></figure>
 

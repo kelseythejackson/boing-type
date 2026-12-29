@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Boing cover for Behance</title>
+<link rel="stylesheet" href="card.css">
+<style>#card { width: 808px; height: 632px; background: var(--pink); color: var(--red); }</style>
+<div id="card"></div>
+<script src="../web/boing.js"></script><script src="card.js"></script>
+<script>
+/* A still: BOING mid-bounce. Behance shows covers at 202 x 158, so the word runs nearly edge to edge. */
+const POSE = [70, -85, 85, -60, 60], SIZE = 740 / Boing.width("BOING");
+const letters = line(document.getElementById("card"), "BOING", SIZE, 404, 316 + .43 * SIZE);
+play(1, () => letters.forEach((l, i) => shape(l.el, POSE[i])));
+</script>

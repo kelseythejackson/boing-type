@@ -3,6 +3,22 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
+## 0.8.0 (unreleased)
+
+Shapes and spacing: unchanged.
+
+- The font has four named styles for design apps: Regular, Squashed, Stretched and Pill.
+- Simpler setup: put the word in the element as normal text and call `new Boing(element)`. The separate hidden copy is no longer needed.
+- Boing gives screen readers the word and keeps it up to date when the word changes. Use `label` to say something different.
+- **Changed:** motion now turns off by itself when the device asks for less, and follows that setting live. Set `still: false` to keep it on.
+- `Boing.still` turns motion on or off for the whole page, for a pause button.
+- New options: `idle`, `start`, `still`, `label` and `fallback`. With `fallback`, text Boing can't draw shows as still text instead of giving an error.
+- `word.destroy()` stops a word and puts plain text back. A second Boing on the same element replaces the first.
+- `word.idle` can be read.
+- The guide and README show how to load Boing from a CDN, with nothing to install.
+
+**Updating:** with npm, run `npm install boing-type@latest`. Your current code and markup keep working. A hidden copy of the word still works if the animated element has `aria-hidden="true"`; without that, remove the copy so the word isn't read twice. If you host the files yourself, copy all three together, then copy the new preload line from the hosting guide.
+
 ## 0.7.0 (2026-12-27)
 
 Shapes and spacing: unchanged.

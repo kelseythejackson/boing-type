@@ -180,6 +180,8 @@ function openTab(tab) {
     t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1;
     $(t.getAttribute("aria-controls")).hidden = t !== tab;
   });
+  const row = tab.parentNode, gap = tab.getBoundingClientRect().right - row.getBoundingClientRect().right;
+  if (gap > 0 || tab === tabs[0]) row.scrollLeft = gap > 0 ? row.scrollLeft + gap : 0;      // on narrow phones, show the whole tab
   copyCode.dataset.copyFrom = tab.id.replace("tab", "sample");
   copyCode.setAttribute("aria-label", `Copy ${tab.textContent}`);
 }

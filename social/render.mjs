@@ -3,6 +3,7 @@
    node social/render.mjs 2-melt     just one
    node social/render.mjs dribbble-melt dribbble-cover     the Dribbble pieces, 4:3 at 3200 x 2400
                                      (also dribbble-frames, dribbble-glyphs and dribbble-axes)
+   The Behance set is behance-cover and behance-1-melt to behance-7-trampoline; SPECS below lists them all
    CHROME=/path/to/chrome            if Chrome is somewhere else */
 import { spawn, execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, copyFileSync } from "node:fs";
@@ -13,12 +14,22 @@ const here = import.meta.dirname, out = join(here, "out"), FPS = 50;      // the
 const names = process.argv.length > 2 ? process.argv.slice(2) : ["1-press", "2-melt", "3-trampoline"];
 // Anything not listed here is a 1200 x 630 share card
 const DRIBBBLE = { width: 1600, height: 1200, scale: 2 };
+const BEHANCE_STILL = { ...DRIBBBLE, scale: 1.75, still: true }, BEHANCE_GIF = { gifOnly: true };
 const SPECS = {
   "dribbble-melt": { ...DRIBBBLE, page: "2-melt.html?dribbble&render", gif: false },
   "dribbble-cover": { ...DRIBBBLE, still: true },
   "dribbble-frames": { ...DRIBBBLE, still: true },
   "dribbble-glyphs": { ...DRIBBBLE, still: true },
   "dribbble-axes": { ...DRIBBBLE, still: true },
+  // Behance shows images 1400 wide, or 2800 opened up. The numbers are the order on the project page
+  "behance-cover": { width: 808, height: 632, scale: 2, still: true },
+  "behance-1-melt": { ...BEHANCE_GIF, width: 1600, height: 1200, scale: .875, page: "2-melt.html?dribbble&render" },
+  "behance-2-frames": { ...BEHANCE_STILL, page: "dribbble-frames.html?render" },
+  "behance-3-axes": { ...BEHANCE_STILL, page: "dribbble-axes.html?render" },
+  "behance-4-press": { ...BEHANCE_GIF, scale: 1400 / 1200, page: "1-press.html?render" },
+  "behance-5-glyphs": { ...BEHANCE_STILL, page: "dribbble-glyphs.html?render" },
+  "behance-6-detail": { ...BEHANCE_STILL },
+  "behance-7-trampoline": { ...BEHANCE_GIF, scale: 1400 / 1200, page: "3-trampoline.html?render" },
 };
 const chromePath = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const work = mkdtempSync(join(tmpdir(), "boing-cards-"));
@@ -44,7 +55,7 @@ try {
     return r.result.value;
   };
   for (const name of names) {
-    const { width = 1200, height = 630, scale = 1, page = name + ".html?render", gif = true, still = false } = SPECS[name] ?? {};
+    const { width = 1200, height = 630, scale = 1, page = name + ".html?render", gif = true, still = false, gifOnly = false } = SPECS[name] ?? {};
     const dir = join(work, name); mkdirSync(dir);
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: false });
     await send("Page.navigate", { url: `file://${encodeURI(here)}/${page}` });
@@ -60,9 +71,9 @@ try {
       writeFileSync(join(dir, String(f).padStart(4, "0") + ".png"), Buffer.from(data, "base64"));
     }
     const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", String(FPS), "-i", join(dir, "%04d.png"), ...a]);
-    copyFileSync(join(dir, "0000.png"), join(out, name + ".png"));
+    if (!gifOnly) copyFileSync(join(dir, "0000.png"), join(out, name + ".png"));
     if (still) { console.log(name, "still"); continue; }
-    ff("-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+    if (!gifOnly) ff("-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
       "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-movflags", "+faststart", join(out, name + ".mp4"));
     if (gif) ff("-vf", "fps=25,split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", join(out, name + ".gif"));
     if (process.env.SHEET) ff("-vf", "fps=12.5,scale=400:-1,tile=6x13:padding=4", "-frames:v", "1", join(process.env.SHEET, name + "-sheet.png"));
@@ -73,3 +84,4 @@ try {
   await new Promise(ok => { if (chrome.exitCode !== null) return ok(); chrome.removeAllListeners("exit"); chrome.once("exit", ok); chrome.kill(); });
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
+process.exit();      // a leftover Chrome pipe can otherwise keep the script open after everything is written

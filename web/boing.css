@@ -2,13 +2,14 @@
 /* Boing motion system. Reusable: needs only this file, boing.js and the font. */
 @font-face {
   font-family: "Boing";
-  src: url("Boing-VF.woff2?v=3a46fe29") format("woff2");
+  src: url("Boing-VF.woff2?v=7a95c296") format("woff2");
   font-display: block;
 }
 @property --pill  { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --sqsh  { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --react { syntax: "<number>"; inherits: false; initial-value: 0; }
 
+:where(.boing) { position: relative; }      /* holds the label; :where lets your own position win */
 .boing {
   --enter: 600ms;
   --exit: 300ms;
@@ -18,6 +19,18 @@
   font: 400 1em/1.1 "Boing", sans-serif;
   white-space: nowrap;
 }
+/* The real text, for screen readers and search engines. Copying a selected headline takes the letters only. */
+.boing .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Text the font can't fully show, with the fallback option: still, and free to wrap. */
+.boing .plain { white-space: normal; }
 /* The slot reserves space; the glyph stays centered in it, so a pill never jumps mid-swap. */
 .boing .slot {
   display: flex;
@@ -43,6 +56,11 @@
     boing-enter var(--enter) var(--delay) both,
     boing-idle var(--loop) calc(var(--delay) + var(--enter)) ease-in-out infinite;
 }
+/* Two ways to start without the entrance: already open, or waiting as pills. */
+.boing[data-idle] .letter[data-state="open"] {
+  animation: boing-idle var(--loop) var(--delay) ease-in-out infinite;
+}
+.boing .letter[data-state="closed"] { --pill: 100; --sqsh: 60; }
 .boing .letter[data-state="out"] {
   animation: boing-exit var(--exit) var(--delay) both;
 }
@@ -68,7 +86,7 @@
   75% { --sqsh: -8; }
 }
 
-/* Still mode: set by the motion switch, which starts off when the system asks for less motion. */
+/* Still mode: on when the device asks for less motion, or when the page or the word turns motion off. */
 .boing[data-still] .letter { animation: none !important; transition: none; --react: 0 !important; }
 .boing[data-still] .slot { transition: none; }
-.boing[data-still] .letter[data-state="out"] { --pill: 100; }
+.boing[data-still] .letter:is([data-state="out"], [data-state="closed"]) { --pill: 100; --sqsh: 0; }

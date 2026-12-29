@@ -11,7 +11,6 @@ const next = () => WORDS[(at + 1) % WORDS.length];
 function label() {
   $("toggle").textContent = out ? "Enter" : "Exit";
   $("morph").textContent = `Morph to ${next()}`;
-  $("word-text").textContent = current;
 }
 $("toggle").onclick = () => { out = !out; out ? word.exit() : word.enter(); label(); };
 function change(to) { current = to; out = false; word.morph(to); fit(); label(); }
@@ -41,7 +40,7 @@ $("follow").onclick = () => { flip("follow"); respond(null); };
 const chooseMotion = watchMotion(on => {
   $("motion").setAttribute("aria-checked", on);
   document.documentElement.classList.toggle("still", !on);
-  word.still = !on;
+  Boing.still = !on;
   $("idle").disabled = $("follow").disabled = !on;
   respond(null);
 });
