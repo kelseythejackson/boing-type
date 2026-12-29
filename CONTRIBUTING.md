@@ -49,7 +49,7 @@ Before you open a pull request:
 
 For maintainers:
 
-1. Set the version in `package.json`, the tags and CDN addresses in `web/*.html`, the CDN addresses in `README.md`, and `versionMinor` in `source/draw.py`. `npm test` catches a missed page or address, but not `draw.py`.
+1. Set the version in `package.json`, the tags and CDN addresses in `web/*.html`, the CDN addresses in `README.md`, and, if the font changed, `versionMinor` in `source/draw.py`. `npm test` catches a missed page or address, but not `draw.py`.
 2. Run `./build.sh`, `source/check.py` and `npm test`, and date the changelog entry.
 3. Run `npm publish` before pushing to `main`. The site updates on push, and its CDN sample needs the new version on npm.
 4. Tag the release, push, and publish a GitHub release with the changelog entry.
