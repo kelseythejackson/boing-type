@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const WORDS = ["BOING", "GO ON", "JUMPY", "QUICK", "WALTZ", "FEVER", "SHADY", "BOXER", "13579", "24680", "WHAT?!", "(R&B)", '"IT\'S"', "#1-2+3", "A/B:C;", "YES.,"];   // every character appears at least once
+const WORDS = ["BOING", "GO ON", "JUMPY", "QUICK", "WALTZ", "FEVER", "SHADY", "BOXER", "13579", "24680", "WHAT?!", "(R&B)", '"IT\'S"', "#1-2+3", "A/B:C;", "YES.,", "100%*", "$7€£@"];   // every character appears at least once
 let at = 0, out = false, current = WORDS[0];
 
 const fit = () => $("word").parentNode.style.setProperty("--fit", Boing.width(current));

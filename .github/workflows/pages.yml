@@ -15,18 +15,28 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs, so that "Re-run failed jobs" deploys the files already uploaded. In one job, a re-run uploads
+# them again, and the deploy step refuses to choose between two copies.
 jobs:
-  publish:
+  package:
+    name: Package the site
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web
+
+  publish:
+    name: Publish
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5

@@ -430,11 +430,11 @@ input[type="range"]::-moz-range-thumb {
 .key:hover {
   scale: 1;
 }
-/* 48 keys fill whole rows of 9 or 6, so three wide ones finish the board either way */
+/* 54 keys fill whole rows of 9 or 6, and three wide ones share the last row either way */
 .key:nth-last-child(-n + 3) {
-  grid-column: span 2;
-  aspect-ratio: auto;
-  border-radius: 12% / 24%;
+  grid-column: span 3;
+  aspect-ratio: 3.15;
+  border-radius: 7.6% / 24%;
 }
 .key:hover span,
 .key.hit span {
@@ -643,6 +643,11 @@ footer span {
   }
   .key {
     font-size: 12vw;
+  }
+  .key:nth-last-child(-n + 3) {
+    grid-column: span 2;
+    aspect-ratio: 2.1;
+    border-radius: 11.4% / 24%;
   }
   .type label {
     flex: 0 0 100%;

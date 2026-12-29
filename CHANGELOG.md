@@ -3,11 +3,14 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
-## 0.9.0 (unreleased)
+## 0.9.0 (2026-12-29)
 
-Shapes and spacing: unchanged.
+Shapes and spacing: existing characters unchanged.
 
+- Added `% $ € £ @ *`, with kerning. Text such as `50% OFF` and `$9.99` used to give an error and now works.
 - Fixed: an idling word kept animating off screen. It now pauses.
+
+**Updating:** with npm, run `npm install boing-type@latest`. If you load Boing from a CDN, change the version in both addresses. If you host the files yourself, copy all three together, then copy the new preload line from the hosting guide.
 
 ## 0.8.0 (2026-12-29)
 

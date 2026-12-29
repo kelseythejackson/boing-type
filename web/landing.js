@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", CHARS = LETTERS + `.,:;'"-+/()#!?&`;      // the last three get wide keys
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", CHARS = LETTERS + `.,:;'"-+/()%$€£@*#!?&`;      // the last three get wide keys
 const tidy = text => [...text.replace(/\s+/g, " ").toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -18,8 +18,8 @@ function measure() {
   pit.style.fontSize = S + "px";
 }
 // Small marks sit high or low in their box: [radius, shift up], in em, so they tumble around their own middle
-const SMALL = { ".": [.14, .26], ",": [.18, .3], ":": [.24, 0], ";": [.26, .08], "'": [.16, -.21], '"': [.22, -.21], "-": [.17, 0] };
-const POUR = LETTERS + "!?&#";
+const SMALL = { ".": [.14, .26], ",": [.18, .3], ":": [.24, 0], ";": [.26, .08], "'": [.16, -.21], '"': [.22, -.21], "-": [.17, 0], "*": [.22, -.15] };
+const POUR = LETTERS + "!?&#%$€£@";
 const radius = ch => S * (SMALL[ch]?.[0] ?? clamp(Boing.ADV[ch] * .52, .3, .46));
 function add(ch = POUR[Math.random() * POUR.length | 0], x = rnd(S, W - S), y = -S, vx = rnd(-120, 120), vy = 0) {
   const el = document.createElement("span");
@@ -153,7 +153,8 @@ function tell(w, wait = 0) {
   clearTimeout(telling); telling = setTimeout(() => $("status").textContent = `The word is now ${w.toLowerCase()}`, wait);
 }
 const SPOKEN = { ".": "period", ",": "comma", ":": "colon", ";": "semicolon", "'": "apostrophe", '"': "quotation mark", "-": "hyphen", "+": "plus", "/": "slash",
-  "(": "left parenthesis", ")": "right parenthesis", "#": "number sign", "!": "exclamation point", "?": "question mark", "&": "ampersand" };
+  "(": "left parenthesis", ")": "right parenthesis", "#": "number sign", "!": "exclamation point", "?": "question mark", "&": "ampersand",
+  "%": "percent sign", "$": "dollar sign", "€": "euro sign", "£": "pound sign", "@": "at sign", "*": "asterisk" };
 const TILES = [0, 1, 2, 3, 4, 5, 6].map(i => [`var(--b${i})`, `var(--f${i})`]);
 $("board").innerHTML = [...CHARS].map((c, i) => { const [bg, fg] = TILES[(i * 3 + (i / 9 | 0)) % 7]; return `<button class="key"${SPOKEN[c] ? ` aria-label="${SPOKEN[c]}"` : ""} style="--bg:${bg};--fg:${fg}"><span>${c === "&" ? "&amp;" : c}</span></button>`; }).join("");
 $("board").onclick = e => {

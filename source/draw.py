@@ -558,6 +558,70 @@ def number_sign(W, H, S, T, r):
          n(x1, y2+h), (0, y2+h, a, 1), (0, y2, a, 1), n(x1, y2), n(x1, y1+h), (0, y1+h, a, 1), (0, y1, a, 1), n(x1, y1)]
     return [polygon(P)], [polygon([(X1, y1+h, q, 1), (x2, y1+h, q, 1), (x2, y2, q, 1), (X1, y2, q, 1)])]
 
+def move(segs, dx, dy): return [(tuple((x+dx, y+dy) for x, y in s), o) for s, o in segs]
+
+def bar(x0, y0, x1, y1, r):
+    r = min(r, (y1-y0)*.44, (x1-x0)*.44)
+    return polygon([(x0, y0, r, 1), (x1, y0, r, 1), (x1, y1, r, 1), (x0, y1, r, 1)])
+
+def percent(W, H, S, T, r):
+    w, h, s, t = W*.425, H*.535, S*.70, T*.72; f, x = S*.74, W*.175
+    ring = lambda x, y: (oval(x, y, x+w, y+h), oval(x+s, y+t, x+w-s, y+h-t))
+    (a, i), (b, j) = ring(0, H-h+H*.008), ring(W-w, -H*.008)
+    return [a, polygon([(x, 0, r, 1), (x+f, 0, r*.85, 1), (W-x, H, r, 1), (W-x-f, H, r*.85, 1)]), b], [i, j]
+
+def dollar(W, H, S, T, r):              # an S with a post through it, showing only above and below
+    lo, hi, v = H*.065, H*.935, S*.74; x = W/2-v/2
+    return [move(S_(W, hi-lo, S, T, r)[0], 0, lo), bar(x, hi-T*.85, x+v, H*1.055, r), bar(x, -H*.055, x+v, lo+T*.85, r)], []
+
+def euro(W, H, S, T, r):
+    x, t, g = W*.125, T*.60, (H-2*T)*.092; m = H/2
+    return [move(C(W-x, H, S, T, r)[0], x, 0), bar(0, m+g, W*.735, m+g+t, r), bar(0, m-g-t, W*.690, m-g, r)], []
+
+def sterling(W, H, S, T, r):
+    l, c, d = W*.180, W*.575, T*.52; n = l+S; y = H*.640
+    pi, po = (W*.735, H*.735), (W*.985, H*.790)
+    p = Path((l+20, T*.3)); p.line((n-20, T*.3)); p.curve((n-8, T*.3), (n, T*.3+8), (n, T*.3+20))
+    p.line((n, y)); p.curve((n, y+(H-T-y)*.62), (n+(c-n)*.45, H-T), (c, H-T))
+    p.curve((W*.655, H-T), (W*.705, H-T-H*.012), pi)
+    p.curve((pi[0]+d*.42, pi[1]-d*.80), (po[0]+d*.22, po[1]-d*.98), po)
+    p.curve((W*.930, H*.925), (W*.790, H), (c, H), halve=True)
+    p.curve((l+(c-l)*.36, H), (l, y+(H-y)*.62), (l, y), halve=True)
+    p.line((l, T*.3+20)); p.curve((l, T*.3+8), (l+8, T*.3), (l+20, T*.3))
+    return [p.segs, bar(0, H*.345, W*.770, H*.345+T*.76, r), bar(0, 0, W, T, r)], []
+
+def at_sign(W, H, S, T, r):
+    s, t, gx, gy = S*.67, T*.73, S*.35, T*.39           # ring stroke, and the gap inside it
+    ax, bx, ay, by = s+gx, W-s-gx, t+gy, H-t-gy          # the small a
+    m, q = H/2, T*.73; e = ay+q                          # the tail that joins a and ring
+    def quarters(x0, y0, x1, y1):
+        cx, cy, rx, ry = (x0+x1)/2, (y0+y1)/2, (x1-x0)/2, (y1-y0)/2
+        return [((x1, cy), (x1, cy+K*ry), (cx+K*rx, y1), (cx, y1)), ((cx, y1), (cx-K*rx, y1), (x0, cy+K*ry), (x0, cy)),
+                ((x0, cy), (x0, cy-K*ry), (cx-K*rx, y0), (cx, y0)), ((cx, y0), (cx+K*rx, y0), (x1, cy-K*ry), (x1, cy))]
+    out, inn = quarters(0, 0, W, H), quarters(s, t, W-s, H-t)
+    out[3], inn[3] = split(*out[3], .24)[0], split(*inn[3], .24)[0]      # the ring stops at the lower right
+    R = min(q*.95, (m-ay)*.6)
+    p = Path((W, ay+R)); p.line(out[0][0])
+    for c in out: p.curve(*c[1:], halve=True)
+    a, b = out[3][3], inn[3][3]; d = math.dist(a, b)*.5
+    ux, uy = (out[3][3][0]-out[3][2][0], out[3][3][1]-out[3][2][1]); L = math.hypot(ux, uy); ux, uy = ux/L*d, uy/L*d
+    p.curve((a[0]+ux*1.15, a[1]+uy*1.15), (b[0]+ux*1.15, b[1]+uy*1.15), b)
+    for c in inn[::-1]: p.curve(c[2], c[1], c[0], halve=True)
+    z = min(q*.3, (m-e)*.4)
+    p.line((W-s, e+z)); p.curve((W-s, e+z*.4), (W-s-z*.4, e), (W-s-z, e))
+    x = bx-S*.30
+    p.line((x, e)); p.line((x, ay)); p.line((W-R, ay)); p.curve((W-R*.42, ay), (W, ay+R*.42), (W, ay+R))
+    k = S*.74
+    return [p.segs, oval(ax, ay, bx, by), bar(bx-k, ay, bx, m+(by-m)*.30, r)], [oval(ax+k, ay+T*.72, bx-k, by-T*.72)]
+
+def asterisk(W, H, S, T, r):
+    c, R = W/2, H*.290; hw = .27; pts = []
+    for i in range(5):                   # tip, tip, notch; counterclockwise from the top arm
+        a = math.pi/2+i*math.tau/5; b = a+math.tau/10; u, v = math.cos(a), math.sin(a); n = hw/math.sin(math.tau/10)
+        pts += [(u+hw*v, v-hw*u, 1), (u-hw*v, v+hw*u, 1), (n*math.cos(b), n*math.sin(b), 0)]
+    wide = max(x for x, _, _ in pts)
+    return [polygon([(c+x/wide*c, H-R+y*R, min(r, W*.105) if o else r*.15, o) for x, y, o in pts])], []
+
 def on_hull(segs):
     """Mark the nodes that touch the letter's convex hull; everything else is a notch."""
     pts = [s[0] for s, _ in segs]; hull = []
@@ -628,6 +692,12 @@ MARKS = {  # draw function, width, stem, bar, side bearing, glyph name
     "!": (bang,        232, 200, 0,   46, "exclam"),
     "?": (question,    560, 188, 150, 34, "question"),
     "&": (ampersand,   745, 180, 150, 30, "ampersand"),
+    "%": (percent,     850, 180, 150, 38, "percent"),
+    "$": (dollar,      600, 184, 134, 34, "dollar"),
+    "\u20ac": (euro,   690, 190, 156, 28, "Euro"),
+    "\u00a3": (sterling, 590, 186, 146, 32, "sterling"),
+    "@": (at_sign,     950, 180, 150, 42, "at"),
+    "*": (asterisk,    410, 180, 150, 30, "asterisk"),
 }
 CHARS = [*LETTERS, *MARKS]
 ALSO = {"'": "\u2018\u2019", '"': "\u201c\u201d", "-": "\u2013"}   # curly quotes and the en dash share a shape
@@ -802,7 +872,7 @@ def main():
         i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -160
         i.openTypeOS2WinDescent = 160
         i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0
-        i.versionMajor, i.versionMinor = 0, 800   # three decimals: 0.800 is release 0.8.0
+        i.versionMajor, i.versionMinor = 0, 900   # three decimals: 0.900 is release 0.9.0
         i.copyright = "Copyright (c) 2026 Kelsey Jackson (https://github.com/kelseythejackson/boing-type)"
         i.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                                  "This license is available with a FAQ at: https://openfontlicense.org")

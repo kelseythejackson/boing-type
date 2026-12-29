@@ -38,12 +38,12 @@ Motion turns itself off for visitors whose device asks for less of it. If your h
 No bundler? Paste this into any page. It loads Boing from the jsDelivr CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boing-type@0.9.0/dist/boing.css">
 
 <h1 style="font-size: 6rem"><span class="boing" id="hello">Hello</span></h1>
 
 <script type="module">
-  import { Boing } from "https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.js";
+  import { Boing } from "https://cdn.jsdelivr.net/npm/boing-type@0.9.0/dist/boing.js";
   new Boing(document.getElementById("hello"), { idle: true });
 </script>
 ```
@@ -126,8 +126,8 @@ Set them on the `.boing` element itself. Setting them on a parent has no effect.
 
 ### Characters
 
-A to Z, 0 to 9, the space and `. , : ; ' " - + / ( ) # ! ? &`. Lowercase shows as capitals, and curly quotes work too.
-Animated text stays on one line. If it has a character Boing can't draw, such as `%` or an accented letter, the script gives an error that names it, unless you set `fallback`.
+A to Z, 0 to 9, the space and `. , : ; ' " - + / ( ) # ! ? & % $ € £ @ *`. Lowercase shows as capitals, and curly quotes work too.
+Animated text stays on one line. If it has a character Boing can't draw, such as `=` or an accented letter, the script gives an error that names it, unless you set `fallback`.
 
 ## Work on it
 

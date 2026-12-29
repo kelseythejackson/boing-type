@@ -36,8 +36,8 @@ for (const name of PAGES) {
 
 test("typing a word shows it, and names what Boing can't draw", async ({ page }) => {
   await page.goto("/web/index.html");
-  await page.getByLabel("Your text").pressSequentially("Hi%!");
-  await expect(page.locator("#note")).toContainText("%");
+  await page.getByLabel("Your text").pressSequentially("Hi=!");
+  await expect(page.locator("#note")).toContainText("=");
   await expect.poll(() => page.evaluate(() => say.letters.map(l => l.textContent).join(""))).toBe("HI!");
 });
 

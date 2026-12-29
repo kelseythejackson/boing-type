@@ -14,12 +14,12 @@ test("measures words, with kerning", () => {
 });
 
 test("names characters it can't show", () => {
-  assert.throws(() => Boing.width("50%"), { name: "RangeError", message: /"%"/ });
+  assert.throws(() => Boing.width("1=1"), { name: "RangeError", message: /"="/ });
   assert.throws(() => Boing.width("Hi é"), { name: "RangeError", message: /"é"/ });
 });
 
 test("takes punctuation", () => {
-  for (const mark of `.,:;'"-+/()#!?&`) assert.ok(Boing.width(mark) > 0, mark);
+  for (const mark of `.,:;'"-+/()#!?&%$€£@*`) assert.ok(Boing.width(mark) > 0, mark);
   assert.ok(Boing.width("T.") < Boing.width("T") + Boing.width("."));
   assert.equal(Boing.width("it’s"), Boing.width("IT'S"));
   assert.equal(Boing.width("“Hi”"), Boing.width('"HI"'));
