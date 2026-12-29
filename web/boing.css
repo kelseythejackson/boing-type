@@ -9,8 +9,8 @@
 @property --sqsh  { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --react { syntax: "<number>"; inherits: false; initial-value: 0; }
 
-:where(.boing) { position: relative; }      /* holds the label; :where lets your own position win */
-.boing {
+:where(.boing, boing-text) { position: relative; }      /* holds the label; :where lets your own position win */
+:is(.boing, boing-text) {
   --enter: 600ms;
   --exit: 300ms;
   --stagger: 45ms;
@@ -20,7 +20,7 @@
   white-space: nowrap;
 }
 /* The real text, for screen readers and search engines. Copying a selected headline takes the letters only. */
-.boing .label {
+:is(.boing, boing-text) .label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -30,16 +30,16 @@
   user-select: none;
 }
 /* Text the font can't fully show, with the fallback option: still, and free to wrap. */
-.boing .plain { white-space: normal; }
+:is(.boing, boing-text) .plain { white-space: normal; }
 /* The slot reserves space; the glyph stays centered in it, so a pill never jumps mid-swap. */
-.boing .slot {
+:is(.boing, boing-text) .slot {
   display: flex;
   justify-content: center;
   width: calc(var(--adv) * 1em);
   margin-left: calc(var(--kern, 0) * 1em);
   transition: width var(--enter) cubic-bezier(.3, 1.3, .5, 1), margin-left var(--enter) ease-out;
 }
-.boing .letter {
+:is(.boing, boing-text) .letter {
   --delay: calc(var(--i) * var(--stagger));
   flex: none;
   font-variation-settings: "PILL" var(--pill), "SQSH" calc(var(--sqsh) + var(--react));
@@ -47,25 +47,25 @@
   transition: --react 240ms ease-out, scale 240ms var(--delay) cubic-bezier(.3, 1.5, .5, 1);
 }
 /* A space has no pill: the old one shrinks into it, and a new one grows out. */
-.boing .letter[data-gap] { scale: 0; transition: scale 150ms ease-in; }
-.boing .letter[data-state="in"] {
+:is(.boing, boing-text) .letter[data-gap] { scale: 0; transition: scale 150ms ease-in; }
+:is(.boing, boing-text) .letter[data-state="in"] {
   animation: boing-enter var(--enter) var(--delay) both;
 }
-.boing[data-idle] .letter[data-state="in"] {
+:is(.boing, boing-text)[data-idle] .letter[data-state="in"] {
   animation:
     boing-enter var(--enter) var(--delay) both,
     boing-idle var(--loop) calc(var(--delay) + var(--enter)) ease-in-out infinite;
 }
 /* Two ways to start without the entrance: already open, or waiting as pills. */
-.boing[data-idle] .letter[data-state="open"] {
+:is(.boing, boing-text)[data-idle] .letter[data-state="open"] {
   animation: boing-idle var(--loop) var(--delay) ease-in-out infinite;
 }
-.boing .letter[data-state="closed"] { --pill: 100; --sqsh: 60; }
-.boing .letter[data-state="out"] {
+:is(.boing, boing-text) .letter[data-state="closed"] { --pill: 100; --sqsh: 60; }
+:is(.boing, boing-text) .letter[data-state="out"] {
   animation: boing-exit var(--exit) var(--delay) both;
 }
 /* [data-state] makes this as specific as the idle rule above, which would otherwise keep running. */
-.boing[data-offscreen] .letter[data-state] { animation-play-state: paused; }
+:is(.boing, boing-text)[data-offscreen] .letter[data-state] { animation-play-state: paused; }
 
 /* PILL cannot pass its limits, so all overshoot lives on SQSH. */
 @keyframes boing-enter {
@@ -88,6 +88,6 @@
 }
 
 /* Still mode: on when the device asks for less motion, or when the page or the word turns motion off. */
-.boing[data-still] .letter { animation: none !important; transition: none; --react: 0 !important; }
-.boing[data-still] .slot { transition: none; }
-.boing[data-still] .letter:is([data-state="out"], [data-state="closed"]) { --pill: 100; --sqsh: 0; }
+:is(.boing, boing-text)[data-still] .letter { animation: none !important; transition: none; --react: 0 !important; }
+:is(.boing, boing-text)[data-still] .slot { transition: none; }
+:is(.boing, boing-text)[data-still] .letter:is([data-state="out"], [data-state="closed"]) { --pill: 100; --sqsh: 0; }

@@ -1,7 +1,17 @@
 # Changelog
 
-The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
+The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0 still has font 0.900.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
+
+## 0.10.0 (2026-12-29)
+
+Shapes and spacing: unchanged.
+
+- Added the `<boing-text>` element: `import "boing-type/element"`, then write `<boing-text idle>Hello</boing-text>`. Change its text and the letters morph.
+- Added a React component: `import { BoingText } from "boing-type/react"`. It needs React 18 or later.
+- Nothing changes for `new Boing()`. React is needed only if you use the component.
+
+**Updating:** with npm, run `npm install boing-type@latest`. If you load Boing from a CDN, change the version in both addresses. If you host the files yourself, copy `boing.css` again, and add `boing-text.js` if you want the element. The font and `boing.js` haven't changed.
 
 ## 0.9.0 (2026-12-29)
 

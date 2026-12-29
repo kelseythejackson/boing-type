@@ -62,12 +62,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
+
+      - run: npm ci
 
       - name: Build and test
         run: npm test
 
       - name: Check that the types compile
-        run: npx --yes --package typescript@7.1.2 tsc --noEmit --strict --lib es2022,dom dist/boing.d.ts
+        run: npm run test:types
 
       - name: Check that it packs
         run: npm pack --dry-run

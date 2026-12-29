@@ -1,6 +1,6 @@
 {
   "name": "boing-type",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "An animated variable font for bouncy web headlines: capitals, numerals and punctuation",
   "keywords": ["font", "variable-font", "typeface", "animation", "headline"],
   "license": "(MIT AND OFL-1.1)",
@@ -10,18 +10,30 @@
   "type": "module",
   "exports": {
     ".": { "types": "./dist/boing.d.ts", "default": "./dist/boing.js" },
+    "./element": { "types": "./dist/boing-text.d.ts", "default": "./dist/boing-text.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
     "./boing.css": "./dist/boing.css",
     "./Boing-VF.woff2": "./dist/Boing-VF.woff2",
     "./package.json": "./package.json"
   },
   "types": "./dist/boing.d.ts",
-  "sideEffects": ["*.css"],
+  "sideEffects": ["*.css", "./dist/boing-text.js"],
   "files": ["dist", "OFL.txt", "LICENSE-MIT.txt", "CHANGELOG.md"],
   "scripts": {
     "build": "node npm/build.mjs",
     "test": "node npm/build.mjs && node --test npm/test.mjs",
+    "test:types": "node npm/build.mjs && tsc --noEmit --strict --skipLibCheck false --module nodenext --jsx react-jsx --lib es2022,dom npm/types.test.tsx",
     "test:browser": "node npm/build.mjs && playwright test",
     "prepack": "node npm/build.mjs"
   },
-  "devDependencies": { "@playwright/test": "1.66.1" }
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/react": "19.3.4",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2"
+  }
 }
