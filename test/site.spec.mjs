@@ -75,3 +75,12 @@ for (const [name, selector] of [["index.html", "#sample-cdn"], ["hosting.html", 
     expect(await page.evaluate(async () => (await document.fonts.load("80px Boing")).length)).toBe(1);
   });
 }
+
+test("the element sample on hosting.html works with the files it names", async ({ page }) => {
+  await page.goto("/web/hosting.html");
+  const sample = await page.locator('[data-snippet="element"]').evaluate(el => el.textContent);
+  await page.route("**/pasted.html", route => route.fulfill({ contentType: "text/html", body: `<!doctype html><title>Pasted</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/web/boing.css">${sample.replaceAll("/boing/", "/web/")}` }));
+  await page.goto("/pasted.html");
+  await expect(page.locator("boing-text .letter")).toHaveCount(5);
+  await expect(page.getByRole("heading")).toHaveAccessibleName("Hello");
+});

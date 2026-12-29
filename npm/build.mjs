@@ -20,6 +20,9 @@ mkdirSync(at("dist"));
 // web/boing.js is a plain script, so the package version only needs an export.
 writeFileSync(at("dist/boing.js"), `${read("web/boing.js").trimEnd()}\n\nexport { Boing };\n`);
 
+// So does the element, which also has to say where Boing comes from.
+writeFileSync(at("dist/boing-text.js"), `import { Boing } from "./boing.js";\n${read("web/boing-text.js").trimEnd()}\n\nexport { BoingText };\n`);
+
 // Bundlers add their own cache code to the font's address, so ours comes off.
 const css = read("web/boing.css");
 const plain = css.replace(/(Boing-VF\.woff2)\?v=\w+/, "$1");
@@ -27,5 +30,5 @@ if (plain === css) throw new Error("The font's address wasn't found in web/boing
 writeFileSync(at("dist/boing.css"), plain);
 
 copyFileSync(at("web/Boing-VF.woff2"), at("dist/Boing-VF.woff2"));
-copyFileSync(at("npm/boing.d.ts"), at("dist/boing.d.ts"));
+for (const name of ["boing.d.ts", "boing-text.d.ts", "react.js", "react.d.ts"]) copyFileSync(at(`npm/${name}`), at(`dist/${name}`));
 console.log(`dist/ is ready: boing-type ${version}`);

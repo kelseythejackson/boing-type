@@ -3,6 +3,14 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
+## Unreleased
+
+Shapes and spacing: unchanged.
+
+- Added the `<boing-text>` element: `import "boing-type/element"`, then write `<boing-text idle>Hello</boing-text>`. Change its text and the letters morph.
+- Added a React component: `import { BoingText } from "boing-type/react"`. It needs React 18 or later.
+- Nothing changes for `new Boing()`. React is needed only if you use the component.
+
 ## 0.9.0 (2026-12-29)
 
 Shapes and spacing: existing characters unchanged.

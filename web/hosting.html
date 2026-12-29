@@ -66,7 +66,7 @@
   <section class="step s1" aria-labelledby="s1">
     <h2 id="s1"><span class="n" aria-hidden="true"><b>1</b></span><span><span class="sr">Step 1: </span>Copy the files</span></h2>
     <div>
-      <p>Keep all three in one folder. The stylesheet looks for the font right beside it.</p>
+      <p>Keep them in one folder. The stylesheet looks for the font right beside it.</p>
       <p>Boing is free to use, including in commercial work. Leave the license notes inside the files as they are.</p>
       <p>In Next.js, Vite or Astro, that folder goes inside <code>public</code>.</p></div>
     <div>
@@ -74,6 +74,7 @@
         <tr><th scope="row"><a href="Boing-VF.woff2" download>Boing-VF.woff2</a></th><td>The font. Every current browser reads this format.</td></tr>
         <tr><th scope="row"><a href="boing.css" download>boing.css</a></th><td>Loads the font and holds the motion.</td></tr>
         <tr><th scope="row"><a href="boing.js" download>boing.js</a></th><td>Splits words into letters. Needed for animation only.</td></tr>
+        <tr><th scope="row"><a href="boing-text.js" download>boing-text.js</a></th><td>Optional. Adds the <code>&lt;boing-text&gt;</code> element, so you can animate words without writing a script.</td></tr>
       </table>
       <figure class="code"><figcaption>Your site</figcaption><pre><code><span class="t">your-site/</span>
   index.html
@@ -116,6 +117,16 @@
 word.<span class="t">exit</span>();          <span class="c">// close into pills</span>
 word.<span class="t">enter</span>();         <span class="c">// open again</span>
 word.<span class="t">destroy</span>();       <span class="c">// stop, and put plain text back</span></code></pre></figure>
+    </div>
+    <div>
+      <h3>Without writing a script</h3>
+      <p>Add <code>boing-text.js</code> after <code>boing.js</code> and use the <code>&lt;boing-text&gt;</code> element for as many words as you like. When its text changes, the letters morph.</p>
+    </div>
+    <div>
+      <figure class="code"><figcaption>With the element</figcaption><pre><code data-snippet="element"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">boing-text</span> <span class="a">idle</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">boing-text</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="t">script</span> <span class="a">src</span><span class="p">=</span><span class="s">"/boing/boing.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">script</span> <span class="a">src</span><span class="p">=</span><span class="s">"/boing/boing-text.js"</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
     </div>
     <div>
       <h3>If JavaScript builds your page</h3>

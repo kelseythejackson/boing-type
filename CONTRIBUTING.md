@@ -15,7 +15,8 @@ Open an issue and say what you'd write with it. Each new character has to be dra
 | To change | Edit | Then run |
 |---|---|---|
 | The script, styles or site | `web/` | `npm test` and `npm run test:browser` |
-| The TypeScript types | `npm/boing.d.ts` | `npm test` |
+| The React component | `npm/react.js` | `npm test` and `npm run test:browser` |
+| The TypeScript types | `npm/*.d.ts` | `npm test` and `npm run test:types` |
 | Letter shapes or named styles | `source/draw.py` | `./build.sh` and `.venv/bin/python source/check.py` |
 | Kerning | `source/kerning.json` | `./build.sh` and `.venv/bin/python source/check.py` |
 

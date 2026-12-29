@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { Boing } from "boing-type";
+import "boing-type/element";
+import { BoingText } from "boing-type/react";
 
 const file = path => fileURLToPath(import.meta.resolve(path));
 
@@ -34,6 +38,12 @@ test("takes spaces", () => {
 
 test("importing touches nothing in the page", () => {
   assert.equal(Boing.still, false);
+});
+
+test("React sends the plain word from a server", () => {
+  const html = renderToString(createElement(BoingText, { as: "b", id: "hi", className: "big", idle: true }, "Hello ", 5));
+  assert.equal(html, '<b id="hi" class="boing big">Hello 5</b>');
+  assert.throws(() => renderToString(createElement(BoingText, null, createElement("i"))), /text only/);
 });
 
 test("the stylesheet's font is in the package", () => {

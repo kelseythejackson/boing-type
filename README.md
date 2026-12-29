@@ -48,6 +48,35 @@ No bundler? Paste this into any page. It loads Boing from the jsDelivr CDN:
 </script>
 ```
 
+### As an HTML element
+
+`<boing-text>` needs no script of your own, and works in plain HTML, Vue, Svelte and anything else that writes HTML:
+
+```js
+import "boing-type/boing.css";
+import "boing-type/element";
+```
+
+```html
+<h1 style="font-size: 6rem"><boing-text idle>Hello</boing-text></h1>
+```
+
+Change its text and the letters morph: `element.textContent = "Party"`. In Svelte and Lit, set the `word` attribute instead, as in `<boing-text word={name}>`, because they update text in a way the element can't see.
+In Vue, [tell the compiler](https://vuejs.org/guide/extras/web-components.html) that `boing-text` is a custom element.
+
+### In React
+
+```jsx
+import "boing-type/boing.css";
+import { BoingText } from "boing-type/react";
+
+<h1 style={{ fontSize: "6rem" }}><BoingText idle>{name}</BoingText></h1>
+```
+
+When `name` changes, the letters morph. It needs React 18 or later, and works with server rendering.
+
+### As a still font
+
 For a still headline, import `boing.css` and skip the script:
 
 ```html
@@ -109,6 +138,19 @@ word.el.addEventListener("pointerleave", () => word.react(null));
 | `label` | the word | Different text for screen readers |
 | `fallback` | `false` | Shows text Boing can't fully draw as still text, instead of giving an error. Use it for text you don't control |
 
+### The element and the React component
+
+Both take the options above, as attributes or props. `fallback` is always on, so text Boing can't draw never breaks the page.
+
+| | `<boing-text>` | `<BoingText>` in React |
+|---|---|---|
+| The word | Its text, or the `word` attribute | Its children: text and numbers only |
+| Turn idle on | `idle` | `idle` |
+| Turn motion off, or keep it on | `still`, or `still="false"` | `still`, or `still={false}` |
+| `start` | Read once, when it enters the page | Read once, when it mounts |
+| Reach `exit()`, `enter()` and `react()` | `element.boing.exit()` | `ref.current.exit()` |
+| Also | | `as="h1"` picks the tag. `className`, `style`, `id` and events go on it |
+
 ### Timing
 
 | CSS property | Default | What it sets |
@@ -118,7 +160,7 @@ word.el.addEventListener("pointerleave", () => word.react(null));
 | `--stagger` | `45ms` | The delay between one letter and the next |
 | `--loop` | `2.4s` | The length of one idle squash and stretch |
 
-Set them on the `.boing` element itself. Setting them on a parent has no effect.
+Set them on the `.boing` or `<boing-text>` element itself. Setting them on a parent has no effect.
 
 ```css
 #hello { --stagger: 90ms; --loop: 4s; }
@@ -144,8 +186,9 @@ Animated text stays on one line. If it has a character Boing can't draw, such as
 | `web/shared.js` | Remembers the Motion switch between pages, and names characters Boing can't draw |
 | `web/Boing-VF.woff2`, `.ttf` | The font. Axes: `PILL` 0 to 100, `SQSH` -100 to 100 |
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
+| `web/boing-text.js` | The `<boing-text>` element |
 | `images/` | The animation at the top of this page, and a still version for people who reduce motion |
-| `npm/`, `package.json` | The npm package. `npm test` makes `dist/` from `web/` and tests it; `npm pack` makes a file to install elsewhere |
+| `npm/`, `package.json` | The npm package, with its types and the React component. `npm test` makes `dist/` from `web/` and tests it; `npm pack` makes a file to install elsewhere |
 | `test/`, `playwright.config.mjs` | Browser tests for the package and the site, in Chromium, Firefox and WebKit. `npm run test:browser` runs them |
 | `source/draw.py` | Letter drawings; edit widths and stems in `LETTERS` and `MARKS` |
 | `source/kerning.json` | Pair kerning, in units per 1000 em. Edit by hand, or regenerate with `source/kern.py` (this replaces manual edits) |
