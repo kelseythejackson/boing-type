@@ -1,8 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <designspace format="5.0">
-  <axes>
-    <axis tag="PILL" name="Pill" minimum="0" maximum="100" default="0"/>
-    <axis tag="SQSH" name="Squash" minimum="-100" maximum="100" default="0"/>
+  <axes elidedfallbackname="Regular">
+    <axis tag="PILL" name="Pill" minimum="0" maximum="100" default="0">
+      <labels>
+        <label uservalue="0" name="Regular" elidable="true"/>
+        <label uservalue="100" name="Pill"/>
+      </labels>
+    </axis>
+    <axis tag="SQSH" name="Squash" minimum="-100" maximum="100" default="0">
+      <labels>
+        <label uservalue="0" name="Regular" elidable="true"/>
+        <label uservalue="-100" name="Stretched"/>
+        <label uservalue="100" name="Squashed"/>
+      </labels>
+    </axis>
   </axes>
   <sources>
     <source filename="Boing-Regular.ufo" name="Regular" familyname="Boing" stylename="Regular">
@@ -43,4 +54,30 @@
       </location>
     </source>
   </sources>
+  <instances>
+    <instance familyname="Boing" stylename="Regular">
+      <location>
+        <dimension name="Pill" xvalue="0"/>
+        <dimension name="Squash" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Boing" stylename="Squashed">
+      <location>
+        <dimension name="Pill" xvalue="0"/>
+        <dimension name="Squash" xvalue="100"/>
+      </location>
+    </instance>
+    <instance familyname="Boing" stylename="Stretched">
+      <location>
+        <dimension name="Pill" xvalue="0"/>
+        <dimension name="Squash" xvalue="-100"/>
+      </location>
+    </instance>
+    <instance familyname="Boing" stylename="Pill">
+      <location>
+        <dimension name="Pill" xvalue="100"/>
+        <dimension name="Squash" xvalue="0"/>
+      </location>
+    </instance>
+  </instances>
 </designspace>

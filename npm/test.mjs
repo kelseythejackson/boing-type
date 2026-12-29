@@ -32,6 +32,10 @@ test("takes spaces", () => {
   assert.equal(Boing.width("GO\nON"), Boing.width("GO ON"));
 });
 
+test("importing touches nothing in the page", () => {
+  assert.equal(Boing.still, false);
+});
+
 test("the stylesheet's font is in the package", () => {
   const url = readFileSync(file("boing-type/boing.css"), "utf8").match(/url\("(.+?)"\)/)[1];
   assert.ok(existsSync(file(`boing-type/${url}`)), url);
@@ -41,6 +45,6 @@ test("types list the same members as the class", () => {
   const types = readFileSync(new URL("../dist/boing.d.ts", import.meta.url), "utf8");
   const typed = re => new Set([...types.matchAll(re)].map(m => m[1]));
   const own = (o, skip) => new Set(Object.getOwnPropertyNames(o).filter(n => !skip.includes(n)));
-  assert.deepEqual([...own(Boing, ["length", "name", "prototype"])].sort(), [...typed(/^  static (?:readonly )?(\w+)/gm)].sort());
+  assert.deepEqual([...own(Boing, ["length", "name", "prototype"])].sort(), [...typed(/^  static (?:readonly |[gs]et )?(\w+)/gm)].sort());
   assert.deepEqual([...own(Boing.prototype, ["constructor"])].sort(), [...typed(/^  (?:[gs]et )?(?!constructor|static|readonly)(\w+)\(/gm)].sort());
 });

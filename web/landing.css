@@ -667,11 +667,15 @@ footer span {
     padding: 8px 6px;
   }
   .code-bar button {
-    padding: 0 9px;
+    flex: none;
+    padding: 0 8px;
     font-size: 15px;
   }
   .code-bar [role="tablist"] {
     gap: 0;
+    min-width: 0;
+    overflow-x: auto; /* on the narrowest phones the tabs scroll, so Copy always fits */
+    scrollbar-width: none;
   }
   .code-bar .copy span {
     display: none; /* the icon stays, and the button keeps its name for screen readers */

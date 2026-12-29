@@ -19,26 +19,33 @@ npm install boing-type
 ```
 
 ```html
-<h1 style="font-size: 6rem">
-  <span id="hello-text" style="position: absolute; clip-path: inset(50%)">Hello</span>
-  <span class="boing" id="hello" aria-hidden="true"></span>
-</h1>
+<h1 style="font-size: 6rem"><span class="boing" id="hello">Hello</span></h1>
 ```
 
 ```js
 import "boing-type/boing.css";
 import { Boing } from "boing-type";
 
-const word = new Boing(document.getElementById("hello"), "HELLO");
-word.idle = true;
-word.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const word = new Boing(document.getElementById("hello"), { idle: true });
+
+// Change it later. Screen readers get the new word too
+word.morph("Party");
 ```
 
-The first span is the text that search engines and screen readers get. Boing doesn't change it, so update it whenever you change the word:
+Write the word as normal text. Screen readers and search engines keep getting it, and it still shows if the script never loads.
+Motion turns itself off for visitors whose device asks for less of it. If your headline idles, give people [a pause button](https://kelseythejackson.github.io/boing-type/hosting.html#how) too.
 
-```js
-word.morph("WORLD");
-document.getElementById("hello-text").textContent = "World";
+No bundler? Paste this into any page. It loads Boing from the jsDelivr CDN:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.css">
+
+<h1 style="font-size: 6rem"><span class="boing" id="hello">Hello</span></h1>
+
+<script type="module">
+  import { Boing } from "https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.js";
+  new Boing(document.getElementById("hello"), { idle: true });
+</script>
 ```
 
 For a still headline, import `boing.css` and skip the script:
@@ -49,7 +56,7 @@ For a still headline, import `boing.css` and skip the script:
 
 TypeScript types are included.
 Importing is safe on a server, but create the word in the browser, after its element exists.
-Without a bundler, download the [repository](https://github.com/kelseythejackson/boing-type) and follow the [hosting guide](https://kelseythejackson.github.io/boing-type/hosting.html).
+To host the files yourself, download the [repository](https://github.com/kelseythejackson/boing-type) and follow the [hosting guide](https://kelseythejackson.github.io/boing-type/hosting.html).
 
 ## How it works
 
@@ -60,7 +67,8 @@ The font has two sliders, called axes. The script animates them for you, one let
 | `PILL`, pill shape | | 0, a normal letter | 100, a rounded pill |
 | `SQSH`, squash | -100, stretched tall | 0, a normal letter | 100, squashed flat |
 
-Every letter closes into the same pill, so any letter can turn into any other. To set a shape yourself, without the script:
+Every letter closes into the same pill, so any letter can turn into any other. The font also has four ready-made styles, Regular, Squashed, Stretched and Pill, for design apps that list them.
+To set a shape yourself, without the script:
 
 ```css
 h1 { font-variation-settings: "PILL" 0, "SQSH" 60; }
@@ -72,13 +80,16 @@ h1 { font-variation-settings: "PILL" 0, "SQSH" 60; }
 
 | Code | What it does |
 |---|---|
-| `new Boing(element, "HELLO")` | Draws the word and plays its entrance. The element needs the class `boing` |
+| `new Boing(element, options)` | Draws the text already in the element and plays its entrance. The element needs the class `boing`. To give the word yourself, use `new Boing(element, "HELLO", options)` |
 | `word.exit()` | Closes the letters into pills |
 | `word.enter()` | Opens them again. It does nothing if they are already open, so call `exit()` first |
-| `word.idle = true` | Turns on a gentle, endless squash and stretch. You can set this but not read it |
+| `word.idle = true` | Turns on a gentle, endless squash and stretch |
 | `word.morph("WORLD")` | Changes the word. At the same length, letters morph in place; otherwise the whole word closes and a new one opens. Returns a promise |
 | `word.react({ x, y }, 70)` | Squashes the letters near a point in the window. The second number is the strength, up to 100. `word.react(null)` lets go |
-| `word.still = true` | Turns all motion off. Changes then happen at once |
+| `word.still = true` | Turns this word's motion off, so changes happen at once. `false` keeps it on, and `"auto"` follows `Boing.still` |
+| `Boing.still = true` | The same for every word on the page that has no setting of its own. It starts as `"auto"`, which follows the device |
+| `word.label = "Hello!"` | What screen readers get. It follows the word, so set this only to say something different |
+| `word.destroy()` | Stops everything and puts plain text back. Call it when your component unmounts |
 | `Boing.width("HELLO")` | The word's width in em, for fitting it to a space |
 
 To make letters react to the pointer:
@@ -87,6 +98,16 @@ To make letters react to the pointer:
 word.el.addEventListener("pointermove", e => word.react({ x: e.clientX, y: e.clientY }));
 word.el.addEventListener("pointerleave", () => word.react(null));
 ```
+
+### Options
+
+| Option | Default | What it does |
+|---|---|---|
+| `idle` | `false` | Starts with the idle motion on |
+| `start` | `"enter"` | `"enter"` plays the entrance, `"open"` skips it, and `"closed"` waits as pills until `enter()` |
+| `still` | `"auto"` | Starts with motion off (`true`) or on (`false`) for this word |
+| `label` | the word | Different text for screen readers |
+| `fallback` | `false` | Shows text Boing can't fully draw as still text, instead of giving an error. Use it for text you don't control |
 
 ### Timing
 
@@ -106,7 +127,7 @@ Set them on the `.boing` element itself. Setting them on a parent has no effect.
 ### Characters
 
 A to Z, 0 to 9, the space and `. , : ; ' " - + / ( ) # ! ? &`. Lowercase shows as capitals, and curly quotes work too.
-Animated text stays on one line. If it has a character Boing can't draw, such as `%` or an accented letter, the script gives an error that names it.
+Animated text stays on one line. If it has a character Boing can't draw, such as `%` or an accented letter, the script gives an error that names it, unless you set `fallback`.
 
 ## Work on it
 
@@ -128,6 +149,8 @@ Animated text stays on one line. If it has a character Boing can't draw, such as
 | `source/draw.py` | Letter drawings; edit widths and stems in `LETTERS` and `MARKS` |
 | `source/kerning.json` | Pair kerning, in units per 1000 em. Edit by hand, or regenerate with `source/kern.py` (this replaces manual edits) |
 | `source/masters/` | Six UFO masters and a designspace, for opening in a font editor. `build.sh` regenerates them, so copy them elsewhere before editing by hand |
+
+Want to help? Start with the [contributing guide](CONTRIBUTING.md).
 
 View: `python3 -m http.server 5202 --directory web`, then open http://localhost:5202
 

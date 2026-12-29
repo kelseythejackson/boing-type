@@ -7,7 +7,7 @@ Run through build.sh.
 """
 import itertools, json, math, os, shutil, sys
 import ufoLib2
-from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor
+from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, AxisLabelDescriptor, InstanceDescriptor, SourceDescriptor
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "source/masters"
 K = 0.60          # handle length for bowls; .55 is a true ellipse, higher is chunkier
@@ -778,12 +778,20 @@ def outers(ch):
     fn, W, S, T = MARKS[ch][:4]
     return len(fn(W, CAP, S, T, 78)[0])
 
+# Ready-made styles that design apps list in their font menu: (PILL, SQSH)
+POSES = {"Regular": (0, 0), "Squashed": (0, 100), "Stretched": (0, -100), "Pill": (100, 0)}
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
     ds = DesignSpaceDocument()
+    ds.elidedFallbackName = "Regular"      # without this, the resting pose gets an empty name
     kerning = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kerning.json")))
-    for tag, label, lo in (("PILL", "Pill", 0), ("SQSH", "Squash", -100)):
-        ds.addAxis(AxisDescriptor(tag=tag, name=label, minimum=lo, default=0, maximum=100))
+    for tag, label, lo, stops in (("PILL", "Pill", 0, {100: "Pill"}), ("SQSH", "Squash", -100, {-100: "Stretched", 100: "Squashed"})):
+        ds.addAxis(AxisDescriptor(tag=tag, name=label, minimum=lo, default=0, maximum=100, axisLabels=[
+            AxisLabelDescriptor(name="Regular", userValue=0, elidable=True),
+            *(AxisLabelDescriptor(name=n, userValue=v) for v, n in stops.items())]))
+    for pose, (pill, squash) in POSES.items():
+        ds.addInstance(InstanceDescriptor(familyName="Boing", styleName=pose, location={"Pill": pill, "Squash": squash}))
     for m in MASTERS:
         f = ufoLib2.Font()
         i = f.info
@@ -794,7 +802,7 @@ def main():
         i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -160
         i.openTypeOS2WinDescent = 160
         i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0
-        i.versionMajor, i.versionMinor = 0, 700   # three decimals: 0.700 is release 0.7.0
+        i.versionMajor, i.versionMinor = 0, 800   # three decimals: 0.800 is release 0.8.0
         i.copyright = "Copyright (c) 2026 Kelsey Jackson (https://github.com/kelseythejackson/boing-type)"
         i.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                                  "This license is available with a FAQ at: https://openfontlicense.org")

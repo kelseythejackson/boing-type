@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="Boing-VF.woff2?v=3a46fe29" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Boing-VF.woff2?v=7a95c296" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="boing.css">
 <link rel="stylesheet" href="landing.css">
 </head>
@@ -32,7 +32,7 @@
 <main>
 <section class="hero" id="hero">
   <nav aria-label="Main">
-    <strong class="tag">Boing 0.7.0</strong>
+    <strong class="tag">Boing 0.8.0</strong>
     <a class="wide" href="#squeeze">Squeeze</a><a class="wide" href="#type">Type</a><a class="wide" href="#keys">Play</a><a href="#take">Get it</a>
     <button class="switch" id="night" role="switch" aria-checked="false">Night<i></i></button>
     <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
@@ -72,22 +72,24 @@
   <div class="ways">
     <div class="way"><h3>Make a headline bounce</h3>
       <div class="code">
-        <div class="code-bar" hidden><div role="tablist" aria-label="Code samples"><button role="tab" id="tab-install" aria-controls="panel-install" aria-selected="true">Install</button><button role="tab" id="tab-html" aria-controls="panel-html" aria-selected="false">HTML</button><button role="tab" id="tab-js" aria-controls="panel-js" aria-selected="false">JavaScript</button></div><button class="copy" data-copy-from="sample-install" aria-label="Copy Install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="12" height="13" rx="3"/><path d="M5 8a2 2 0 0 0-2 2v8a3 3 0 0 0 3 3h7a2 2 0 0 0 2-2"/></svg><span>Copy</span></button></div>
+        <div class="code-bar" hidden><div role="tablist" aria-label="Code samples"><button role="tab" id="tab-install" aria-controls="panel-install" aria-selected="true">Install</button><button role="tab" id="tab-html" aria-controls="panel-html" aria-selected="false">HTML</button><button role="tab" id="tab-js" aria-controls="panel-js" aria-selected="false">JS</button><button role="tab" id="tab-cdn" aria-controls="panel-cdn" aria-selected="false">CDN</button></div><button class="copy" data-copy-from="sample-install" aria-label="Copy Install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="12" height="13" rx="3"/><path d="M5 8a2 2 0 0 0-2 2v8a3 3 0 0 0 3 3h7a2 2 0 0 0 2-2"/></svg><span>Copy</span></button></div>
 <div role="tabpanel" id="panel-install" aria-labelledby="tab-install"><pre tabindex="0" role="region" aria-label="Install sample"><code id="sample-install">npm install boing-type</code></pre></div>
-<div role="tabpanel" id="panel-html" aria-labelledby="tab-html"><pre tabindex="0" role="region" aria-label="HTML sample"><code id="sample-html"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span><span class="p">=</span><span class="s">"font-size: 6rem"</span><span class="p">></span>
-  <span class="p">&lt;</span><span class="t">span</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello-text"</span> <span class="a">style</span><span class="p">=</span><span class="s">"position: absolute; clip-path: inset(50%)"</span><span class="p">></span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">></span>
-  <span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span><span class="p">=</span><span class="s">"boing"</span> <span class="a">id</span><span class="p">=</span><span class="s">"hello"</span> <span class="a">aria-hidden</span><span class="p">=</span><span class="s">"true"</span><span class="p">></span><span class="p">&lt;/</span><span class="t">span</span><span class="p">></span>
-<span class="p">&lt;/</span><span class="t">h1</span><span class="p">></span></code></pre></div>
+<div role="tabpanel" id="panel-html" aria-labelledby="tab-html"><pre tabindex="0" role="region" aria-label="HTML sample"><code id="sample-html"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span>=<span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span>=<span class="s">"boing"</span> <span class="a">id</span>=<span class="s">"hello"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span></code></pre></div>
 <div role="tabpanel" id="panel-js" aria-labelledby="tab-js"><pre tabindex="0" role="region" aria-label="JavaScript sample"><code id="sample-js"><span class="k">import</span> <span class="s">"boing-type/boing.css"</span>;
 <span class="k">import</span> { Boing } <span class="k">from</span> <span class="s">"boing-type"</span>;
 
-<span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), <span class="s">"HELLO"</span>);
-word.idle = <span class="k">true</span>;
-word.still = <span class="t">matchMedia</span>(<span class="s">"(prefers-reduced-motion: reduce)"</span>).matches;
+<span class="k">const</span> word = <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), { idle: <span class="k">true</span> });
 
-<span class="c">// Change the word, and the text screen readers get</span>
-word.<span class="t">morph</span>(<span class="s">"PARTY"</span>);
-document.<span class="t">getElementById</span>(<span class="s">"hello-text"</span>).textContent = <span class="s">"Party"</span>;</code></pre></div>
+<span class="c">// Change it later. Screen readers get the new word too</span>
+word.<span class="t">morph</span>(<span class="s">"Party"</span>);</code></pre></div>
+<div role="tabpanel" id="panel-cdn" aria-labelledby="tab-cdn"><pre tabindex="0" role="region" aria-label="CDN sample"><code id="sample-cdn"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span> <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.css"</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span>=<span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span>=<span class="s">"boing"</span> <span class="a">id</span>=<span class="s">"hello"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="t">script</span> <span class="a">type</span>=<span class="s">"module"</span><span class="p">&gt;</span>
+  <span class="k">import</span> { Boing } <span class="k">from</span> <span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.8.0/dist/boing.js"</span>;
+  <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), { idle: <span class="k">true</span> });
+<span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></div>
       </div>
       <div class="links"><a class="btn soft" href="hosting.html#how">How it works</a></div></div>
     <div class="way"><h3>Just want the font?</h3><p>One variable file with every letter, number, mark and squash. Free for personal and paid work.</p>
