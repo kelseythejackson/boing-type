@@ -7,8 +7,8 @@
 <script>
 /* A still: every character except the space, each row spread to the same width.
    Tall and low punctuation alternate, so neighbors like ' and " don't read as one mark. */
-const ROWS = ["ABCDEFGHI", "JKLMNOPQR", "STUVWXYZ", "0123456789", "&.!'?,\":-;+/()#"];
-const SIZE = 180, LEFT = 120, RIGHT = 1480, PITCH = 215;
+const ROWS = ["ABCDEFGHI", "JKLMNOPQR", "STUVWXYZ", "0123456789", "&%$€£@#?", ".!,':\";*-(+)/"];
+const SIZE = 165, LEFT = 120, RIGHT = 1480, PITCH = 182;
 const missing = Object.keys(Boing.ADV).filter(ch => ch !== " " && !ROWS.join("").includes(ch));
 if (missing.length) throw new Error("Not on the card: " + missing.join(" "));
 const top0 = (1200 - PITCH * (ROWS.length - 1) - .7 * SIZE) / 2 + .7 * SIZE;
