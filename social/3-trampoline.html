@@ -11,7 +11,7 @@ const RIDERS = [["&", "red"], ["7", "ink"], ["K", "white"], ["?", "red"], ["S", 
 const T = RIDERS.length * 2 * BEAT;      // a new character lands on the B every second beat
 const card = document.getElementById("card");
 const word = line(card, "BOING", SIZE, 600, BASE);
-line(card, "51 CHARACTERS THAT CAN'T SIT STILL", 56, 600, 590, "var(--ink)");
+line(card, "57 CHARACTERS THAT CAN'T SIT STILL", 56, 600, 590, "var(--ink)");
 const riders = RIDERS.map(([ch, color]) => line(card, ch, SMALL, 0, 0, `var(--${color})`)[0].el);
 const stops = [word[0].x - 230, ...word.map(l => l.x), word[4].x + 250];
 // Squash of a letter, a seconds after something lands on it
