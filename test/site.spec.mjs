@@ -48,9 +48,13 @@ test("every code tab, and Copy, fit on a small phone", async ({ page }) => {
   for (const tab of await page.getByRole("tab").all()) {
     await tab.click();
     await expect(tab).toHaveAttribute("aria-selected", "true");
-    const [t, r, c, bar] = await Promise.all([tab, row, copy, page.locator(".code-bar")].map(l => l.boundingBox()));
-    expect(t.x + t.width).toBeLessThanOrEqual(r.x + r.width + 1);
-    expect(c.x + c.width).toBeLessThanOrEqual(bar.x + bar.width);
+    await page.mouse.move(0, 0);      // a hovered button swells past its edges, so measure it at rest
+    const past = async (inner, outer) => {
+      const [a, b] = await Promise.all([inner.boundingBox(), outer.boundingBox()]);
+      return a.x + a.width - (b.x + b.width);
+    };
+    await expect.poll(() => past(tab, row)).toBeLessThanOrEqual(1);
+    await expect.poll(() => past(copy, page.locator(".code-bar"))).toBeLessThanOrEqual(0);
   }
 });
 
