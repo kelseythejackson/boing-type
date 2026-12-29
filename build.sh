@@ -7,6 +7,9 @@ cd "$(dirname "$0")"
   --output-path web/Boing-VF.ttf --verbose WARNING
 .venv/bin/python -c "
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import setMacOverlapFlags
+# Some characters are built from overlapping pieces. Without this mark, Apple's text drawing can leave holes there.
+f=TTFont('web/Boing-VF.ttf'); setMacOverlapFlags(f['glyf']); f.save('web/Boing-VF.ttf')
 f=TTFont('web/Boing-VF.ttf'); f.flavor='woff2'; f.save('web/Boing-VF.woff2')"
 # Keep the width and kerning tables in boing.js in step with the font
 .venv/bin/python - <<'PY'

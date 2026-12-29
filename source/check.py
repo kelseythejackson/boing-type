@@ -77,15 +77,15 @@ def kerning(_):
     rows = json.loads("{"+re.sub(r'(^|[{ ])(\w): ', r'\1"\2": ', line)+"}")       # put quotes back on the plain keys
     js = {(name(a), name(b)): v for a, row in rows.items() for b, v in row.items()}
     return k == font == js, f"kerning matches in font ({len(font)}), script ({len(js)}) and source ({len(k)})"
-# The gap under G's bar closes by overlapping ink with ink, which still fills solid.
-KNOWN = {("G", p) for p in (60, 70, 80, 90)}
+# The gaps under G's bar and at the end of @'s ring close by overlapping ink with ink, which still fills solid.
+KNOWN = {("G", p) for p in (60, 70, 80, 90)} | {("@", 80)}
 def outlines(p):
     bad = []
     for s in (-100, -50, 0, 50, 100):
         f = at(p, s); gs = f.getGlyphSet()
         bad += [f"{g} {p}/{s}" for g in ABC if (g, p) not in KNOWN and any(crossings(part) for part in flat(gs, g, 6))]
         bad += [f"{g} {p}/{s} width" for g in ABC if f["hmtx"][name(g)][0] != base[g]]
-    return not bad, f"PILL {p}: no outline crosses itself{' (G exempt)' if ('G', p) in KNOWN else ''}, widths fixed {bad or ''}"
+    return not bad, f"PILL {p}: no outline crosses itself{''.join(f' ({g} exempt)' for g, q in sorted(KNOWN) if q == p)}, widths fixed {bad or ''}"
 def license(_):
     f = TTFont(F); text = f["name"].getDebugName(13) or ""
     return "Open Font License" in text and f["OS/2"].fsType == 0, "font carries its open license and has no embedding limits"

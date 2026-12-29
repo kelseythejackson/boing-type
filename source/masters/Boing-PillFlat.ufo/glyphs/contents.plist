@@ -12,6 +12,8 @@
     <string>D_.glif</string>
     <key>E</key>
     <string>E_.glif</string>
+    <key>Euro</key>
+    <string>E_uro.glif</string>
     <key>F</key>
     <string>F_.glif</string>
     <key>G</key>
@@ -56,10 +58,16 @@
     <string>Z_.glif</string>
     <key>ampersand</key>
     <string>ampersand.glif</string>
+    <key>asterisk</key>
+    <string>asterisk.glif</string>
+    <key>at</key>
+    <string>at.glif</string>
     <key>colon</key>
     <string>colon.glif</string>
     <key>comma</key>
     <string>comma.glif</string>
+    <key>dollar</key>
+    <string>dollar.glif</string>
     <key>eight</key>
     <string>eight.glif</string>
     <key>exclam</key>
@@ -80,6 +88,8 @@
     <string>parenleft.glif</string>
     <key>parenright</key>
     <string>parenright.glif</string>
+    <key>percent</key>
+    <string>percent.glif</string>
     <key>period</key>
     <string>period.glif</string>
     <key>plus</key>
@@ -100,6 +110,8 @@
     <string>slash.glif</string>
     <key>space</key>
     <string>space.glif</string>
+    <key>sterling</key>
+    <string>sterling.glif</string>
     <key>three</key>
     <string>three.glif</string>
     <key>two</key>

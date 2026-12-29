@@ -8,10 +8,13 @@
       <string>exclam</string>
       <string>quotedbl</string>
       <string>numbersign</string>
+      <string>dollar</string>
+      <string>percent</string>
       <string>ampersand</string>
       <string>quotesingle</string>
       <string>parenleft</string>
       <string>parenright</string>
+      <string>asterisk</string>
       <string>plus</string>
       <string>comma</string>
       <string>hyphen</string>
@@ -30,6 +33,7 @@
       <string>colon</string>
       <string>semicolon</string>
       <string>question</string>
+      <string>at</string>
       <string>A</string>
       <string>B</string>
       <string>C</string>
@@ -56,6 +60,8 @@
       <string>X</string>
       <string>Y</string>
       <string>Z</string>
+      <string>sterling</string>
+      <string>Euro</string>
     </array>
   </dict>
 </plist>

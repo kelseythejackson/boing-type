@@ -47,14 +47,14 @@ test.describe("text", () => {
   });
 
   test("a character the font lacks is an error, and leaves the page alone", async ({ page }) => {
-    await expect(make(page, "50%")).rejects.toThrow(/can't show "%"/);
+    await expect(make(page, "1=1")).rejects.toThrow(/can't show "="/);
     await expect(page.locator("#word")).toHaveText("Hello");
   });
 
   test("with fallback, it shows as still text", async ({ page }) => {
-    await make(page, "50% off", { fallback: true });
-    await expect(page.locator("#word .plain")).toHaveText("50% OFF");
-    await expect(heading(page)).toHaveAccessibleName("50% off");
+    await make(page, "Café = open", { fallback: true });
+    await expect(page.locator("#word .plain")).toHaveText("CAFÉ = OPEN");
+    await expect(heading(page)).toHaveAccessibleName("Café = open");
     await page.evaluate(() => word.morph("Sale"));
     expect(await shown(page)).toBe("SALE");
     await expect(page.locator("#word .plain")).toHaveCount(0);
@@ -72,15 +72,18 @@ test("every pair of characters is spaced as the font spaces it", async ({ page, 
       return [a + b, el];
     }));
     document.body.append(box);
-    return pairs.filter(([text, el]) => Math.abs(el.getBoundingClientRect().width - Boing.width(text) * 1000) > 1).map(([text]) => text);
+    const differs = (el, em) => Math.abs(el.getBoundingClientRect().width - em * 1000) > 1;
+    return pairs.filter(([text, el]) => differs(el, Boing.width(text)))
+      .map(([text, el]) => ({ text, unkerned: !differs(el, Boing.ADV[text[0]] + Boing.ADV[text[1]]) }));
   });
-  // WebKit leaves out kerning where a line could break: after - and ?, and before (. Boing keeps it.
-  const quirk = pair => browserName === "webkit" && (/^[-?]/.test(pair) || pair[1] === "(");
-  expect(off.filter(pair => !quirk(pair))).toEqual([]);
+  // WebKit leaves out some kerning in plain text: after - and ?, before (, and between a mark and € or £.
+  // Boing keeps it. Anything other than missing kerning is still a failure.
+  const quirk = ({ text, unkerned }) => browserName === "webkit" && unkerned && (/^[-?]|\($/.test(text) || /[€£]/.test(text));
+  expect(off.filter(pair => !quirk(pair)).map(pair => pair.text)).toEqual([]);
 });
 
 test("a drawn word is as wide as Boing.width says", async ({ page }) => {
-  for (const text of ["WAVY", "TO. LA", "A-B/C", "(R&B)", "1974!?"]) {
+  for (const text of ["WAVY", "TO. LA", "A-B/C", "(R&B)", "1974!?", "50% $9 €8 £7", "@ME*"]) {
     await make(page, text, { still: true });
     const [drawn, said] = await page.evaluate(text => [word.el.getBoundingClientRect().width / 80, Boing.width(text)], text);
     expect(Math.abs(drawn - said), text).toBeLessThan(.01);
@@ -213,7 +216,7 @@ test.describe("less motion", () => {
 
   test("turning motion off halfway lands on the new word", async ({ page }) => {
     await make(page, { fallback: true });
-    for (const to of ["World", "Goodbye", "50%"]) {
+    for (const to of ["World", "Goodbye", "1=1"]) {
       await page.evaluate(to => { word.still = false; word.morph(to); word.still = true; }, to);
       const text = await page.evaluate(() => word.letters.map(l => l.textContent).join("") || word.el.querySelector(".plain").textContent);
       expect(text).toBe(to.toUpperCase());
