@@ -24,6 +24,7 @@
     "test": "node npm/build.mjs && node --test npm/test.mjs",
     "test:types": "node npm/build.mjs && tsc --noEmit --strict --skipLibCheck false --module nodenext --jsx react-jsx --lib es2022,dom npm/types.test.tsx",
     "test:browser": "node npm/build.mjs && playwright test",
+    "set-version": "node npm/set-version.mjs",
     "prepack": "node npm/build.mjs"
   },
   "peerDependencies": { "react": ">=18" },
