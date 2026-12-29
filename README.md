@@ -146,6 +146,7 @@ Animated text stays on one line. If it has a character Boing can't draw, such as
 | `web/boing.css`, `web/boing.js` | Reusable motion system |
 | `images/` | The animation at the top of this page, and a still version for people who reduce motion |
 | `npm/`, `package.json` | The npm package. `npm test` makes `dist/` from `web/` and tests it; `npm pack` makes a file to install elsewhere |
+| `test/`, `playwright.config.mjs` | Browser tests for the package and the site, in Chromium, Firefox and WebKit. `npm run test:browser` runs them |
 | `source/draw.py` | Letter drawings; edit widths and stems in `LETTERS` and `MARKS` |
 | `source/kerning.json` | Pair kerning, in units per 1000 em. Edit by hand, or regenerate with `source/kern.py` (this replaces manual edits) |
 | `source/masters/` | Six UFO masters and a designspace, for opening in a font editor. `build.sh` regenerates them, so copy them elsewhere before editing by hand |
@@ -158,7 +159,7 @@ Rebuild: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (P
 and `.venv/bin/python source/check.py`. The build also updates the letter widths and kerning in `boing.js`,
 and the `?v=` code on the font's address, so browsers fetch a changed font.
 
-On GitHub, `.github/workflows/font.yml` builds and checks the font and the npm package on every pull request and every push to `main`.
+On GitHub, `.github/workflows/font.yml` builds and checks the font, the npm package and the site, in three browsers, on every pull request and every push to `main`.
 It also fails if `web/` is out of date, so run `./build.sh` before committing a change to `source/`.
 
 ## License
