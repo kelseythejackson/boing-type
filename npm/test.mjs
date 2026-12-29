@@ -1,6 +1,9 @@
 // Imports the package by name, as a user would. Node has no page, so this also covers server rendering.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { createElement } from "react";
@@ -57,4 +60,35 @@ test("types list the same members as the class", () => {
   const own = (o, skip) => new Set(Object.getOwnPropertyNames(o).filter(n => !skip.includes(n)));
   assert.deepEqual([...own(Boing, ["length", "name", "prototype"])].sort(), [...typed(/^  static (?:readonly |[gs]et )?(\w+)/gm)].sort());
   assert.deepEqual([...own(Boing.prototype, ["constructor"])].sort(), [...typed(/^  (?:[gs]et )?(?!constructor|static|readonly)(\w+)\(/gm)].sort());
+});
+
+test("set-version updates every file, or none", t => {
+  const root = fileURLToPath(new URL("..", import.meta.url)), copy = mkdtempSync(join(tmpdir(), "boing-version-"));
+  t.after(() => rmSync(copy, { recursive: true, force: true }));
+  const files = ["package.json", "package-lock.json", "README.md", "CHANGELOG.md", "web/index.html", "web/hosting.html", "web/test.html", "web/playground.html"];
+  for (const path of ["npm", "web", ...files.slice(0, 4)]) cpSync(join(root, path), join(copy, path), { recursive: true });
+  const read = path => readFileSync(join(copy, path), "utf8"), all = () => files.map(read).join("\n");
+  const run = version => spawnSync(process.execPath, [join(copy, "npm/set-version.mjs"), ...version ? [version] : []], { encoding: "utf8" });
+  const log = entry => writeFileSync(join(copy, "CHANGELOG.md"), `# Changelog\n\n${entry}## 0.1.0 (2020-01-01)\n\n- Old.\n`);
+  const refuses = (version, why) => { const before = all(), { status, stderr } = run(version); assert.equal(status, 1); assert.match(stderr, why); assert.equal(all(), before); };
+
+  log("");
+  refuses("99.0.0", /needs a "## Unreleased" entry/);
+  log("## Unreleased\n\n");
+  refuses("99.0.0", /doesn't list any changes/);
+  log("## Unreleased\n\n- New.\n\n");
+  for (const version of [undefined, "99", "99.0", "99.0.0-beta", "next"]) refuses(version, /three numbers/);
+  refuses("0.0.1", /lower than/);
+
+  const { status, stdout, stderr } = run("99.0.0");      // ends with the build, which fails if any version differs
+  assert.equal(status, 0, stderr);
+  assert.match(stdout, /Updating/);
+  assert.match(read("CHANGELOG.md"), /^## 99\.0\.0 \(\d{4}-\d\d-\d\d\)$/m);
+  assert.match(read("CHANGELOG.md"), /## 0\.1\.0 \(2020-01-01\)/);
+  const lock = JSON.parse(read("package-lock.json"));
+  assert.deepEqual([lock.version, lock.packages[""].version, JSON.parse(read("package.json")).version], ["99.0.0", "99.0.0", "99.0.0"]);
+  assert.equal(lock.packages["node_modules/react"].version, JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8")).packages["node_modules/react"].version);
+  const done = all();
+  assert.match(run("99.0.0").stdout, /already says/);
+  assert.equal(all(), done);
 });
