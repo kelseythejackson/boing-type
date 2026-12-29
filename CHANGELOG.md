@@ -1,9 +1,9 @@
 # Changelog
 
-The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0 still has font 0.900.
+The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0 and 0.11.0 still have font 0.900.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
-## Unreleased
+## 0.11.0 (2026-12-29)
 
 Shapes and spacing: unchanged.
 
@@ -11,6 +11,8 @@ Shapes and spacing: unchanged.
 - Added `--rest-squash` and `--rest-pill`, so an animated word can rest in another shape.
 - `react()` now works once per frame, however often it's called. Its effect starts on the next frame instead of at once.
 - The React component's types accept Boing's CSS settings in `style`.
+
+**Updating:** with npm, run `npm install boing-type@latest`. If you load Boing from a CDN, change the version in every address. If you host the files yourself, copy `boing.css` and `boing.js` again. The font and `boing-text.js` haven't changed.
 
 ## 0.10.0 (2026-12-29)
 

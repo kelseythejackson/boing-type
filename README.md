@@ -38,12 +38,12 @@ Motion turns itself off for visitors whose device asks for less of it. If your h
 No bundler? Paste this into any page. It loads Boing from the jsDelivr CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boing-type@0.10.0/dist/boing.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boing-type@0.11.0/dist/boing.css">
 
 <h1 style="font-size: 6rem"><span class="boing" id="hello">Hello</span></h1>
 
 <script type="module">
-  import { Boing } from "https://cdn.jsdelivr.net/npm/boing-type@0.10.0/dist/boing.js";
+  import { Boing } from "https://cdn.jsdelivr.net/npm/boing-type@0.11.0/dist/boing.js";
   new Boing(document.getElementById("hello"), { idle: true });
 </script>
 ```
