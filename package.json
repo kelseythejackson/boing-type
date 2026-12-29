@@ -20,6 +20,8 @@
   "scripts": {
     "build": "node npm/build.mjs",
     "test": "node npm/build.mjs && node --test npm/test.mjs",
+    "test:browser": "node npm/build.mjs && playwright test",
     "prepack": "node npm/build.mjs"
-  }
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" }
 }

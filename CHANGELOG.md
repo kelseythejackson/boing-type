@@ -3,7 +3,13 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
-## 0.8.0 (unreleased)
+## 0.9.0 (unreleased)
+
+Shapes and spacing: unchanged.
+
+- Fixed: an idling word kept animating off screen. It now pauses.
+
+## 0.8.0 (2026-12-29)
 
 Shapes and spacing: unchanged.
 

@@ -64,7 +64,8 @@
 .boing .letter[data-state="out"] {
   animation: boing-exit var(--exit) var(--delay) both;
 }
-.boing[data-offscreen] .letter { animation-play-state: paused; }
+/* [data-state] makes this as specific as the idle rule above, which would otherwise keep running. */
+.boing[data-offscreen] .letter[data-state] { animation-play-state: paused; }
 
 /* PILL cannot pass its limits, so all overshoot lives on SQSH. */
 @keyframes boing-enter {

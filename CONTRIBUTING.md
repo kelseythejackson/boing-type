@@ -14,7 +14,7 @@ Open an issue and say what you'd write with it. Each new character has to be dra
 
 | To change | Edit | Then run |
 |---|---|---|
-| The script, styles or site | `web/` | `npm test` |
+| The script, styles or site | `web/` | `npm test` and `npm run test:browser` |
 | The TypeScript types | `npm/boing.d.ts` | `npm test` |
 | Letter shapes or named styles | `source/draw.py` | `./build.sh` and `.venv/bin/python source/check.py` |
 | Kerning | `source/kerning.json` | `./build.sh` and `.venv/bin/python source/check.py` |
@@ -23,6 +23,12 @@ Set up the font tools once, with Python 3.9:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+Set up the browser tests once. They run in Chromium, Firefox and WebKit, the engine behind Safari:
+
+```bash
+npm ci && npx playwright install chromium firefox webkit
 ```
 
 To see the site, run this and open http://localhost:5202:
