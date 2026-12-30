@@ -1,9 +1,9 @@
 # Changelog
 
-The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0 and 0.11.0 still have font 0.900.
+The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0, 0.11.0 and 0.11.1 still have font 0.900.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
-## Unreleased
+## 0.11.1 (2026-12-29)
 
 Shapes and spacing: unchanged.
 

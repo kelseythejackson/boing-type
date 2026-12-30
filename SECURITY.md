@@ -9,7 +9,7 @@ Fixes go into the newest version, so update to that first.
 Releases after 0.11.0 are built by GitHub and signed. To check one, use its tag:
 
 ```bash
-gh release verify v0.12.0
+gh release verify v0.11.1
 ```
 
 For the npm package, run this in a project that uses it:
