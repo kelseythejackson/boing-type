@@ -5,5 +5,7 @@ __pycache__/
 dist/
 node_modules/
 *.tgz
+release/
+notes.md
 test-results/
 playwright-report/

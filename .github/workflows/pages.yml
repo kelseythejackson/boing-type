@@ -22,16 +22,33 @@ jobs:
     name: Package the site
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      live: ${{ steps.npm.outputs.live }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The site's sample code loads this version from npm, so it can't go live first. release.yml runs this again after publishing.
+      - id: npm
+        name: Check that npm has this version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 "https://registry.npmjs.org/boing-type/$VERSION")
+          case "$STATUS" in
+            200) echo "live=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "live=false" >> "$GITHUB_OUTPUT"
+                 echo "::notice::npm doesn't have $VERSION yet. The release will update the site." ;;
+            *)   echo "::error::npm answered $STATUS. Re-run this job."; exit 1 ;;
+          esac
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: web
 
   publish:
     name: Publish
     needs: package
+    if: needs.package.outputs.live == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment:
@@ -39,4 +56,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

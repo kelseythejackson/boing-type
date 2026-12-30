@@ -17,6 +17,9 @@
     "./package.json": "./package.json"
   },
   "types": "./dist/boing.d.ts",
+  "style": "./dist/boing.css",
+  "jsdelivr": "./dist/boing.js",
+  "unpkg": "./dist/boing.js",
   "sideEffects": ["*.css", "./dist/boing-text.js"],
   "files": ["dist", "OFL.txt", "LICENSE-MIT.txt", "CHANGELOG.md"],
   "scripts": {
