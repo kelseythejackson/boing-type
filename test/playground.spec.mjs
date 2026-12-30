@@ -83,7 +83,7 @@ test("a link brings back the word and every setting", async ({ page }) => {
 });
 
 test("odd links are harmless", async ({ page }) => {
-  await page.goto(`/web/playground.html?word=${encodeURIComponent('<img src=x onerror=alert(1)>é')}&squash=9999&pill=abc&enter=&letters=red&background=%22%3E&idle=maybe`);
+  await page.goto(`/web/playground.html?word=${encodeURIComponent('<img src=x onerror=alert(1)>ø')}&squash=9999&pill=abc&enter=&letters=red&background=%22%3E&idle=maybe`);
   expect(await letters(page)).toBe("IMG SRCX ONERRORALERT(1)".slice(0, 24));
   await expect(page.locator("#note")).toContainText("Boing doesn’t have");
   await expect(page.locator(".bench img")).toHaveCount(0);

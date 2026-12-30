@@ -23,16 +23,16 @@
 <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="Boing-VF.woff2?v=ff6fdd6b" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="boing.css?v=73e6b818">
+<link rel="preload" href="Boing-VF.woff2?v=a19bb705" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="boing.css?v=cfbeedad">
 <link rel="stylesheet" href="landing.css?v=a8274744">
-<link rel="stylesheet" href="hosting.css?v=3d07a158">
+<link rel="stylesheet" href="hosting.css?v=1fe3b1e7">
 </head>
 <body>
 <main>
   <header class="top">
     <nav aria-label="Main">
-      <strong class="tag">Boing 0.11.1</strong>
+      <strong class="tag">Boing 0.12.0</strong>
       <a href="index.html">Home</a><a class="wide" href="test.html">Test page</a>
       <button class="switch" id="night" role="switch" aria-checked="false">Night<i></i></button>
       <button class="switch" id="motion" role="switch" aria-checked="true">Motion<i></i></button>
@@ -52,12 +52,12 @@
   <section class="how" aria-labelledby="cdn">
     <h2 id="cdn">In a hurry?</h2>
     <p>Paste this into any page. It loads Boing from jsDelivr, a free public CDN, so there is nothing to copy or install. The address names an exact version, so your headline won't change until you change the number.</p>
-    <figure class="code"><figcaption>The whole thing</figcaption><pre><code data-snippet="cdn"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span> <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.11.1/dist/boing.css"</span><span class="p">&gt;</span>
+    <figure class="code"><figcaption>The whole thing</figcaption><pre><code data-snippet="cdn"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span> <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.12.0/dist/boing.css"</span><span class="p">&gt;</span>
 
 <span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span>=<span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span>=<span class="s">"boing"</span> <span class="a">id</span>=<span class="s">"hello"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
 
 <span class="p">&lt;</span><span class="t">script</span> <span class="a">type</span>=<span class="s">"module"</span><span class="p">&gt;</span>
-  <span class="k">import</span> { Boing } <span class="k">from</span> <span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.11.1/dist/boing.js"</span>;
+  <span class="k">import</span> { Boing } <span class="k">from</span> <span class="s">"https://cdn.jsdelivr.net/npm/boing-type@0.12.0/dist/boing.js"</span>;
   <span class="k">new</span> <span class="t">Boing</span>(document.<span class="t">getElementById</span>(<span class="s">"hello"</span>), { idle: <span class="k">true</span> });
 <span class="p">&lt;/</span><span class="t">script</span><span class="p">&gt;</span></code></pre></figure>
     <p>Your visitors' browsers will contact jsDelivr. To keep everything on your own site, follow the steps below.</p>
@@ -89,7 +89,7 @@
     <h2 id="s2"><span class="n" aria-hidden="true"><b>2</b></span><span><span class="sr">Step 2: </span>Link the stylesheet</span></h2>
     <div>
       <p>The preload line fetches the font early, so the headline appears sooner. Its address must match the one in <code>boing.css</code> exactly, including the part after the question mark. Otherwise the font downloads twice.</p></div>
-    <figure class="code"><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"preload"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/Boing-VF.woff2?v=ff6fdd6b"</span> <span class="a">as</span><span class="p">=</span><span class="s">"font"</span> <span class="a">type</span><span class="p">=</span><span class="s">"font/woff2"</span> <span class="a">crossorigin</span><span class="p">&gt;</span>
+    <figure class="code"><figcaption>Inside &lt;head&gt;</figcaption><pre><code data-snippet="head"><span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"preload"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/Boing-VF.woff2?v=a19bb705"</span> <span class="a">as</span><span class="p">=</span><span class="s">"font"</span> <span class="a">type</span><span class="p">=</span><span class="s">"font/woff2"</span> <span class="a">crossorigin</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="t">link</span> <span class="a">rel</span><span class="p">=</span><span class="s">"stylesheet"</span> <span class="a">href</span><span class="p">=</span><span class="s">"/boing/boing.css"</span><span class="p">&gt;</span></code></pre></figure>
   </section>
 
@@ -104,7 +104,7 @@
     <div>
       <p>For an animated headline, write the word as normal text and point Boing at it. Screen readers and search engines keep getting that text, and Boing updates it when the word changes. If the script never loads, the word still shows.</p>
       <p>Motion turns itself off for visitors whose device asks for less of it.</p>
-      <p>Boing has A to Z, 0 to 9, the space and <code class="chars">. , : ; ' " - + / ( ) # ! ? &amp; % $ € £ @ *</code>. Anything else, such as <code>=</code> or an accented letter, shows in the next font you list. The animated version shows one line of text, in capitals or lowercase. If it can't show a character, it stops and names that character in the browser's console. For text you don't control, add <code>fallback: true</code> and Boing shows the whole line as still text instead.</p>
+      <p>Boing has A to Z, 0 to 9, the space, <code>À Á Â Ã Ä Ç È É Ê Ë Ì Í Î Ï Ñ Ò Ó Ô Õ Ö Ù Ú Û Ü</code> and <code>. , : ; ' " - + / ( ) # ! ? ¡ ¿ &amp; % $ € £ @ *</code>. Anything else, such as <code>=</code> or <code>Ø</code>, shows in the next font you list. The animated version shows one line of text, in capitals or lowercase. If it can't show a character, it stops and names that character in the browser's console. For text you don't control, add <code>fallback: true</code> and Boing shows the whole line as still text instead.</p>
     </div>
     <div>
       <figure class="code"><figcaption>Animated</figcaption><pre><code data-snippet="animated"><span class="p">&lt;</span><span class="t">h1</span> <span class="a">style</span>=<span class="s">"font-size: 6rem"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="t">span</span> <span class="a">class</span>=<span class="s">"boing"</span> <span class="a">id</span>=<span class="s">"hello"</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="t">span</span><span class="p">&gt;</span><span class="p">&lt;/</span><span class="t">h1</span><span class="p">&gt;</span>
@@ -287,7 +287,7 @@ word.el.<span class="t">addEventListener</span>(<span class="s">"pointerleave"</
   <a href="https://github.com/kelseythejackson/boing-type/blob/main/LICENSE-MIT.txt">Code license: MIT</a>
 </footer>
 <div class="sr" role="status" id="status"></div>
-<script src="boing.js?v=19bd91ba"></script>
+<script src="boing.js?v=257f29f5"></script>
 <script src="shared.js?v=132d9f6c"></script>
 <script src="hosting.js?v=1ce4f6ab"></script>
 </body>

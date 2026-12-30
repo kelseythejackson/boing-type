@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Kelsey Jackson. The letter drawings are font source: SIL Open Font License 1.1.
-"""Draws A-Z, 0-9 and punctuation as six compatible UFO masters plus a designspace.
+"""Draws A-Z, accented letters, 0-9 and punctuation as six compatible UFO masters plus a designspace.
 
 Each letter is a function of width, height, stem and bar, so squashed letters
 are redrawn with sensible stroke weights instead of being scaled.
@@ -12,6 +12,14 @@ from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, AxisLa
 OUT = sys.argv[1] if len(sys.argv) > 1 else "source/masters"
 K = 0.60          # handle length for bowls; .55 is a true ellipse, higher is chunkier
 CAP = 700
+
+# Computers can disagree on the last digit of these, which is enough to move a point or break a tie differently, so
+# GitHub would build another font. Rounding them settles it. The first 57 characters came out the same everywhere
+# without it, and it would change how they melt, so they stay as they were (see draw).
+ROUNDED = True
+def steady(name): return lambda *a: round(getattr(math, name)(*a), 9) if ROUNDED else getattr(math, name)(*a)
+def square(v): return v*v              # v**2 asks the system too
+dist, hypot, atan2, cos, sin = map(steady, ("dist", "hypot", "atan2", "cos", "sin"))
 
 # ---------- path helpers: a contour is [(node, handle, handle, is_outer), ...] ----------
 def lerp(a, b, t): return (a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)
@@ -43,7 +51,7 @@ def polygon(corners):
     for i, (x, y, r, o) in enumerate(corners):
         prv, nxt = corners[i-1], corners[(i+1) % n]
         def toward(q):
-            d = math.dist((x, y), q[:2]); return lerp((x, y), q[:2], min(r/d, .47))
+            d = dist((x, y), q[:2]); return lerp((x, y), q[:2], min(r/d, .47))
         ends.append((toward(prv), (x, y), toward(nxt), o))
     path = Path(ends[0][0], ends[0][3])
     for i, (a, c, b, o) in enumerate(ends):
@@ -495,6 +503,9 @@ def question(W, H, S, T, r):
     m = (l+e)/2; h = W*.178
     return [p.segs, oval(m-h, -H*.010, m+h, H*.248)], []
 
+def turned(fn):                         # for the marks that open a Spanish question or exclamation; capitals keep them on the line
+    return lambda W, H, *rest: ([spin(p, W, H) for p in fn(W, H, *rest)[0]], [])
+
 def hyphen(W, H, S, T, r):
     a = min(r, T*.44); y = H*.5-T/2
     return [polygon([(0, y, a, 1), (W, y, a, 1), (W, y+T, a, 1), (0, y+T, a, 1)])], []
@@ -560,6 +571,8 @@ def number_sign(W, H, S, T, r):
 
 def move(segs, dx, dy): return [(tuple((x+dx, y+dy) for x, y in s), o) for s, o in segs]
 
+def flip(segs): return [(tuple((-x, y) for x, y in s[::-1]), segs[(i+1) % len(segs)][1]) for i, (s, _) in reversed(list(enumerate(segs)))]
+
 def bar(x0, y0, x1, y1, r):
     r = min(r, (y1-y0)*.44, (x1-x0)*.44)
     return polygon([(x0, y0, r, 1), (x1, y0, r, 1), (x1, y1, r, 1), (x0, y1, r, 1)])
@@ -603,8 +616,8 @@ def at_sign(W, H, S, T, r):
     R = min(q*.95, (m-ay)*.6)
     p = Path((W, ay+R)); p.line(out[0][0])
     for c in out: p.curve(*c[1:], halve=True)
-    a, b = out[3][3], inn[3][3]; d = math.dist(a, b)*.5
-    ux, uy = (out[3][3][0]-out[3][2][0], out[3][3][1]-out[3][2][1]); L = math.hypot(ux, uy); ux, uy = ux/L*d, uy/L*d
+    a, b = out[3][3], inn[3][3]; d = dist(a, b)*.5
+    ux, uy = (out[3][3][0]-out[3][2][0], out[3][3][1]-out[3][2][1]); L = hypot(ux, uy); ux, uy = ux/L*d, uy/L*d
     p.curve((a[0]+ux*1.15, a[1]+uy*1.15), (b[0]+ux*1.15, b[1]+uy*1.15), b)
     for c in inn[::-1]: p.curve(c[2], c[1], c[0], halve=True)
     z = min(q*.3, (m-e)*.4)
@@ -617,10 +630,68 @@ def at_sign(W, H, S, T, r):
 def asterisk(W, H, S, T, r):
     c, R = W/2, H*.290; hw = .27; pts = []
     for i in range(5):                   # tip, tip, notch; counterclockwise from the top arm
-        a = math.pi/2+i*math.tau/5; b = a+math.tau/10; u, v = math.cos(a), math.sin(a); n = hw/math.sin(math.tau/10)
-        pts += [(u+hw*v, v-hw*u, 1), (u-hw*v, v+hw*u, 1), (n*math.cos(b), n*math.sin(b), 0)]
+        a = math.pi/2+i*math.tau/5; b = a+math.tau/10; u, v = cos(a), sin(a); n = hw/sin(math.tau/10)
+        pts += [(u+hw*v, v-hw*u, 1), (u-hw*v, v+hw*u, 1), (n*cos(b), n*sin(b), 0)]
     wide = max(x for x, _, _ in pts)
     return [polygon([(c+x/wide*c, H-R+y*R, min(r, W*.105) if o else r*.15, o) for x, y, o in pts])], []
+
+# ---------- accents. Each returns its pieces around x = 0. `y` is the edge of the letter it belongs to ----------
+def stroke(line, d):
+    """A round-ended stroke along joined curves, d either side of them."""
+    def side(s, d):
+        def off(p, a, b):
+            L = dist(a, b); return (p[0]+(b[1]-a[1])/L*d, p[1]-(b[0]-a[0])/L*d)
+        a, b = off(s[0], s[0], s[1]), off(s[3], s[2], s[3]); f = dist(a, b)/dist(s[0], s[3])
+        return (a, *((q[0]+(h[0]-p[0])*f, q[1]+(h[1]-p[1])*f) for q, p, h in ((a, s[0], s[1]), (b, s[3], s[2]))), b)
+    line = [half for s in line for half in split(*s, .5)]
+    right, left = [side(s, d) for s in line], [side(s, -d)[::-1] for s in line[::-1]]
+    path = Path(right[0][0])
+    def cap(tip, to, way):
+        L = dist(tip, way); u = ((tip[0]-way[0])/L*d, (tip[1]-way[1])/L*d); k = .5523
+        a, e = path.p, (tip[0]+u[0], tip[1]+u[1])
+        path.curve((a[0]+u[0]*k, a[1]+u[1]*k), lerp(e, (a[0]+u[0], a[1]+u[1]), 1-k), e)
+        path.curve(lerp(e, (to[0]+u[0], to[1]+u[1]), 1-k), (to[0]+u[0]*k, to[1]+u[1]*k), to)
+    for s in right: path.curve(*s[1:])
+    cap(line[-1][3], left[0][0], line[-1][2])
+    for s in left: path.curve(*s[1:])
+    cap(line[0][0], right[0][0], line[0][1])
+    return path.segs
+
+GAP = .066                              # space between a letter and the accent above it, as a share of the cap height
+
+def acute(y, H, fw, ft):
+    lo, hi = y+H*GAP, y+H*(GAP+.230); r = min(56*fw, (hi-lo)*.42)
+    return [polygon([(-104*fw, lo, r*.7, 1), (34*fw, lo, r*.7, 1), (148*fw, hi, r, 1), (-52*fw, hi, r, 1)])]
+
+def grave(y, H, fw, ft):               # acute, facing the other way
+    return [flip(acute(y, H, fw, ft)[0])]
+
+def circumflex(y, H, fw, ft, w=158, tip=60, foot=92):
+    lo, hi = y+H*GAP, y+H*(GAP+.235); r = min(48*fw, (hi-lo)*.36); w, tip, foot = w*fw, tip*fw, foot*fw
+    return [polygon([(-w, lo, r*.8, 1), (-w+foot, lo, r*.8, 1), (0, lo+(hi-lo)*.42, r*.4, 0), (w-foot, lo, r*.8, 1), (w, lo, r*.8, 1),
+                     (tip, hi, r, 1), (-tip, hi, r, 1)])]
+
+def dieresis(y, H, fw, ft, w=89, x=115):
+    return [oval((c-w)*fw, y+H*GAP, (c+w)*fw, y+H*(GAP+.230)) for c in (-x, x)]
+
+# I is so narrow that wide accents would reach its neighbours, so it gets slimmer ones
+def slim_circumflex(y, H, fw, ft): return circumflex(y, H, fw, ft, 136, 52, 80)
+def slim_dieresis(y, H, fw, ft): return dieresis(y, H, fw, ft, 73, 85)
+
+def tilde(y, H, fw, ft):
+    d = 52*ft; lo, hi = y+H*GAP+d, y+H*(GAP+.235)-d; h = hi-lo; w = 134*fw
+    return [stroke([((-w, lo+h*.05), (-w*.36, hi+h*1.25), (w*.36, lo-h*1.25), (w, hi-h*.05))], d)]
+
+def cedilla(y, H, fw, ft):              # a small J, tucked into the letter
+    P = lambda x, k: (x*fw, y+H*k)
+    p = Path(P(-34, .070))
+    p.line(P(-34, -.050), outer=False)
+    p.curve(P(-34, -.088), P(-52, -.106), P(-80, -.108), outer=False)
+    p.curve(P(-102, -.110), P(-114, -.128), P(-112, -.152))
+    p.curve(P(-109, -.186), P(-84, -.204), P(-48, -.204))
+    p.curve(P(22, -.204), P(62, -.148), P(62, -.058), halve=True)
+    p.line(P(62, .070)); p.line(P(-34, .070))
+    return [p.segs]
 
 def on_hull(segs):
     """Mark the nodes that touch the letter's convex hull; everything else is a notch."""
@@ -633,7 +704,7 @@ def on_hull(segs):
         hull += half[:-1]
     def near(p):
         for a, b in zip(hull, hull[1:]+hull[:1]):
-            L = math.dist(a, b)
+            L = dist(a, b)
             if L and abs((b[0]-a[0])*(a[1]-p[1])-(a[0]-p[0])*(b[1]-a[1]))/L < 2 : return True
         return False
     return [(s, near(s[0])) for s, _ in segs]
@@ -698,11 +769,46 @@ MARKS = {  # draw function, width, stem, bar, side bearing, glyph name
     "\u00a3": (sterling, 590, 186, 146, 32, "sterling"),
     "@": (at_sign,     950, 180, 150, 42, "at"),
     "*": (asterisk,    410, 180, 150, 30, "asterisk"),
+    "\u00a1": (turned(bang),     232, 200, 0,   46, "exclamdown"),
+    "\u00bf": (turned(question), 560, 188, 151, 34, "questiondown"),
 }
-CHARS = [*LETTERS, *MARKS]
+ACCENTS = {  # letter, accent, whether it sits on top, how far right of the middle, extra width, glyph name
+    "\u00c0": ("A", grave,           True,  8,   0,  "Agrave"),
+    "\u00c1": ("A", acute,           True,  -8,  0,  "Aacute"),
+    "\u00c2": ("A", circumflex,      True,  0,   0,  "Acircumflex"),
+    "\u00c3": ("A", tilde,           True,  0,   0,  "Atilde"),
+    "\u00c4": ("A", dieresis,        True,  0,   0,  "Adieresis"),
+    "\u00c7": ("C", cedilla,         False, 12,  0,  "Ccedilla"),
+    "\u00c8": ("E", grave,           True,  0,   0,  "Egrave"),
+    "\u00c9": ("E", acute,           True,  4,   0,  "Eacute"),
+    "\u00ca": ("E", circumflex,      True,  4,   0,  "Ecircumflex"),
+    "\u00cb": ("E", dieresis,        True,  4,   0,  "Edieresis"),
+    "\u00cc": ("I", grave,           True,  20,  20, "Igrave"),
+    "\u00cd": ("I", acute,           True,  -20, 20, "Iacute"),
+    "\u00ce": ("I", slim_circumflex, True,  0,   40, "Icircumflex"),
+    "\u00cf": ("I", slim_dieresis,   True,  0,   64, "Idieresis"),
+    "\u00d1": ("N", tilde,           True,  0,   0,  "Ntilde"),
+    "\u00d2": ("O", grave,           True,  6,   0,  "Ograve"),
+    "\u00d3": ("O", acute,           True,  -6,  0,  "Oacute"),
+    "\u00d4": ("O", circumflex,      True,  0,   0,  "Ocircumflex"),
+    "\u00d5": ("O", tilde,           True,  0,   0,  "Otilde"),
+    "\u00d6": ("O", dieresis,        True,  0,   0,  "Odieresis"),
+    "\u00d9": ("U", grave,           True,  0,   0,  "Ugrave"),
+    "\u00da": ("U", acute,           True,  0,   0,  "Uacute"),
+    "\u00db": ("U", circumflex,      True,  0,   0,  "Ucircumflex"),
+    "\u00dc": ("U", dieresis,        True,  0,   0,  "Udieresis"),
+}
+CHARS = [*LETTERS, *MARKS, *ACCENTS]
+FIRST = {*LETTERS, *MARKS}-{"\u00a1", "\u00bf"}       # drawn before the rounding above; add nothing here
+def versions(ch):
+    """A letter and its accented forms, which all share its kerning."""
+    return [ch, *(a for a, row in ACCENTS.items() if row[0] == ch)]
+def all_kerning(table):
+    """kerning.json lists plain characters only. This adds the accented ones."""
+    return {a: {b: k for q, k in row.items() for b in versions(q)} for p, row in table.items() for a in versions(p)}
 ALSO = {"'": "\u2018\u2019", '"': "\u201c\u201d", "-": "\u2013"}   # curly quotes and the en dash share a shape
 NAMES = dict(zip("0123456789", "zero one two three four five six seven eight nine".split()))
-NAMES.update({ch: row[5] for ch, row in MARKS.items()})
+NAMES.update({ch: row[-1] for ch, row in [*MARKS.items(), *ACCENTS.items()]})
 name = lambda ch: NAMES.get(ch, ch)     # glyph name inside the font
 FLAGGED = set("BOING")   # outer nodes marked by hand; the rest use the convex hull
 
@@ -733,7 +839,7 @@ def assign(segs, W, H, y0):
     # angle of each outer node, measured on the normalised box; notches fall between neighbours
     ang = [None]*n
     for i, (s, o) in enumerate(segs):
-        if o: ang[i] = math.atan2((s[0][1]-y0)/H-.5, s[0][0]/W-.5)
+        if o: ang[i] = atan2((s[0][1]-y0)/H-.5, s[0][0]/W-.5)
     first = next(i for i in range(n) if ang[i] is not None)
     order = [(first+j) % n for j in range(n)]
     un, last = {}, None
@@ -756,11 +862,11 @@ def assign(segs, W, H, y0):
     for rot in range(6):
         tgt = [anchors[(q+rot) % 6]+(2*math.pi if q+rot >= 6 else 0) for q in range(6)]
         for turn in (-2*math.pi, 0, 2*math.pi):
-            row = [((v-tgt[0]-turn)**2, (c,)) for c, v in enumerate(seq)]
+            row = [(square(v-tgt[0]-turn), (c,)) for c, v in enumerate(seq)]
             for q in range(1, 6):
                 nxt, low = [(math.inf, ())]*n, (math.inf, ())
                 for c in range(n):
-                    if low[1]: nxt[c] = (low[0]+(seq[c]-tgt[q]-turn)**2, low[1]+(c,))
+                    if low[1]: nxt[c] = (low[0]+square(seq[c]-tgt[q]-turn), low[1]+(c,))
                     low = min(low, row[c])
                 row = nxt
             cost, combo = min(row)
@@ -787,7 +893,7 @@ def to_pill(segs, where, w, h, cx):
         res.append(([(x+cx, y) for x, y in piece], o))
     # Where a straight side meets a round end, match the letter's own handle ratio at that node.
     # Sliding a handle along a straight side leaves the pill alone but keeps in-betweens smooth.
-    size = lambda a, b: math.dist(a, b)
+    size = lambda a, b: dist(a, b)
     for i in range(n):
         j = (i-1) % n
         a, b, la, lb = res[j][0], res[i][0], segs[j][0], segs[i][0]
@@ -815,6 +921,23 @@ def box(segs):
 
 def draw(ch, m):
     """Advance width and contours. The first outers(ch) contours are ink, the rest are counters."""
+    global ROUNDED
+    ROUNDED = ch not in FIRST
+    if ch in ACCENTS:                    # the letter itself, untouched, plus the accent as more ink
+        base, fn, top, right, extra, _ = ACCENTS[ch]
+        adv, pieces = draw(base, m); adv += extra; ROUNDED = True
+        letter, *holes = [move(c, extra/2, 0) for c in pieces]
+        _, _, _, fw, fh, _, ft, pill = m
+        over = LETTERS[base][5]*fh; cx = adv/2; H = CAP*fh
+        parts = fn(H+over if top else -over, H, fw, ft)
+        if pill:
+            def close(segs):
+                x0, y0, x1, y1 = box(segs)
+                segs = on_hull([(tuple((x-x0, y-y0) for x, y in s), o) for s, o in segs])
+                return to_pill(segs, assign(segs, x1-x0, y1-y0, 0), *pill, cx)
+            parts = [close(p) for p in parts]
+        else: parts = [move(p, cx+right*fw, 0) for p in parts]
+        return adv, settle([letter, *parts, *holes])
     fn, W, S, T, sb, ov = LETTERS[ch] if ch in LETTERS else (*MARKS[ch][:5], 0)
     adv = W+2*sb; cx = adv/2
     _, _, _, fw, fh, fs, ft, pill = m
@@ -840,11 +963,17 @@ def draw(ch, m):
     else:
         ink, holes = [shift(p) for p in parts], [shift(c) for c in counters]
     # counters run the other way so they cut holes
-    return adv, ink+[[(s[::-1], o) for s, o in reversed(c)] for c in holes]
+    contours = ink+[[(s[::-1], o) for s, o in reversed(c)] for c in holes]
+    return adv, settle(contours) if ROUNDED else contours
+
+def settle(contours):
+    """Rounds the points of a new character, so none is left a hair from the edge between two whole units."""
+    return [[(tuple((round(x, 6), round(y, 6)) for x, y in s), o) for s, o in c] for c in contours]
 
 def outers(ch):
     """How many separate pieces of ink a character has."""
     if ch in LETTERS: return 1
+    if ch in ACCENTS: return 1+len(ACCENTS[ch][1](0, CAP, 1, 1))
     fn, W, S, T = MARKS[ch][:4]
     return len(fn(W, CAP, S, T, 78)[0])
 
@@ -855,7 +984,7 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
     ds = DesignSpaceDocument()
     ds.elidedFallbackName = "Regular"      # without this, the resting pose gets an empty name
-    kerning = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kerning.json")))
+    kerning = all_kerning(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kerning.json"))))
     for tag, label, lo, stops in (("PILL", "Pill", 0, {100: "Pill"}), ("SQSH", "Squash", -100, {-100: "Stretched", 100: "Squashed"})):
         ds.addAxis(AxisDescriptor(tag=tag, name=label, minimum=lo, default=0, maximum=100, axisLabels=[
             AxisLabelDescriptor(name="Regular", userValue=0, elidable=True),
@@ -872,7 +1001,7 @@ def main():
         i.openTypeHheaDescender = i.openTypeOS2TypoDescender = -160
         i.openTypeOS2WinDescent = 160
         i.openTypeHheaLineGap = i.openTypeOS2TypoLineGap = 0
-        i.versionMajor, i.versionMinor = 0, 900   # three decimals: 0.900 is release 0.9.0
+        i.versionMajor, i.versionMinor = 0, 901   # three decimals. It only ever goes up, and only when the font changes
         i.copyright = "Copyright (c) 2026 Kelsey Jackson (https://github.com/kelseythejackson/boing-type)"
         i.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                                  "This license is available with a FAQ at: https://openfontlicense.org")

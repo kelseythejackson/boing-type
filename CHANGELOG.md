@@ -1,7 +1,17 @@
 # Changelog
 
-The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0, 0.11.0 and 0.11.1 still have font 0.900.
+The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0, 0.11.0 and 0.11.1 still have font 0.900, and 0.12.0 has font 0.901.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
+
+## 0.12.0 (2026-12-29)
+
+Shapes and spacing: unchanged for the characters Boing already had.
+
+- Added `À Á Â Ã Ä Ç È É Ê Ë Ì Í Î Ï Ñ Ò Ó Ô Õ Ö Ù Ú Û Ü`, for headlines in Spanish, French, German, Italian and Portuguese. Each accent melts into the pill with its letter. `Œ`, `Æ` and `Ÿ` are still missing.
+- Added `¿` and `¡`. They stand on the line, to match capitals.
+- Letters typed as a plain letter plus a separate accent now work too.
+
+**Updating:** if you host the files yourself, copy the font, `boing.css` and `boing.js` together. Text with these letters used to give an error or fall back to still text, and is now animated. In tightly stacked headlines, leave room above the accents.
 
 ## 0.11.1 (2026-12-29)
 

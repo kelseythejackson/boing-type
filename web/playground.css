@@ -7,6 +7,7 @@ main > nav { padding: 0 var(--pad); }
 /* The word stays in view while everything below it scrolls */
 .stage { position: sticky; top: 0; z-index: 2; display: grid; place-items: center; height: var(--stage); overflow: clip; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
 .stage .boing { font-size: min(88 * var(--vw) / var(--fit, 3.3), var(--stage) * .78); translate: 0 -.04em; /* capitals sit low in their line */ transition: font-size 500ms cubic-bezier(.3, 1, .5, 1); }
+.stage.accents .boing { font-size: min(88 * var(--vw) / var(--fit, 3.3), var(--stage) * .66); translate: 0 .03em; }
 .still .stage .boing { transition: none; }
 
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding: clamp(32px, 4vw, 56px) var(--pad) clamp(56px, 7vw, 100px); }

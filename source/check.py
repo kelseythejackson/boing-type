@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont as inst
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 sys.path.insert(0, "source")
-from draw import CHARS, POSES, name, outers
+from draw import CHARS, POSES, all_kerning, name, outers
 F = "web/Boing-VF.ttf"
 def flat(gs, g, steps=40):
     """Each piece of ink as points sampled along the curves. Counters are left out."""
@@ -55,7 +55,7 @@ def pill(sq):
 def pairs(_):
     """Kerned gaps with the two letters at any mix of five squash positions."""
     from spacing import moving_clearance, clearance
-    k = json.load(open("source/kerning.json"))
+    k = all_kerning(json.load(open("source/kerning.json")))
     kern = lambda a, b: k.get(a, {}).get(b, 0)
     move = {a+b: moving_clearance(a, b)+kern(a, b) for a in ABC for b in ABC}
     rest = min(clearance(a, b)+kern(a, b) for a in ABC for b in ABC)
@@ -64,7 +64,7 @@ def pairs(_):
         + ", ".join(f"{x} {move[x]:.0f}" for x in t) + f"; tightest at rest {rest:.0f}")
 def kerning(_):
     """The font's GPOS table, the JSON and boing.js must agree."""
-    k = {(name(a), name(b)): v for a, r in json.load(open("source/kerning.json")).items() for b, v in r.items()}
+    k = {(name(a), name(b)): v for a, r in all_kerning(json.load(open("source/kerning.json"))).items() for b, v in r.items()}
     font = {}
     gpos = TTFont(F)["GPOS"].table
     for lk in gpos.LookupList.Lookup:
@@ -75,7 +75,7 @@ def kerning(_):
                 for r in ps.PairValueRecord: font.setdefault((g, r.SecondGlyph), r.Value1.XAdvance)
     line = re.search(r"static KERN = \{(.*)\};", open("web/boing.js").read())[1]
     rows = json.loads("{"+re.sub(r'(^|[{ ])(\w): ', r'\1"\2": ', line)+"}")       # put quotes back on the plain keys
-    js = {(name(a), name(b)): v for a, row in rows.items() for b, v in row.items()}
+    js = {(name(a), name(b)): v for a, row in all_kerning(rows).items() for b, v in row.items()}
     return k == font == js, f"kerning matches in font ({len(font)}), script ({len(js)}) and source ({len(k)})"
 # The gaps under G's bar and at the end of @'s ring close by overlapping ink with ink, which still fills solid.
 KNOWN = {("G", p) for p in (60, 70, 80, 90)} | {("@", 80)}
@@ -94,11 +94,22 @@ def poses(_):
     f = TTFont(F)
     got = {f["name"].getDebugName(i.subfamilyNameID): (i.coordinates["PILL"], i.coordinates["SQSH"]) for i in f["fvar"].instances}
     return got == POSES, f"font lists its named poses: {', '.join(got) or 'none'}"
+def steady(_):
+    """A point a hair from the edge between two whole units can round either way, so another computer would build another font."""
+    from fontTools.cu2qu import curves_to_quadratic
+    from draw import FIRST, MASTERS, draw
+    bad = set()
+    for g in (g for g in ABC if g not in FIRST):
+        for contour in zip(*(draw(g, m)[1] for m in MASTERS)):
+            for curves in zip(*contour):
+                for c in curves_to_quadratic([s for s, _ in curves], [1]*len(MASTERS)):       # what fontmake does
+                    if any(0 < abs(v % 1-.5) < 1e-9 for p in c for v in p): bad.add(g)
+    return not bad, f"new characters build the same on every computer{': shift '+', '.join(sorted(bad))+' by a fraction of a unit' if bad else ''}"
 def run(job): return globals()[job[0]](job[1])
 
 if __name__ == "__main__":
     from multiprocessing import Pool, cpu_count
-    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0), ("license", 0), ("poses", 0)] + [("outlines", p) for p in range(0, 101, 10)]
+    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0), ("license", 0), ("steady", 0), ("poses", 0)] + [("outlines", p) for p in range(0, 101, 10)]
     with Pool(max(1, cpu_count()//2)) as pool:
         for r in pool.imap(run, jobs): report(*r)
     raise SystemExit(not ok)

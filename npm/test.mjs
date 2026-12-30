@@ -22,7 +22,7 @@ test("measures words, with kerning", () => {
 
 test("names characters it can't show", () => {
   assert.throws(() => Boing.width("1=1"), { name: "RangeError", message: /"="/ });
-  assert.throws(() => Boing.width("Hi é"), { name: "RangeError", message: /"é"/ });
+  assert.throws(() => Boing.width("Hi ø"), { name: "RangeError", message: /"ø"/ });
 });
 
 test("takes punctuation", () => {

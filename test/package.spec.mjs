@@ -52,13 +52,23 @@ test.describe("text", () => {
   });
 
   test("with fallback, it shows as still text", async ({ page }) => {
-    await make(page, "Café = open", { fallback: true });
-    await expect(page.locator("#word .plain")).toHaveText("CAFÉ = OPEN");
-    await expect(heading(page)).toHaveAccessibleName("Café = open");
+    await make(page, "Cafø = open", { fallback: true });
+    await expect(page.locator("#word .plain")).toHaveText("CAFØ = OPEN");
+    await expect(heading(page)).toHaveAccessibleName("Cafø = open");
     await page.evaluate(() => word.morph("Sale"));
     expect(await shown(page)).toBe("SALE");
     await expect(page.locator("#word .plain")).toHaveCount(0);
   });
+});
+
+test("accented letters work like the letters under them", async ({ page }) => {
+  await make(page, "¿Qué tal, señor?", { start: "open" });
+  expect(await page.evaluate(() => word.letters.map(l => l.textContent).join(""))).toBe("¿QUÉ TAL, SEÑOR?");
+  await expect(heading(page)).toHaveAccessibleName("¿Qué tal, señor?");
+  expect(await page.evaluate(() => [Boing.width("ÀVÉ") === Boing.width("AVE"), Boing.width("e\u0301") === Boing.width("É")])).toEqual([true, true]);
+  await page.evaluate(() => word.exit());
+  await settle(page);
+  expect((await axes(page)).pill).toBe(100);
 });
 
 test("every pair of characters is spaced as the font spaces it", async ({ page, browserName }) => {
@@ -76,9 +86,10 @@ test("every pair of characters is spaced as the font spaces it", async ({ page, 
     return pairs.filter(([text, el]) => differs(el, Boing.width(text)))
       .map(([text, el]) => ({ text, unkerned: !differs(el, Boing.ADV[text[0]] + Boing.ADV[text[1]]) }));
   });
-  // WebKit leaves out some kerning in plain text: after - and ?, before (, and between a mark and € or £.
+  // WebKit leaves out some kerning in plain text: after - and ?, before (, between a mark and € or £,
+  // and between a mark and an accented letter, ¿ or ¡.
   // Boing keeps it. Anything other than missing kerning is still a failure.
-  const quirk = ({ text, unkerned }) => browserName === "webkit" && unkerned && (/^[-?]|\($/.test(text) || /[€£]/.test(text));
+  const quirk = ({ text, unkerned }) => browserName === "webkit" && unkerned && (/^[-?]|\($/.test(text) || /[€£]/.test(text) || /^[^A-Z0-9À-ÿ][À-ÿ¡¿]$/.test(text));
   expect(off.filter(pair => !quirk(pair)).map(pair => pair.text)).toEqual([]);
 });
 
@@ -202,7 +213,7 @@ test.describe("morph", () => {
 
   test("a word it can't show leaves the old one", async ({ page }) => {
     await make(page);
-    await expect(page.evaluate(() => word.morph("é"))).rejects.toThrow(/can't show/);
+    await expect(page.evaluate(() => word.morph("ø"))).rejects.toThrow(/can't show/);
     expect(await shown(page)).toBe("HELLO");
   });
 });

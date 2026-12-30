@@ -81,8 +81,8 @@ test("it can change tag, leave and come back", async ({ page }) => {
 
 test("text Boing can't draw, or none at all, isn't an error", async ({ page }) => {
   await open(page);
-  await page.evaluate(() => set({ text: "Café" }));
-  await expect(page.locator(".boing .plain")).toHaveText("CAFÉ");
+  await page.evaluate(() => set({ text: "Cafø" }));
+  await expect(page.locator(".boing .plain")).toHaveText("CAFØ");
   await page.evaluate(() => set({ text: null }));
   await expect(page.locator(".boing")).toHaveText("");
   await page.evaluate(() => set({ text: "Tea" }));
