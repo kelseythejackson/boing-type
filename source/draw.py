@@ -13,6 +13,13 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "source/masters"
 K = 0.60          # handle length for bowls; .55 is a true ellipse, higher is chunkier
 CAP = 700
 
+# Computers can disagree on the last digit of these, which is enough to move a point or break a tie differently, so
+# GitHub would build another font. Rounding them settles it. The first 57 characters came out the same everywhere
+# without it, and it would change how they melt, so they stay as they were (see draw).
+ROUNDED = True
+def steady(name): return lambda *a: round(getattr(math, name)(*a), 9) if ROUNDED else getattr(math, name)(*a)
+dist, hypot, atan2, cos, sin = map(steady, ("dist", "hypot", "atan2", "cos", "sin"))
+
 # ---------- path helpers: a contour is [(node, handle, handle, is_outer), ...] ----------
 def lerp(a, b, t): return (a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t)
 
@@ -43,7 +50,7 @@ def polygon(corners):
     for i, (x, y, r, o) in enumerate(corners):
         prv, nxt = corners[i-1], corners[(i+1) % n]
         def toward(q):
-            d = math.dist((x, y), q[:2]); return lerp((x, y), q[:2], min(r/d, .47))
+            d = dist((x, y), q[:2]); return lerp((x, y), q[:2], min(r/d, .47))
         ends.append((toward(prv), (x, y), toward(nxt), o))
     path = Path(ends[0][0], ends[0][3])
     for i, (a, c, b, o) in enumerate(ends):
@@ -608,8 +615,8 @@ def at_sign(W, H, S, T, r):
     R = min(q*.95, (m-ay)*.6)
     p = Path((W, ay+R)); p.line(out[0][0])
     for c in out: p.curve(*c[1:], halve=True)
-    a, b = out[3][3], inn[3][3]; d = math.dist(a, b)*.5
-    ux, uy = (out[3][3][0]-out[3][2][0], out[3][3][1]-out[3][2][1]); L = math.hypot(ux, uy); ux, uy = ux/L*d, uy/L*d
+    a, b = out[3][3], inn[3][3]; d = dist(a, b)*.5
+    ux, uy = (out[3][3][0]-out[3][2][0], out[3][3][1]-out[3][2][1]); L = hypot(ux, uy); ux, uy = ux/L*d, uy/L*d
     p.curve((a[0]+ux*1.15, a[1]+uy*1.15), (b[0]+ux*1.15, b[1]+uy*1.15), b)
     for c in inn[::-1]: p.curve(c[2], c[1], c[0], halve=True)
     z = min(q*.3, (m-e)*.4)
@@ -622,8 +629,8 @@ def at_sign(W, H, S, T, r):
 def asterisk(W, H, S, T, r):
     c, R = W/2, H*.290; hw = .27; pts = []
     for i in range(5):                   # tip, tip, notch; counterclockwise from the top arm
-        a = math.pi/2+i*math.tau/5; b = a+math.tau/10; u, v = math.cos(a), math.sin(a); n = hw/math.sin(math.tau/10)
-        pts += [(u+hw*v, v-hw*u, 1), (u-hw*v, v+hw*u, 1), (n*math.cos(b), n*math.sin(b), 0)]
+        a = math.pi/2+i*math.tau/5; b = a+math.tau/10; u, v = cos(a), sin(a); n = hw/sin(math.tau/10)
+        pts += [(u+hw*v, v-hw*u, 1), (u-hw*v, v+hw*u, 1), (n*cos(b), n*sin(b), 0)]
     wide = max(x for x, _, _ in pts)
     return [polygon([(c+x/wide*c, H-R+y*R, min(r, W*.105) if o else r*.15, o) for x, y, o in pts])], []
 
@@ -632,14 +639,14 @@ def stroke(line, d):
     """A round-ended stroke along joined curves, d either side of them."""
     def side(s, d):
         def off(p, a, b):
-            L = math.dist(a, b); return (p[0]+(b[1]-a[1])/L*d, p[1]-(b[0]-a[0])/L*d)
-        a, b = off(s[0], s[0], s[1]), off(s[3], s[2], s[3]); f = math.dist(a, b)/math.dist(s[0], s[3])
+            L = dist(a, b); return (p[0]+(b[1]-a[1])/L*d, p[1]-(b[0]-a[0])/L*d)
+        a, b = off(s[0], s[0], s[1]), off(s[3], s[2], s[3]); f = dist(a, b)/dist(s[0], s[3])
         return (a, *((q[0]+(h[0]-p[0])*f, q[1]+(h[1]-p[1])*f) for q, p, h in ((a, s[0], s[1]), (b, s[3], s[2]))), b)
     line = [half for s in line for half in split(*s, .5)]
     right, left = [side(s, d) for s in line], [side(s, -d)[::-1] for s in line[::-1]]
     path = Path(right[0][0])
     def cap(tip, to, way):
-        L = math.dist(tip, way); u = ((tip[0]-way[0])/L*d, (tip[1]-way[1])/L*d); k = .5523
+        L = dist(tip, way); u = ((tip[0]-way[0])/L*d, (tip[1]-way[1])/L*d); k = .5523
         a, e = path.p, (tip[0]+u[0], tip[1]+u[1])
         path.curve((a[0]+u[0]*k, a[1]+u[1]*k), lerp(e, (a[0]+u[0], a[1]+u[1]), 1-k), e)
         path.curve(lerp(e, (to[0]+u[0], to[1]+u[1]), 1-k), (to[0]+u[0]*k, to[1]+u[1]*k), to)
@@ -696,7 +703,7 @@ def on_hull(segs):
         hull += half[:-1]
     def near(p):
         for a, b in zip(hull, hull[1:]+hull[:1]):
-            L = math.dist(a, b)
+            L = dist(a, b)
             if L and abs((b[0]-a[0])*(a[1]-p[1])-(a[0]-p[0])*(b[1]-a[1]))/L < 2 : return True
         return False
     return [(s, near(s[0])) for s, _ in segs]
@@ -791,6 +798,7 @@ ACCENTS = {  # letter, accent, whether it sits on top, how far right of the midd
     "\u00dc": ("U", dieresis,        True,  0,   0,  "Udieresis"),
 }
 CHARS = [*LETTERS, *MARKS, *ACCENTS]
+FIRST = {*LETTERS, *MARKS}-{"\u00a1", "\u00bf"}       # drawn before the rounding above; add nothing here
 def versions(ch):
     """A letter and its accented forms, which all share its kerning."""
     return [ch, *(a for a, row in ACCENTS.items() if row[0] == ch)]
@@ -830,7 +838,7 @@ def assign(segs, W, H, y0):
     # angle of each outer node, measured on the normalised box; notches fall between neighbours
     ang = [None]*n
     for i, (s, o) in enumerate(segs):
-        if o: ang[i] = math.atan2((s[0][1]-y0)/H-.5, s[0][0]/W-.5)
+        if o: ang[i] = atan2((s[0][1]-y0)/H-.5, s[0][0]/W-.5)
     first = next(i for i in range(n) if ang[i] is not None)
     order = [(first+j) % n for j in range(n)]
     un, last = {}, None
@@ -884,7 +892,7 @@ def to_pill(segs, where, w, h, cx):
         res.append(([(x+cx, y) for x, y in piece], o))
     # Where a straight side meets a round end, match the letter's own handle ratio at that node.
     # Sliding a handle along a straight side leaves the pill alone but keeps in-betweens smooth.
-    size = lambda a, b: math.dist(a, b)
+    size = lambda a, b: dist(a, b)
     for i in range(n):
         j = (i-1) % n
         a, b, la, lb = res[j][0], res[i][0], segs[j][0], segs[i][0]
@@ -912,9 +920,11 @@ def box(segs):
 
 def draw(ch, m):
     """Advance width and contours. The first outers(ch) contours are ink, the rest are counters."""
+    global ROUNDED
+    ROUNDED = ch not in FIRST
     if ch in ACCENTS:                    # the letter itself, untouched, plus the accent as more ink
         base, fn, top, right, extra, _ = ACCENTS[ch]
-        adv, pieces = draw(base, m); adv += extra
+        adv, pieces = draw(base, m); adv += extra; ROUNDED = True
         letter, *holes = [move(c, extra/2, 0) for c in pieces]
         _, _, _, fw, fh, _, ft, pill = m
         over = LETTERS[base][5]*fh; cx = adv/2; H = CAP*fh
