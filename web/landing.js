@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", CHARS = LETTERS + `.,:;'"-+/()%$€£@*#!?&`;      // the last three get wide keys
-const tidy = text => [...text.replace(/\s+/g, " ").toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
+const tidy = text => [...text.normalize("NFC").replace(/\s+/g, " ").toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const still = () => word.still;

@@ -22,7 +22,7 @@ export declare class Boing {
   constructor(el: Element, options?: BoingOptions);
   /**
    * Draws a word inside an element, replacing what's there.
-   * @param word One line of text, using A to Z, 0 to 9, spaces and `. , : ; ' " - + / ( ) # ! ? & % $ € £ @ *`. Lowercase shows as capitals, and curly quotes as straight ones.
+   * @param word One line of text, using A to Z, 0 to 9, spaces, `À Á Â Ã Ä Ç È É Ê Ë Ì Í Î Ï Ñ Ò Ó Ô Õ Ö Ù Ú Û Ü` and `. , : ; ' " - + / ( ) # ! ? ¡ ¿ & % $ € £ @ *`. Lowercase shows as capitals, and curly quotes as straight ones.
    */
   constructor(el: Element, word: string | number, options?: BoingOptions);
 

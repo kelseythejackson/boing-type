@@ -88,17 +88,17 @@ test("the last of several quick changes wins", async ({ page }) => {
 });
 
 test("text Boing can't draw, or none at all, isn't an error", async ({ page }) => {
-  await open(page, "<boing-text>Café</boing-text>");
-  await expect(page.locator("boing-text .plain")).toHaveText("CAFÉ");
+  await open(page, "<boing-text>Cafø</boing-text>");
+  await expect(page.locator("boing-text .plain")).toHaveText("CAFØ");
   await page.evaluate(() => { el.textContent = ""; });
   await expect(page.locator("boing-text")).toHaveText("");
   await page.evaluate(() => { el.textContent = "Tea"; });
   await expect.poll(() => shown(page)).toBe("TEA");
-  await page.evaluate(() => { el.textContent = "Olé"; });
-  await expect(page.locator("boing-text .plain")).toHaveText("OLÉ");
-  await page.evaluate(() => { el.textContent = "Olé"; });
-  await expect(page.locator("boing-text .plain")).toHaveText("OLÉ");
-  await expect(heading(page)).toHaveAccessibleName("Olé");
+  await page.evaluate(() => { el.textContent = "Olø"; });
+  await expect(page.locator("boing-text .plain")).toHaveText("OLØ");
+  await page.evaluate(() => { el.textContent = "Olø"; });
+  await expect(page.locator("boing-text .plain")).toHaveText("OLØ");
+  await expect(heading(page)).toHaveAccessibleName("Olø");
 });
 
 test("moving it keeps the letters; taking it out cleans up", async ({ page }) => {

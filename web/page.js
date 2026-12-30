@@ -17,7 +17,7 @@ function change(to) { current = to; out = false; word.morph(to); fit(); label();
 $("morph").onclick = () => { at = (at + 1) % WORDS.length; change(WORDS[at]); };
 $("own").oninput = e => {
   explain($("note"), cannotDraw(e.target.value));
-  e.target.value = [...e.target.value.replace(/\s+/g, " ").toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
+  e.target.value = [...e.target.value.normalize("NFC").replace(/\s+/g, " ").toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c)).join("");
 };
 $("own-form").onsubmit = e => { e.preventDefault(); $("note").textContent = ""; const text = $("own").value.trim(); if (text) return change(text); $("note").textContent = "Type something first."; $("own").focus(); };
 const isOn = id => $(id).getAttribute("aria-checked") === "true", flip = id => $(id).setAttribute("aria-checked", !isOn(id));

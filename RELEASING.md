@@ -4,19 +4,6 @@ Follow this from top to bottom. You merge, push a signed tag and approve once. G
 
 The reasons behind each step are in the [release strategy](docs/release-strategy.md).
 
-## Once, before the first automated release
-
-- [ ] Set up [signing](docs/release-strategy.md#tags), so your tags can be verified
-- [ ] Add the [branch and tag rules, immutable releases and the `npm` environment](docs/release-strategy.md#4-repository-protection)
-- [ ] Rehearse with `gh workflow run release.yml --ref main`. It does everything except publish
-- [ ] On release day, connect npm to the workflow. This expires if nothing is published within 2 days:
-
-```bash
-npm trust github boing-type --file release.yml --repo kelseythejackson/boing-type --env npm --allow-publish
-```
-
-After that release works, open the package's settings on npmjs.com and choose **Require two-factor authentication and disallow tokens**. Then delete this section.
-
 ## 1. Choose the number
 
 | What changed | Example | New number |

@@ -9,7 +9,7 @@ const START = "Boing";      // shows while the box is empty
 
 const isOn = id => $(id).getAttribute("aria-checked") === "true", turn = (id, on) => $(id).setAttribute("aria-checked", on);
 // Keeps the case as typed, for screen readers, and drops what Boing can't draw
-const tidy = text => [...text.replace(/\s+/g, " ").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c.toUpperCase())).join("").trimStart().slice(0, $("text").maxLength);
+const tidy = text => [...text.normalize("NFC").replace(/\s+/g, " ").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/–/g, "-")].filter(c => Object.hasOwn(Boing.ADV, c.toUpperCase())).join("").trimStart().slice(0, $("text").maxLength);
 const text = () => $("text").value.trim() || START;
 const changed = id => $(id).value !== $(id).defaultValue;
 
@@ -116,6 +116,7 @@ function show() {
   const [fg, bg] = COLORS.map(id => $(id).value), { style } = word.el;
   $("stage").style.cssText = `color: ${fg}; background: ${bg}`;
   style.setProperty("--fit", Math.max(1.6, Boing.width(text())));
+  $("stage").classList.toggle("accents", /[\u0300-\u0308]/.test(text().normalize("NFD")));      // accents above need headroom, even stretched
   for (const id of ["enter", "exit", "stagger"]) style.setProperty(`--${id}`, `${$(id).value}ms`);
   style.setProperty("--loop", `${$("loop").value}s`);
   for (const id of ["squash", "pill"]) style.setProperty(`--rest-${id}`, $(id).value);

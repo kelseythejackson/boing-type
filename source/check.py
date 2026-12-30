@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont as inst
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 sys.path.insert(0, "source")
-from draw import CHARS, POSES, name, outers
+from draw import CHARS, POSES, all_kerning, name, outers
 F = "web/Boing-VF.ttf"
 def flat(gs, g, steps=40):
     """Each piece of ink as points sampled along the curves. Counters are left out."""
@@ -55,7 +55,7 @@ def pill(sq):
 def pairs(_):
     """Kerned gaps with the two letters at any mix of five squash positions."""
     from spacing import moving_clearance, clearance
-    k = json.load(open("source/kerning.json"))
+    k = all_kerning(json.load(open("source/kerning.json")))
     kern = lambda a, b: k.get(a, {}).get(b, 0)
     move = {a+b: moving_clearance(a, b)+kern(a, b) for a in ABC for b in ABC}
     rest = min(clearance(a, b)+kern(a, b) for a in ABC for b in ABC)
@@ -64,7 +64,7 @@ def pairs(_):
         + ", ".join(f"{x} {move[x]:.0f}" for x in t) + f"; tightest at rest {rest:.0f}")
 def kerning(_):
     """The font's GPOS table, the JSON and boing.js must agree."""
-    k = {(name(a), name(b)): v for a, r in json.load(open("source/kerning.json")).items() for b, v in r.items()}
+    k = {(name(a), name(b)): v for a, r in all_kerning(json.load(open("source/kerning.json"))).items() for b, v in r.items()}
     font = {}
     gpos = TTFont(F)["GPOS"].table
     for lk in gpos.LookupList.Lookup:
@@ -75,7 +75,7 @@ def kerning(_):
                 for r in ps.PairValueRecord: font.setdefault((g, r.SecondGlyph), r.Value1.XAdvance)
     line = re.search(r"static KERN = \{(.*)\};", open("web/boing.js").read())[1]
     rows = json.loads("{"+re.sub(r'(^|[{ ])(\w): ', r'\1"\2": ', line)+"}")       # put quotes back on the plain keys
-    js = {(name(a), name(b)): v for a, row in rows.items() for b, v in row.items()}
+    js = {(name(a), name(b)): v for a, row in all_kerning(rows).items() for b, v in row.items()}
     return k == font == js, f"kerning matches in font ({len(font)}), script ({len(js)}) and source ({len(k)})"
 # The gaps under G's bar and at the end of @'s ring close by overlapping ink with ink, which still fills solid.
 KNOWN = {("G", p) for p in (60, 70, 80, 90)} | {("@", 80)}

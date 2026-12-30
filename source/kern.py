@@ -4,6 +4,7 @@ Run by hand after changing letter shapes. build.sh only reads the JSON, so manua
 survive builds, but running this script again replaces them.
 """
 import json
+from draw import ACCENTS, versions
 from spacing import ABC, openness, clearance, moving_clearance
 
 TARGET, STRENGTH = 170, 0.85     # OO, the font's natural rhythm, measures 168
@@ -11,9 +12,12 @@ MOST, LEAST = 130, 12            # tightest allowed; ignore anything too small t
 REST, MOVING = 60, 12            # gaps that must remain, standing still and squashing
 
 table = {}
-for a in ABC:
-    for b in ABC:
-        k = min((openness(a, b)-TARGET)*STRENGTH, MOST, clearance(a, b)-REST, moving_clearance(a, b)-MOVING)
+plain = [c for c in ABC if c not in ACCENTS]
+for a in plain:
+    for b in plain:
+        # accented letters share these numbers, so the gap has to suit them too
+        room = min(min(clearance(x, y)-REST, moving_clearance(x, y)-MOVING) for x in versions(a) for y in versions(b))
+        k = min((openness(a, b)-TARGET)*STRENGTH, MOST, room)
         k = int(k//2*2)
         if k >= LEAST: table.setdefault(a, {})[b] = -k
 with open("source/kerning.json", "w") as f:

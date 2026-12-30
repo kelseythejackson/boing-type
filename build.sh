@@ -19,7 +19,7 @@ hm = TTFont('web/Boing-VF.ttf')['hmtx']
 sys.path.insert(0, 'source')
 from draw import CHARS, name
 glyph = lambda c: 'space' if c == ' ' else name(c)
-key = lambda c: c if c.isalnum() else json.dumps(c)      # only punctuation needs quotes
+key = lambda c: c if c.isascii() and c.isalnum() else json.dumps(c)      # accents become codes, so a page with no charset can still read the script
 adv = ', '.join(f"{key(c)}: {hm[glyph(c)][0]/1000:g}" for c in ' ' + ''.join(CHARS))
 s = open('web/boing.js').read()
 s, n = re.subn(r'static ADV = \{.*?\};', lambda _: 'static ADV = { ' + adv + ' };', s, flags=re.S)
