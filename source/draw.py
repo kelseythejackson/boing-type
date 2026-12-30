@@ -925,7 +925,8 @@ def draw(ch, m):
     if ch in ACCENTS:                    # the letter itself, untouched, plus the accent as more ink
         base, fn, top, right, extra, _ = ACCENTS[ch]
         adv, pieces = draw(base, m); adv += extra; ROUNDED = True
-        letter, *holes = [move(c, extra/2, 0) for c in pieces]
+        # The letter's own points aren't rounded, so one can sit right on the edge between two whole units
+        letter, *holes = [[(tuple((round(x, 6), round(y, 6)) for x, y in s), o) for s, o in move(c, extra/2, 0)] for c in pieces]
         _, _, _, fw, fh, _, ft, pill = m
         over = LETTERS[base][5]*fh; cx = adv/2; H = CAP*fh
         parts = fn(H+over if top else -over, H, fw, ft)
