@@ -2400,7 +2400,7 @@
       <key>J</key>
       <integer>-30</integer>
       <key>T</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>V</key>
       <integer>-18</integer>
       <key>X</key>
@@ -2426,7 +2426,7 @@
       <key>quotesingle</key>
       <integer>-14</integer>
       <key>seven</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>slash</key>
       <integer>-24</integer>
     </dict>
@@ -2447,7 +2447,7 @@
       <key>J</key>
       <integer>-30</integer>
       <key>T</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>V</key>
       <integer>-18</integer>
       <key>X</key>
@@ -2473,7 +2473,7 @@
       <key>quotesingle</key>
       <integer>-14</integer>
       <key>seven</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>slash</key>
       <integer>-24</integer>
     </dict>
@@ -2494,7 +2494,7 @@
       <key>J</key>
       <integer>-30</integer>
       <key>T</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>V</key>
       <integer>-18</integer>
       <key>X</key>
@@ -2520,7 +2520,7 @@
       <key>quotesingle</key>
       <integer>-14</integer>
       <key>seven</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>slash</key>
       <integer>-24</integer>
     </dict>
@@ -2541,7 +2541,7 @@
       <key>J</key>
       <integer>-30</integer>
       <key>T</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>V</key>
       <integer>-18</integer>
       <key>X</key>
@@ -2567,7 +2567,7 @@
       <key>quotesingle</key>
       <integer>-14</integer>
       <key>seven</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>slash</key>
       <integer>-24</integer>
     </dict>
@@ -2588,7 +2588,7 @@
       <key>J</key>
       <integer>-30</integer>
       <key>T</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>V</key>
       <integer>-18</integer>
       <key>X</key>
@@ -2614,7 +2614,7 @@
       <key>quotesingle</key>
       <integer>-14</integer>
       <key>seven</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>slash</key>
       <integer>-24</integer>
     </dict>
@@ -7135,17 +7135,17 @@
       <key>Ccedilla</key>
       <integer>-24</integer>
       <key>D</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>E</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>Eacute</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>Ecircumflex</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>Edieresis</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>Egrave</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>F</key>
       <integer>-18</integer>
       <key>G</key>

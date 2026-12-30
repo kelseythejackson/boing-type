@@ -18,6 +18,7 @@ CAP = 700
 # without it, and it would change how they melt, so they stay as they were (see draw).
 ROUNDED = True
 def steady(name): return lambda *a: round(getattr(math, name)(*a), 9) if ROUNDED else getattr(math, name)(*a)
+def square(v): return v*v              # v**2 asks the system too
 dist, hypot, atan2, cos, sin = map(steady, ("dist", "hypot", "atan2", "cos", "sin"))
 
 # ---------- path helpers: a contour is [(node, handle, handle, is_outer), ...] ----------
@@ -675,7 +676,7 @@ def dieresis(y, H, fw, ft, w=89, x=115):
 
 # I is so narrow that wide accents would reach its neighbours, so it gets slimmer ones
 def slim_circumflex(y, H, fw, ft): return circumflex(y, H, fw, ft, 136, 52, 80)
-def slim_dieresis(y, H, fw, ft): return dieresis(y, H, fw, ft, 72, 84)
+def slim_dieresis(y, H, fw, ft): return dieresis(y, H, fw, ft, 73, 85)
 
 def tilde(y, H, fw, ft):
     d = 52*ft; lo, hi = y+H*GAP+d, y+H*(GAP+.235)-d; h = hi-lo; w = 134*fw
@@ -769,7 +770,7 @@ MARKS = {  # draw function, width, stem, bar, side bearing, glyph name
     "@": (at_sign,     950, 180, 150, 42, "at"),
     "*": (asterisk,    410, 180, 150, 30, "asterisk"),
     "\u00a1": (turned(bang),     232, 200, 0,   46, "exclamdown"),
-    "\u00bf": (turned(question), 560, 188, 150, 34, "questiondown"),
+    "\u00bf": (turned(question), 560, 188, 151, 34, "questiondown"),
 }
 ACCENTS = {  # letter, accent, whether it sits on top, how far right of the middle, extra width, glyph name
     "\u00c0": ("A", grave,           True,  8,   0,  "Agrave"),
@@ -861,11 +862,11 @@ def assign(segs, W, H, y0):
     for rot in range(6):
         tgt = [anchors[(q+rot) % 6]+(2*math.pi if q+rot >= 6 else 0) for q in range(6)]
         for turn in (-2*math.pi, 0, 2*math.pi):
-            row = [((v-tgt[0]-turn)**2, (c,)) for c, v in enumerate(seq)]
+            row = [(square(v-tgt[0]-turn), (c,)) for c, v in enumerate(seq)]
             for q in range(1, 6):
                 nxt, low = [(math.inf, ())]*n, (math.inf, ())
                 for c in range(n):
-                    if low[1]: nxt[c] = (low[0]+(seq[c]-tgt[q]-turn)**2, low[1]+(c,))
+                    if low[1]: nxt[c] = (low[0]+square(seq[c]-tgt[q]-turn), low[1]+(c,))
                     low = min(low, row[c])
                 row = nxt
             cost, combo = min(row)
@@ -925,8 +926,7 @@ def draw(ch, m):
     if ch in ACCENTS:                    # the letter itself, untouched, plus the accent as more ink
         base, fn, top, right, extra, _ = ACCENTS[ch]
         adv, pieces = draw(base, m); adv += extra; ROUNDED = True
-        # The letter's own points aren't rounded, so one can sit right on the edge between two whole units
-        letter, *holes = [[(tuple((round(x, 6), round(y, 6)) for x, y in s), o) for s, o in move(c, extra/2, 0)] for c in pieces]
+        letter, *holes = [move(c, extra/2, 0) for c in pieces]
         _, _, _, fw, fh, _, ft, pill = m
         over = LETTERS[base][5]*fh; cx = adv/2; H = CAP*fh
         parts = fn(H+over if top else -over, H, fw, ft)
@@ -937,7 +937,7 @@ def draw(ch, m):
                 return to_pill(segs, assign(segs, x1-x0, y1-y0, 0), *pill, cx)
             parts = [close(p) for p in parts]
         else: parts = [move(p, cx+right*fw, 0) for p in parts]
-        return adv, [letter, *parts, *holes]
+        return adv, settle([letter, *parts, *holes])
     fn, W, S, T, sb, ov = LETTERS[ch] if ch in LETTERS else (*MARKS[ch][:5], 0)
     adv = W+2*sb; cx = adv/2
     _, _, _, fw, fh, fs, ft, pill = m
@@ -963,7 +963,12 @@ def draw(ch, m):
     else:
         ink, holes = [shift(p) for p in parts], [shift(c) for c in counters]
     # counters run the other way so they cut holes
-    return adv, ink+[[(s[::-1], o) for s, o in reversed(c)] for c in holes]
+    contours = ink+[[(s[::-1], o) for s, o in reversed(c)] for c in holes]
+    return adv, settle(contours) if ROUNDED else contours
+
+def settle(contours):
+    """Rounds the points of a new character, so none is left a hair from the edge between two whole units."""
+    return [[(tuple((round(x, 6), round(y, 6)) for x, y in s), o) for s, o in c] for c in contours]
 
 def outers(ch):
     """How many separate pieces of ink a character has."""

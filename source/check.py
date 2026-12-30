@@ -94,11 +94,22 @@ def poses(_):
     f = TTFont(F)
     got = {f["name"].getDebugName(i.subfamilyNameID): (i.coordinates["PILL"], i.coordinates["SQSH"]) for i in f["fvar"].instances}
     return got == POSES, f"font lists its named poses: {', '.join(got) or 'none'}"
+def steady(_):
+    """A point a hair from the edge between two whole units can round either way, so another computer would build another font."""
+    from fontTools.cu2qu import curves_to_quadratic
+    from draw import FIRST, MASTERS, draw
+    bad = set()
+    for g in (g for g in ABC if g not in FIRST):
+        for contour in zip(*(draw(g, m)[1] for m in MASTERS)):
+            for curves in zip(*contour):
+                for c in curves_to_quadratic([s for s, _ in curves], [1]*len(MASTERS)):       # what fontmake does
+                    if any(0 < abs(v % 1-.5) < 1e-9 for p in c for v in p): bad.add(g)
+    return not bad, f"new characters build the same on every computer{': shift '+', '.join(sorted(bad))+' by a fraction of a unit' if bad else ''}"
 def run(job): return globals()[job[0]](job[1])
 
 if __name__ == "__main__":
     from multiprocessing import Pool, cpu_count
-    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0), ("license", 0), ("poses", 0)] + [("outlines", p) for p in range(0, 101, 10)]
+    jobs = [("pill", s) for s in (-100, -50, 0, 60, 100)] + [("pairs", 0), ("kerning", 0), ("license", 0), ("steady", 0), ("poses", 0)] + [("outlines", p) for p in range(0, 101, 10)]
     with Pool(max(1, cpu_count()//2)) as pool:
         for r in pool.imap(run, jobs): report(*r)
     raise SystemExit(not ok)
