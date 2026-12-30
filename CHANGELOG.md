@@ -3,6 +3,16 @@
 The font's own version has three decimals, so release 0.4.1 is 0.401 in a font manager. It stays the same when a release doesn't change the font: 0.10.0 and 0.11.0 still have font 0.900.
 Each entry says whether letter shapes or spacing changed, since that can shift your layout.
 
+## Unreleased
+
+Shapes and spacing: unchanged.
+
+- Each GitHub release now has the files attached: a zip for hosting them yourself, the web and desktop fonts, and checksums.
+- Releases are now built and published by GitHub, so npm can show where each version came from.
+- Tools that look for a package's `style` field can find `boing.css`.
+
+**Updating:** nothing to change. With npm, run `npm install boing-type@latest`. If you load Boing from a CDN, change the version in every address. If you host the files yourself, there's nothing new to copy.
+
 ## 0.11.0 (2026-12-29)
 
 Shapes and spacing: unchanged.

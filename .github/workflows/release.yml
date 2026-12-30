@@ -1,0 +1,143 @@
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:      # a rehearsal: everything except publishing
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/font.yml
+    permissions:
+      contents: read
+
+  package:
+    name: Package
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tag
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          VERSION=$(node -p "require('./package.json').version")
+          [ "$TAG" = "v$VERSION" ] || fail "The tag is $TAG, but package.json says $VERSION."
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || fail "$TAG isn't on main."
+          read -r TYPE SHA < <(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '"\(.object.type) \(.object.sha)"')
+          [ "$TYPE" = tag ] || fail "$TAG is a lightweight tag. Make it with git tag -s."
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$SHA" --jq .verification.verified)" = true ] || fail "GitHub can't verify the signature on $TAG."
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false      # a release shouldn't trust a shared cache
+
+      - run: npm ci
+
+      - name: Pack
+        run: npm pack
+
+      - name: Install it like a user
+        run: |
+          TGZ="$PWD/$(ls boing-type-*.tgz)"
+          cd "$(mktemp -d)" && npm init -y > /dev/null && npm install "$TGZ"
+          node --input-type=module -e 'import { Boing } from "boing-type"; import "boing-type/element"; if (!(Boing.width("HELLO!") > 0)) process.exit(1)'
+
+      - name: Gather the release files
+        run: |
+          node npm/release-files.mjs boing-type-*.tgz
+          VERSION=$(node -p "require('./package.json').version")
+          awk -v h="## $VERSION " 'index($0,"## ")==1{p=index($0,h)==1;next} p' CHANGELOG.md > notes.md
+          grep -q '^- ' notes.md || { echo "::error::CHANGELOG.md has no entry for $VERSION."; exit 1; }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            release/
+            notes.md
+          if-no-files-found: error
+
+  npm:
+    name: Publish to npm
+    if: github.event_name == 'push'
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/boing-type
+    permissions:
+      id-token: write      # lets npm recognize this workflow. There is no token to store
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Publish, with provenance
+        run: npm publish "./release/boing-type-${GITHUB_REF_NAME#v}.tgz" --ignore-scripts
+
+  github:
+    name: Publish the GitHub release
+    needs: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write      # to start the site's workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+
+      - name: Wait until npm serves the same file
+        run: |
+          VERSION=${TAG#v}
+          WANT="sha512-$(openssl dgst -sha512 -binary "release/boing-type-$VERSION.tgz" | openssl base64 -A)"
+          for _ in $(seq 30); do
+            GOT=$(npm view "boing-type@$VERSION" dist.integrity 2>/dev/null || true)
+            [ "$GOT" = "$WANT" ] && exit 0
+            [ -z "$GOT" ] || { echo "::error::npm has a different file for $VERSION."; exit 1; }
+            sleep 10
+          done
+          echo "::error::npm still doesn't show $VERSION. Re-run this job."
+          exit 1
+
+      # Uploads every file to a draft first, then publishes, which is what immutable releases need
+      - name: Create the release
+        run: |
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = false ]; then
+            echo "$TAG is already published."      # so this job can be re-run
+          else
+            gh release create "$TAG" release/* --verify-tag --title "Boing ${TAG#v}" --notes-file notes.md --latest
+          fi
+
+      - name: Update the site
+        run: gh workflow run pages.yml --ref main
